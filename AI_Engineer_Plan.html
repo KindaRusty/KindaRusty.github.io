@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kế Hoạch 12 Tháng — AI Engineer Roadmap 2026</title>
+  <meta name="description"
+    content="Kế hoạch chi tiết 12 tháng trở thành AI Engineer — 6 giai đoạn từ nền tảng Python, Prompt Engineering, RAG, AI Agents đến Fine-tuning và MLOps.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+  <style>
+    /* ────────── RESET ────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --transition-base: all 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius-cards: 8px;
+      --radius-sm: 6px;
+      --radius-pill: 999px;
+    }
+
+    /* ────────── DARK THEME ────────── */
+    [data-theme="dark"] {
+      --bg-page: hsl(222, 47%, 7%);
+      --bg-card: hsl(222, 40%, 12%);
+      --bg-card-hover: hsl(222, 35%, 16%);
+      --bg-item: rgba(255, 255, 255, 0.01);
+      --bg-item-hover: rgba(255, 255, 255, 0.04);
+      --bg-legend: hsl(222, 40%, 12%);
+
+      --text-primary: hsl(210, 40%, 98%);
+      --text-secondary: hsl(215, 20%, 72%);
+      --text-tertiary: hsl(215, 15%, 50%);
+
+      --border-card: hsl(222, 25%, 18%);
+      --border-hover: hsl(222, 25%, 28%);
+      --border-active: hsl(245, 100%, 68%);
+      --border-section: hsl(222, 25%, 18%);
+
+      --accent-phase1: hsl(245, 100%, 75%);
+      --accent-phase2: hsl(200, 90%, 55%);
+      --accent-phase3: hsl(160, 80%, 50%);
+      --accent-phase4: hsl(343, 90%, 65%);
+      --accent-phase5: hsl(38, 92%, 60%);
+      --accent-phase6: hsl(280, 70%, 65%);
+      --accent-phase7: hsl(170, 70%, 50%);
+
+      --icon-bg: rgba(255, 255, 255, 0.03);
+      --icon-border: rgba(255, 255, 255, 0.05);
+      --icon-color: hsl(215, 20%, 60%);
+
+      --shadow-hover: 0 12px 30px rgba(99, 102, 241, 0.15), 0 4px 10px rgba(0, 0, 0, 0.2);
+      --shadow-panel: 0 24px 50px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.2);
+
+      --tag-bg: rgba(255, 255, 255, 0.06);
+      --tag-border: rgba(255, 255, 255, 0.08);
+      --tag-text: hsl(215, 20%, 75%);
+
+      --timeline-line: hsl(222, 25%, 20%);
+      --timeline-glow: rgba(99, 102, 241, 0.4);
+
+      --close-bg: rgba(255, 255, 255, 0.03);
+      --close-border: hsl(222, 25%, 22%);
+      --close-hover-bg: rgba(239, 68, 68, 0.15);
+      --close-hover-border: rgba(239, 68, 68, 0.35);
+
+      --toggle-bg: hsl(222, 40%, 14%);
+      --toggle-border: hsl(222, 25%, 26%);
+      --toggle-text: hsl(210, 40%, 90%);
+      --toggle-hover: hsl(222, 40%, 18%);
+      --toggle-shadow: rgba(0, 0, 0, 0.3) 0px 2px 8px;
+      --toggle-icon: hsl(38, 92%, 63%);
+
+      --nav-bg: hsla(222, 40%, 10%, 0.85);
+      --nav-border: hsl(222, 25%, 18%);
+    }
+
+    /* ────────── LIGHT THEME ────────── */
+    [data-theme="light"] {
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f6f6f8;
+      --bg-item: #ffffff;
+      --bg-item-hover: #f6f6f8;
+      --bg-legend: #f6f6f8;
+
+      --text-primary: #011821;
+      --text-secondary: #7c7f88;
+      --text-tertiary: #a8abb3;
+
+      --border-card: #e3e4e8;
+      --border-hover: #b4b6be;
+      --border-active: #111a4a;
+      --border-section: #e3e4e8;
+
+      --accent-phase1: hsl(245, 80%, 55%);
+      --accent-phase2: hsl(200, 80%, 45%);
+      --accent-phase3: hsl(160, 70%, 38%);
+      --accent-phase4: hsl(343, 80%, 50%);
+      --accent-phase5: hsl(38, 85%, 45%);
+      --accent-phase6: hsl(280, 60%, 50%);
+      --accent-phase7: hsl(170, 60%, 38%);
+
+      --icon-bg: #f6f6f8;
+      --icon-border: #e3e4e8;
+      --icon-color: #7c7f88;
+
+      --shadow-hover: rgba(17, 26, 74, 0.08) 0px 4px 16px, rgba(0, 0, 0, 0.04) 0px 2px 4px;
+      --shadow-panel: rgba(0, 0, 0, 0.02) 0px 40px 32px, rgba(0, 0, 0, 0.03) 0px 12px 10px;
+
+      --tag-bg: rgba(0, 0, 0, 0.04);
+      --tag-border: rgba(0, 0, 0, 0.08);
+      --tag-text: #555;
+
+      --timeline-line: #ddd;
+      --timeline-glow: rgba(17, 26, 74, 0.2);
+
+      --close-bg: #f6f6f8;
+      --close-border: #e3e4e8;
+      --close-hover-bg: rgba(236, 101, 43, 0.1);
+      --close-hover-border: rgba(236, 101, 43, 0.3);
+
+      --toggle-bg: #ffffff;
+      --toggle-border: #e3e4e8;
+      --toggle-text: #011821;
+      --toggle-hover: #f6f6f8;
+      --toggle-shadow: rgba(0, 0, 0, 0.07) 0px 2px 8px;
+      --toggle-icon: #ec652b;
+
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --nav-border: #e3e4e8;
+    }
+
+    /* ────────── BASE ────────── */
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    [data-theme="dark"] body {
+      background-image:
+        radial-gradient(at 0% 0%, hsla(245, 100%, 60%, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, hsla(343, 90%, 60%, 0.03) 0px, transparent 50%);
+    }
+
+    [data-theme="light"] body {
+      background-image: radial-gradient(circle, rgba(2, 50, 71, 0.044) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* ────────── THEME TOGGLE ────────── */
+    #theme-toggle {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px 7px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--toggle-border);
+      background: var(--toggle-bg);
+      color: var(--toggle-text);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      box-shadow: var(--toggle-shadow);
+      transition: var(--transition-base);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    #theme-toggle:hover {
+      background: var(--toggle-hover);
+      transform: translateY(-1px);
+    }
+
+    #theme-toggle i {
+      font-size: 15px;
+      color: var(--toggle-icon);
+      line-height: 1;
+      transition: var(--transition-base);
+    }
+
+    /* ────────── BACK BUTTON ────────── */
+    .back-link {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px 7px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--toggle-border);
+      background: var(--toggle-bg);
+      color: var(--toggle-text);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      box-shadow: var(--toggle-shadow);
+      transition: var(--transition-base);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .back-link:hover {
+      background: var(--toggle-hover);
+      transform: translateY(-1px);
+    }
+
+    .back-link i {
+      font-size: 15px;
+      line-height: 1;
+      transition: var(--transition-base);
+    }
+
+    /* ────────── HERO ────────── */
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 3rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .hero-eyebrow i {
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+      font-weight: 800;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: var(--text-primary);
+      transition: color 0.35s ease;
+    }
+
+    [data-theme="dark"] .hero h1 {
+      background: linear-gradient(135deg, hsl(210, 40%, 98%) 25%, hsl(245, 100%, 80%) 55%, hsl(343, 90%, 75%) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+    }
+
+    /* ────────── TIMELINE NAV ────────── */
+    .timeline-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 1.5rem;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--nav-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: background 0.35s ease, border-color 0.35s ease;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .timeline-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .timeline-nav-inner {
+      display: flex;
+      gap: 6px;
+      max-width: 1000px;
+      margin: 0 auto;
+      justify-content: center;
+    }
+
+    .tn-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-base);
+      letter-spacing: -0.01em;
+    }
+
+    .tn-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .tn-btn.active {
+      border-color: var(--border-active);
+      color: var(--text-primary);
+      background: var(--bg-card-hover);
+    }
+
+    /* ────────── PHASES CONTAINER ────────── */
+    .phases {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      position: relative;
+    }
+
+    /* Timeline vertical line */
+    .phases::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 2.5rem;
+      bottom: 4rem;
+      width: 2px;
+      background: linear-gradient(to bottom,
+          transparent,
+          var(--timeline-line) 3%,
+          var(--timeline-line) 97%,
+          transparent);
+    }
+
+    @media (max-width: 640px) {
+      .phases::before {
+        left: 20px;
+      }
+    }
+
+    /* ────────── PHASE SECTION ────────── */
+    .phase {
+      position: relative;
+      padding-left: 60px;
+      margin-bottom: 3rem;
+      animation: fadeSlideUp 0.5s ease both;
+    }
+
+    @media (max-width: 640px) {
+      .phase {
+        padding-left: 48px;
+      }
+    }
+
+    .phase:nth-child(1) {
+      animation-delay: 0.05s;
+    }
+
+    .phase:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .phase:nth-child(3) {
+      animation-delay: 0.15s;
+    }
+
+    .phase:nth-child(4) {
+      animation-delay: 0.2s;
+    }
+
+    .phase:nth-child(5) {
+      animation-delay: 0.25s;
+    }
+
+    .phase:nth-child(6) {
+      animation-delay: 0.3s;
+    }
+
+    .phase:nth-child(7) {
+      animation-delay: 0.35s;
+    }
+
+    /* Timeline dot */
+    .phase-dot {
+      position: absolute;
+      left: 20px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid var(--bg-page);
+      z-index: 2;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    @media (max-width: 640px) {
+      .phase-dot {
+        left: 12px;
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    .phase:hover .phase-dot {
+      transform: scale(1.3);
+    }
+
+    .phase[data-phase="1"] .phase-dot {
+      background: var(--accent-phase1);
+      box-shadow: 0 0 12px var(--accent-phase1);
+    }
+
+    .phase[data-phase="2"] .phase-dot {
+      background: var(--accent-phase2);
+      box-shadow: 0 0 12px var(--accent-phase2);
+    }
+
+    .phase[data-phase="3"] .phase-dot {
+      background: var(--accent-phase3);
+      box-shadow: 0 0 12px var(--accent-phase3);
+    }
+
+    .phase[data-phase="4"] .phase-dot {
+      background: var(--accent-phase4);
+      box-shadow: 0 0 12px var(--accent-phase4);
+    }
+
+    .phase[data-phase="5"] .phase-dot {
+      background: var(--accent-phase5);
+      box-shadow: 0 0 12px var(--accent-phase5);
+    }
+
+    .phase[data-phase="6"] .phase-dot {
+      background: var(--accent-phase6);
+      box-shadow: 0 0 12px var(--accent-phase6);
+    }
+
+    .phase[data-phase="7"] .phase-dot {
+      background: var(--accent-phase7);
+      box-shadow: 0 0 12px var(--accent-phase7);
+    }
+
+    /* Phase header */
+    .phase-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .phase-number {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      color: #fff;
+    }
+
+    .phase[data-phase="1"] .phase-number {
+      background: var(--accent-phase1);
+    }
+
+    .phase[data-phase="2"] .phase-number {
+      background: var(--accent-phase2);
+    }
+
+    .phase[data-phase="3"] .phase-number {
+      background: var(--accent-phase3);
+    }
+
+    .phase[data-phase="4"] .phase-number {
+      background: var(--accent-phase4);
+    }
+
+    .phase[data-phase="5"] .phase-number {
+      background: var(--accent-phase5);
+    }
+
+    .phase[data-phase="6"] .phase-number {
+      background: var(--accent-phase6);
+    }
+
+    .phase[data-phase="7"] .phase-number {
+      background: var(--accent-phase7);
+    }
+
+    .phase-duration {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      letter-spacing: -0.01em;
+    }
+
+    .phase-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 4px 0 12px;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      transition: color 0.35s ease;
+      line-height: 1.2;
+    }
+
+    /* ────────── TOPIC CARDS ────────── */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .topic-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-cards);
+      padding: 16px;
+      transition: var(--transition-base);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .phase[data-phase="1"] .topic-card::before {
+      background: var(--accent-phase1);
+    }
+
+    .phase[data-phase="2"] .topic-card::before {
+      background: var(--accent-phase2);
+    }
+
+    .phase[data-phase="3"] .topic-card::before {
+      background: var(--accent-phase3);
+    }
+
+    .phase[data-phase="4"] .topic-card::before {
+      background: var(--accent-phase4);
+    }
+
+    .phase[data-phase="5"] .topic-card::before {
+      background: var(--accent-phase5);
+    }
+
+    .phase[data-phase="6"] .topic-card::before {
+      background: var(--accent-phase6);
+    }
+
+    .phase[data-phase="7"] .topic-card::before {
+      background: var(--accent-phase7);
+    }
+
+    .topic-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      background: var(--bg-card-hover);
+    }
+
+    .topic-card:hover::before {
+      opacity: 1;
+    }
+
+    .topic-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .topic-icon {
+      font-size: 16px;
+      color: var(--icon-color);
+      background: var(--icon-bg);
+      padding: 7px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--icon-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition-base);
+    }
+
+    .topic-card:hover .topic-icon {
+      border-color: var(--border-hover);
+    }
+
+    .phase[data-phase="1"] .topic-card:hover .topic-icon {
+      color: var(--accent-phase1);
+    }
+
+    .phase[data-phase="2"] .topic-card:hover .topic-icon {
+      color: var(--accent-phase2);
+    }
+
+    .phase[data-phase="3"] .topic-card:hover .topic-icon {
+      color: var(--accent-phase3);
+    }
+
+    .phase[data-phase="4"] .topic-card:hover .topic-icon {
+      color: var(--accent-phase4);
+    }
+
+    .phase[data-phase="5"] .topic-card:hover .topic-icon {
+      color: var(--accent-phase5);
+    }
+
+    .phase[data-phase="6"] .topic-card:hover .topic-icon {
+      color: var(--accent-phase6);
+    }
+
+    .phase[data-phase="7"] .topic-card:hover .topic-icon {
+      color: var(--accent-phase7);
+    }
+
+    .topic-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      transition: color 0.35s ease;
+    }
+
+    .topic-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      margin: 0;
+      transition: color 0.35s ease;
+    }
+
+    /* Tags inside cards */
+    .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .ttag {
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--tag-text);
+      letter-spacing: 0.02em;
+      transition: var(--transition-base);
+    }
+
+    /* ────────── FOOTER ────────── */
+    .plan-footer {
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .plan-footer p {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      line-height: 1.6;
+    }
+
+    .footer-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1rem;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: var(--transition-base);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .footer-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-hover);
+    }
+
+    .footer-cta i {
+      font-size: 16px;
+    }
+
+    /* ────────── ANIMATIONS ────────── */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ────────── SCROLLBAR ────────── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    [data-theme="dark"] ::-webkit-scrollbar-thumb {
+      background: hsl(222, 25%, 22%);
+      border-radius: 3px;
+    }
+
+    [data-theme="light"] ::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 3px;
+    }
+
+    /* ────────── RESPONSIVE ────────── */
+    @media (max-width: 480px) {
+      .hero {
+        padding: 4.5rem 1rem 2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-nav-inner {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════ BACK BUTTON ═══════ -->
+  <a href="AI_Engineer_Roadmap.html" class="back-link" id="back-link">
+    <i class="ti ti-arrow-left"></i>
+    <span>Roadmap</span>
+  </a>
+
+  <!-- ═══════ THEME TOGGLE ═══════ -->
+  <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+    <i id="theme-icon" class="ti ti-sun"></i>
+    <span id="toggle-label">Light mode</span>
+  </button>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <i class="ti ti-calendar-event"></i>
+      Kế hoạch 12 tháng • 6 giai đoạn
+    </div>
+    <h1>Lộ Trình Chi Tiết Trở Thành AI Engineer</h1>
+    <p>Từ nền tảng lập trình cốt lõi đến triển khai sản phẩm AI hoàn chỉnh — mỗi giai đoạn 2 tháng, được thiết kế để xây
+      dựng năng lực tích lũy và sẵn sàng cho thị trường Việt Nam.</p>
+  </section>
+
+  <!-- ═══════ STICKY TIMELINE NAV ═══════ -->
+  <nav class="timeline-nav" aria-label="Phase navigation">
+    <div class="timeline-nav-inner">
+      <button class="tn-btn" onclick="scrollToPhase(1)"><i class="ti ti-code" style="margin-right:4px"></i> GĐ
+        1</button>
+      <button class="tn-btn" onclick="scrollToPhase(2)"><i class="ti ti-message-chatbot" style="margin-right:4px"></i>
+        GĐ 2</button>
+      <button class="tn-btn" onclick="scrollToPhase(3)"><i class="ti ti-database-search" style="margin-right:4px"></i>
+        GĐ 3</button>
+      <button class="tn-btn" onclick="scrollToPhase(4)"><i class="ti ti-robot" style="margin-right:4px"></i> GĐ
+        4</button>
+      <button class="tn-btn" onclick="scrollToPhase(5)"><i class="ti ti-adjustments" style="margin-right:4px"></i> GĐ
+        5</button>
+      <button class="tn-btn" onclick="scrollToPhase(6)"><i class="ti ti-rocket" style="margin-right:4px"></i> GĐ
+        6</button>
+      <button class="tn-btn" onclick="scrollToPhase(7)"><i class="ti ti-trophy" style="margin-right:4px"></i> GĐ
+        7</button>
+    </div>
+  </nav>
+
+  <!-- ═══════ PHASES ═══════ -->
+  <main class="phases" id="phases-container">
+
+    <!-- ──── PHASE 1 ──── -->
+    <section class="phase" data-phase="1" id="phase-1">
+      <div class="phase-dot"></div>
+      <div class="phase-header">
+        <span class="phase-number">Giai đoạn 1</span>
+        <span class="phase-duration">Tháng 1 — 2</span>
+      </div>
+      <h2 class="phase-title">Nền Tảng Cốt Lõi</h2>
+      <div class="topics-grid">
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-code"></i></div>
+            <div class="topic-name">Lập trình Python cốt lõi</div>
+          </div>
+          <p class="topic-desc">Làm chủ Python (OOP, xử lý ngoại lệ, quản lý môi trường ảo, Type hints). Python là tất
+            cả
+            những gì bạn cần cho AI Engineering.
+          </p>
+          <div class="topic-tags">
+            <span class="ttag">Python</span>
+            <span class="ttag">OOP</span>
+            <span class="ttag">Type Hints</span>
+            <span class="ttag">Virtualenv</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-chart-dots-3"></i></div>
+            <div class="topic-name">Thao tác dữ liệu & Tensor</div>
+          </div>
+          <p class="topic-desc">Kỹ năng phân tích dữ liệu dạng bảng với Pandas, thao tác vector/ma trận cơ bản và khởi
+            tạo tensor bằng PyTorch.</p>
+          <div class="topic-tags">
+            <span class="ttag">Pandas</span>
+            <span class="ttag">NumPy</span>
+            <span class="ttag">PyTorch</span>
+            <span class="ttag">Tensor</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-math-function"></i></div>
+            <div class="topic-name">Toán học & Xác suất</div>
+          </div>
+          <p class="topic-desc">Hiểu bản chất của Gradient Descent, hàm Loss, phân phối xác suất, Bayes theorem
+            và hypothesis testing — nền tảng toán cho mọi thuật toán ML.</p>
+          <div class="topic-tags">
+            <span class="ttag">Gradient Descent</span>
+            <span class="ttag">Bayes</span>
+            <span class="ttag">Distributions</span>
+            <span class="ttag">Hypothesis Testing</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-binary-tree"></i></div>
+            <div class="topic-name">DSA Basics</div>
+          </div>
+          <p class="topic-desc">Cấu trúc dữ liệu và thuật toán cơ bản — cần thiết cho mọi buổi phỏng vấn kỹ thuật
+            tại FPT, VNG, VinAI.</p>
+          <div class="topic-tags">
+            <span class="ttag">Array & Hash</span>
+            <span class="ttag">Tree & Graph</span>
+            <span class="ttag">Sorting</span>
+            <span class="ttag">LeetCode</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-terminal-2"></i></div>
+            <div class="topic-name">Dev Tooling</div>
+          </div>
+          <p class="topic-desc">Sử dụng thành thạo Git/GitHub, các lệnh Linux CLI cơ bản và nguyên lý hoạt động của
+            Docker.</p>
+          <div class="topic-tags">
+            <span class="ttag">Git / GitHub</span>
+            <span class="ttag">Linux CLI</span>
+            <span class="ttag">Docker</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ──── PHASE 2 ──── -->
+    <section class="phase" data-phase="2" id="phase-2">
+      <div class="phase-dot"></div>
+      <div class="phase-header">
+        <span class="phase-number">Giai đoạn 2</span>
+        <span class="phase-duration">Tháng 3 — 4</span>
+      </div>
+      <h2 class="phase-title">Tương tác với LLMs & Prompt Engineering</h2>
+      <div class="topics-grid">
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-message-chatbot"></i></div>
+            <div class="topic-name">Kỹ thuật Prompting</div>
+          </div>
+          <p class="topic-desc">Viết System prompt định hình hành vi, ứng dụng Chain-of-Thought (CoT) và ReAct để giải
+            quyết các bài toán suy luận phức tạp.</p>
+          <div class="topic-tags">
+            <span class="ttag">System Prompt</span>
+            <span class="ttag">CoT</span>
+            <span class="ttag">ReAct</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-coin"></i></div>
+            <div class="topic-name">Tối ưu hóa API & Chi phí</div>
+          </div>
+          <p class="topic-desc">Quản lý Context Window, thiết lập Prompt caching để giảm thiểu chi phí token, và ép kiểu
+            đầu ra thành cấu trúc JSON chuẩn (Structured JSON output).</p>
+          <div class="topic-tags">
+            <span class="ttag">Context Window</span>
+            <span class="ttag">Prompt Caching</span>
+            <span class="ttag">JSON Output</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-cpu"></i></div>
+            <div class="topic-name">Vận hành Local Inference</div>
+          </div>
+          <p class="topic-desc">Cấu hình và tối ưu hóa tài nguyên VRAM trên các GPU cá nhân (như dòng RTX) để chạy mượt
+            mà các mô hình mã nguồn mở thông qua vLLM hoặc Ollama.</p>
+          <div class="topic-tags">
+            <span class="ttag">vLLM</span>
+            <span class="ttag">Ollama</span>
+            <span class="ttag">VRAM</span>
+            <span class="ttag">RTX GPU</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-shield-lock"></i></div>
+            <div class="topic-name">Kiểm soát an toàn</div>
+          </div>
+          <p class="topic-desc">Thiết kế bộ lọc đầu vào/đầu ra, kỹ năng phòng chống Prompt Injection cơ bản.</p>
+          <div class="topic-tags">
+            <span class="ttag">Input/Output Filter</span>
+            <span class="ttag">Prompt Injection</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ──── PHASE 3 ──── -->
+    <section class="phase" data-phase="3" id="phase-3">
+      <div class="phase-dot"></div>
+      <div class="phase-header">
+        <span class="phase-number">Giai đoạn 3</span>
+        <span class="phase-duration">Tháng 5 — 6</span>
+      </div>
+      <h2 class="phase-title">RAG Pipeline & Vector Databases</h2>
+      <div class="topics-grid">
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-file-text"></i></div>
+            <div class="topic-name">Tiền xử lý phi cấu trúc</div>
+          </div>
+          <p class="topic-desc">Phân tách văn bản thông minh (Semantic chunking, Metadata-aware chunking) từ các định
+            dạng phức tạp như tài liệu PDF, giao diện HTML.</p>
+          <div class="topic-tags">
+            <span class="ttag">Semantic Chunking</span>
+            <span class="ttag">Metadata Chunking</span>
+            <span class="ttag">PDF / HTML</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-database"></i></div>
+            <div class="topic-name">Thiết kế & Truy vấn Vector DB</div>
+          </div>
+          <p class="topic-desc">Khởi tạo, lập chỉ mục (Indexing) và thực hiện các luồng truy vấn (Hybrid search kết hợp
+            Dense và Sparse BM25) trên Chroma, Qdrant hoặc Pinecone.</p>
+          <div class="topic-tags">
+            <span class="ttag">Chroma</span>
+            <span class="ttag">Qdrant</span>
+            <span class="ttag">Pinecone</span>
+            <span class="ttag">Hybrid Search</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-git-merge"></i></div>
+            <div class="topic-name">Kiến trúc Retrieval nâng cao</div>
+          </div>
+          <p class="topic-desc">Cấu hình Multi-query retrieval, Parent-child chunking thông qua LangChain hoặc
+            LlamaIndex.</p>
+          <div class="topic-tags">
+            <span class="ttag">Multi-query</span>
+            <span class="ttag">LangChain</span>
+            <span class="ttag">LlamaIndex</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-chart-bar"></i></div>
+            <div class="topic-name">Đánh giá hệ thống</div>
+          </div>
+          <p class="topic-desc">Sử dụng các framework chuyên dụng (như RAGAS) để đo lường độ chính xác
+            (Precision/Recall) của thông tin được truy xuất.</p>
+          <div class="topic-tags">
+            <span class="ttag">RAGAS</span>
+            <span class="ttag">Precision</span>
+            <span class="ttag">Recall</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ──── PHASE 4 ──── -->
+    <section class="phase" data-phase="4" id="phase-4">
+      <div class="phase-dot"></div>
+      <div class="phase-header">
+        <span class="phase-number">Giai đoạn 4</span>
+        <span class="phase-duration">Tháng 7 — 8</span>
+      </div>
+      <h2 class="phase-title">AI Agents & Hệ Thống Tự Trị</h2>
+      <div class="topics-grid">
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-brain"></i></div>
+            <div class="topic-name">Thiết kế tư duy Agent</div>
+          </div>
+          <p class="topic-desc">Cấu hình bộ nhớ (ngắn hạn/dài hạn), định nghĩa và liên kết các công cụ (Tool use /
+            Function calling) để LLMs tương tác với môi trường ngoài.</p>
+          <div class="topic-tags">
+            <span class="ttag">Memory</span>
+            <span class="ttag">Tool Use</span>
+            <span class="ttag">Function Calling</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-users-group"></i></div>
+            <div class="topic-name">Quản trị Multi-agent</div>
+          </div>
+          <p class="topic-desc">Phân chia vai trò và luồng giao tiếp giữa các tác tử (ví dụ: mô hình Planner-Executor
+            trong AutoGen hoặc LangGraph).</p>
+          <div class="topic-tags">
+            <span class="ttag">AutoGen</span>
+            <span class="ttag">LangGraph</span>
+            <span class="ttag">Planner-Executor</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-lock-access"></i></div>
+            <div class="topic-name">Tích hợp & Bảo mật</div>
+          </div>
+          <p class="topic-desc">Áp dụng Agent vào các luồng nghiệp vụ thực tế (như phân tích mã độc, quét URL phát hiện
+            Phishing), và thao tác với Model Context Protocol (MCP).</p>
+          <div class="topic-tags">
+            <span class="ttag">MCP</span>
+            <span class="ttag">Malware Analysis</span>
+            <span class="ttag">Phishing Detection</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-eye-check"></i></div>
+            <div class="topic-name">Quy trình giám sát</div>
+          </div>
+          <p class="topic-desc">Thiết lập cơ chế kiểm duyệt Human-in-the-loop để con người có thể can thiệp ở các quyết
+            định quan trọng của Agent.</p>
+          <div class="topic-tags">
+            <span class="ttag">Human-in-the-loop</span>
+            <span class="ttag">Guardrails</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ──── PHASE 5 ──── -->
+    <section class="phase" data-phase="5" id="phase-5">
+      <div class="phase-dot"></div>
+      <div class="phase-header">
+        <span class="phase-number">Giai đoạn 5</span>
+        <span class="phase-duration">Tháng 9</span>
+      </div>
+      <h2 class="phase-title">Fine-Tuning & Tối ưu Mô Hình</h2>
+      <div class="topics-grid">
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-database-import"></i></div>
+            <div class="topic-name">Chuẩn bị dữ liệu huấn luyện</div>
+          </div>
+          <p class="topic-desc">Kỹ năng cào, làm sạch và định dạng dữ liệu đặc thù (như tiếng Việt) theo chuẩn ChatML
+            hoặc Alpaca; tạo dữ liệu tổng hợp (Synthetic data).</p>
+          <div class="topic-tags">
+            <span class="ttag">ChatML</span>
+            <span class="ttag">Alpaca</span>
+            <span class="ttag">Synthetic Data</span>
+            <span class="ttag">Vietnamese</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-adjustments"></i></div>
+            <div class="topic-name">Tinh chỉnh tham số (PEFT)</div>
+          </div>
+          <p class="topic-desc">Cấu hình thư viện Hugging Face Transformers và sử dụng LoRA/QLoRA để huấn luyện mô hình
+            hiệu quả mà không cần đến các cụm server GPU khổng lồ.</p>
+          <div class="topic-tags">
+            <span class="ttag">LoRA</span>
+            <span class="ttag">QLoRA</span>
+            <span class="ttag">HuggingFace</span>
+            <span class="ttag">PEFT</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-bolt"></i></div>
+            <div class="topic-name">Công cụ tăng tốc</div>
+          </div>
+          <p class="topic-desc">Sử dụng Unsloth để tối ưu hóa thời gian và bộ nhớ khi fine-tune.</p>
+          <div class="topic-tags">
+            <span class="ttag">Unsloth</span>
+            <span class="ttag">Memory Optimization</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-report-analytics"></i></div>
+            <div class="topic-name">Đo lường Benchmark</div>
+          </div>
+          <p class="topic-desc">Thiết lập các bài kiểm thử (MMLU, LM-Eval Harness) để đánh giá năng lực ngôn ngữ và độ
+            sai lệch sau khi huấn luyện.</p>
+          <div class="topic-tags">
+            <span class="ttag">MMLU</span>
+            <span class="ttag">LM-Eval Harness</span>
+            <span class="ttag">Benchmarking</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ──── PHASE 6 ──── -->
+    <section class="phase" data-phase="6" id="phase-6">
+      <div class="phase-dot"></div>
+      <div class="phase-header">
+        <span class="phase-number">Giai đoạn 6</span>
+        <span class="phase-duration">Tháng 10 — 11</span>
+      </div>
+      <h2 class="phase-title">MLOps, Multimodal & Frontend</h2>
+      <div class="topics-grid">
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-server"></i></div>
+            <div class="topic-name">Xây dựng API & Backend</div>
+          </div>
+          <p class="topic-desc">Triển khai luồng xử lý AI dưới dạng microservices bằng FastAPI (hoặc tích hợp dưới dạng
+            nền tảng kiến trúc Serverless), xử lý kết nối bất đồng bộ và Streaming chat qua WebSockets.</p>
+          <div class="topic-tags">
+            <span class="ttag">FastAPI</span>
+            <span class="ttag">Serverless</span>
+            <span class="ttag">WebSockets</span>
+            <span class="ttag">Async</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-photo-scan"></i></div>
+            <div class="topic-name">Thao tác Đa phương thức</div>
+          </div>
+          <p class="topic-desc">Tích hợp các API hoặc mô hình Local (như LLaVA) để kết hợp khả năng phân tích UI/hình
+            ảnh (Vision) và xử lý ngôn ngữ tự nhiên (NLP) đồng thời.</p>
+          <div class="topic-tags">
+            <span class="ttag">LLaVA</span>
+            <span class="ttag">Vision API</span>
+            <span class="ttag">Multimodal</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-layout"></i></div>
+            <div class="topic-name">Giao diện người dùng</div>
+          </div>
+          <p class="topic-desc">Dựng UI tương tác mượt mà bằng React/Next.js hoặc tạo bản mẫu thử nghiệm (prototype)
+            nhanh bằng Streamlit.</p>
+          <div class="topic-tags">
+            <span class="ttag">React</span>
+            <span class="ttag">Next.js</span>
+            <span class="ttag">Streamlit</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-package"></i></div>
+            <div class="topic-name">Đóng gói & Giám sát</div>
+          </div>
+          <p class="topic-desc">Viết Dockerfile/Docker Compose chuẩn hóa môi trường, sử dụng Langfuse hoặc LangSmith để
+            theo dõi chi phí (Cost) và độ trễ (Latency) khi đưa sản phẩm ra thực tế.</p>
+          <div class="topic-tags">
+            <span class="ttag">Docker Compose</span>
+            <span class="ttag">Langfuse</span>
+            <span class="ttag">LangSmith</span>
+            <span class="ttag">Observability</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ──── PHASE 7 ──── -->
+    <section class="phase" data-phase="7" id="phase-7">
+      <div class="phase-dot"></div>
+      <div class="phase-header">
+        <span class="phase-number">Giai đoạn 7</span>
+        <span class="phase-duration">Tháng 12</span>
+      </div>
+      <h2 class="phase-title">Capstone Project</h2>
+      <div class="topics-grid">
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-bulb"></i></div>
+            <div class="topic-name">Thiết kế sản phẩm</div>
+          </div>
+          <p class="topic-desc">Chọn bài toán thực tế từ thị trường VN, thiết kế kiến trúc hệ thống end-to-end
+            và lên wireframe cho sản phẩm AI hoàn chỉnh.</p>
+          <div class="topic-tags">
+            <span class="ttag">System Design</span>
+            <span class="ttag">Wireframe</span>
+            <span class="ttag">VN Market</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-server-cog"></i></div>
+            <div class="topic-name">Xây dựng Backend</div>
+          </div>
+          <p class="topic-desc">Tích hợp RAG pipeline + AI Agent vào FastAPI backend, với Docker Compose
+            để deploy một cách chuyên nghiệp.</p>
+          <div class="topic-tags">
+            <span class="ttag">RAG + Agent</span>
+            <span class="ttag">FastAPI</span>
+            <span class="ttag">Docker</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-devices"></i></div>
+            <div class="topic-name">Xây dựng Frontend</div>
+          </div>
+          <p class="topic-desc">Chat UI với streaming, file upload và responsive design — sử dụng Streamlit
+            hoặc React cơ bản.</p>
+          <div class="topic-tags">
+            <span class="ttag">Chat UI</span>
+            <span class="ttag">Streaming</span>
+            <span class="ttag">Responsive</span>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-head">
+            <div class="topic-icon"><i class="ti ti-brand-github"></i></div>
+            <div class="topic-name">Deploy & Portfolio</div>
+          </div>
+          <p class="topic-desc">Deploy sản phẩm lên cloud, viết README chuyên nghiệp, quay demo video
+            và setup GitHub portfolio — sẵn sàng cho tuyển dụng.</p>
+          <div class="topic-tags">
+            <span class="ttag">Cloud Deploy</span>
+            <span class="ttag">Documentation</span>
+            <span class="ttag">Portfolio</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="plan-footer">
+    <p>Lộ trình được thiết kế theo kiến trúc tích lũy — mỗi giai đoạn xây dựng trên nền tảng của giai đoạn trước. Hãy
+      đảm bảo nắm vững từng phần trước khi tiếp tục.</p>
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:1rem;">
+      <a href="AI_Engineer_Roadmap.html" class="footer-cta" style="margin-top:0;">
+        <i class="ti ti-checklist"></i>
+        Xem Roadmap
+      </a>
+      <a href="AI_Engineer_TechStack.html" class="footer-cta" style="margin-top:0;">
+        <i class="ti ti-books"></i>
+        Chi Tiết Tech Stack
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // ─── THEME TOGGLE ───
+    (function initTheme() {
+      const saved = localStorage.getItem('rm_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+      applyToggleUI(saved);
+    })();
+
+    function applyToggleUI(theme) {
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('toggle-label');
+      if (!icon) return;
+      if (theme === 'dark') {
+        icon.className = 'ti ti-sun';
+        if (label) label.textContent = 'Light mode';
+      } else {
+        icon.className = 'ti ti-moon';
+        if (label) label.textContent = 'Dark mode';
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('rm_theme', next);
+      applyToggleUI(next);
+    }
+
+    // ─── SCROLL TO PHASE ───
+    function scrollToPhase(n) {
+      const el = document.getElementById('phase-' + n);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      // Update active nav button
+      document.querySelectorAll('.tn-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === n - 1);
+      });
+    }
+
+    // ─── INTERSECTION OBSERVER — highlight nav on scroll ───
+    const phaseEls = document.querySelectorAll('.phase');
+    const navBtns = document.querySelectorAll('.tn-btn');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = parseInt(entry.target.dataset.phase) - 1;
+          navBtns.forEach((btn, i) => btn.classList.toggle('active', i === idx));
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -70% 0px',
+      threshold: 0
+    });
+
+    phaseEls.forEach(p => observer.observe(p));
+
+    // ─── SCROLL-TRIGGERED ANIMATIONS ───
+    const animObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    phaseEls.forEach(p => {
+      p.style.animationPlayState = 'paused';
+      animObserver.observe(p);
+    });
+  </script>
+
+</body>
+
+</html>
