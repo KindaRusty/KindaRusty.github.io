@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="View menu details, student reviews, prices, and directions to Bun Bo Vy Da - Authentic beef noodle soup near Swinburne Da Nang.">
+  <title>Bun Bo Vy Da | Budget Food Guide Swinburne Da Nang</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Material Symbols Outlined -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION
+       ========================================== -->
+  <header class="header-navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="material-symbols-outlined logo-icon">soup_kitchen</span> SwinFood
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><span class="material-symbols-outlined icon-sm">home</span> Home</a>
+          </li>
+          <li><a href="restaurant-list.html" class="nav-link"><span
+                class="material-symbols-outlined icon-sm">restaurant</span> Restaurants</a></li>
+          <li><a href="restaurant-detail.html" class="nav-link active"><span
+                class="material-symbols-outlined icon-sm">menu_book</span> Detail</a></li>
+          <li><a href="saving-tips.html" class="nav-link"><span class="material-symbols-outlined icon-sm">savings</span>
+              Saving Tips</a></li>
+          <li><a href="#" class="nav-link disabled"><span class="material-symbols-outlined icon-sm">info</span> About
+              Us</a></li>
+          <li><a href="#" class="nav-link disabled"><span class="material-symbols-outlined icon-sm">mail</span>
+              Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="saving-tips.html" class="btn btn-primary">Saving Tips</a>
+        </div>
+      </nav>
+
+      <!-- Mobile Hamburger Icon -->
+      <button class="hamburger-btn" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="nav-overlay"></div>
+  <aside class="mobile-nav-drawer" aria-label="Mobile navigation">
+    <div>
+      <div class="brand-logo" style="margin-bottom: var(--space-32);">
+        <span class="material-symbols-outlined logo-icon">soup_kitchen</span> SwinFood
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html" class="mobile-nav-link"><span class="material-symbols-outlined">home</span> Home</a></li>
+        <li><a href="restaurant-list.html" class="mobile-nav-link"><span class="material-symbols-outlined">restaurant</span> Restaurant List</a></li>
+        <li><a href="restaurant-detail.html" class="mobile-nav-link active"><span class="material-symbols-outlined">menu_book</span> Restaurant Detail</a></li>
+        <li><a href="saving-tips.html" class="mobile-nav-link"><span class="material-symbols-outlined">savings</span> Budget Saving Tips</a></li>
+        <li><a href="#" class="mobile-nav-link disabled" aria-disabled="true" style="opacity:0.5;"><span class="material-symbols-outlined">info</span> About Us</a></li>
+        <li><a href="#" class="mobile-nav-link disabled" aria-disabled="true" style="opacity:0.5;"><span class="material-symbols-outlined">mail</span> Contact</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       MAIN CONTENT
+       ========================================== -->
+  <main>
+
+    <!-- DETAIL HERO IMAGE BANNER -->
+    <section class="detail-hero">
+      <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=1600&q=80"
+        alt="Bun Bo Vy Da restaurant banner image">
+      <div class="detail-hero-overlay">
+        <div class="container">
+          <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+            <span class="tag tag-coral"><span class="material-symbols-outlined icon-sm">badge</span> 10% Student ID
+              Discount</span>
+            <span class="tag tag-teal"><span class="material-symbols-outlined icon-sm">directions_walk</span> Under
+              500m</span>
+          </div>
+          <h1 id="restaurant-name">Bun Bo Vy Da - 2 Thang 9</h1>
+          <p style="color: rgba(255,255,255,0.9); margin-bottom: 0;">📍 110 2 Thang 9, Hai Chau District, Da Nang City (11 minutes walk from Swinburne Campus)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK INFO DATA CARDS & MAIN CONTENT -->
+    <div class="container">
+      <div class="info-cards-grid">
+        <div class="info-card">
+          <div class="info-card-icon"><span class="material-symbols-outlined icon-lg">payments</span></div>
+          <div class="info-card-value">35k – 45k ₫</div>
+          <div class="info-card-label">Avg. Price / Dish</div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon"><span class="material-symbols-outlined icon-lg">star</span></div>
+          <div class="info-card-value">4.8 / 5.0</div>
+          <div class="info-card-label">Swinburne Rating</div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon"><span class="material-symbols-outlined icon-lg">directions_walk</span></div>
+          <div class="info-card-value">450 meters</div>
+          <div class="info-card-label">Distance from Campus</div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon"><span class="material-symbols-outlined icon-lg">schedule</span></div>
+          <div class="info-card-value">06:00 – 21:00</div>
+          <div class="info-card-label">Opening Hours</div>
+        </div>
+      </div>
+
+      <!-- RESTAURANT INTRODUCTION & OVERVIEW -->
+      <article
+        style="background: var(--white); padding: var(--space-40); border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: var(--space-48);">
+        <h2>About Bun Bo Vy Da</h2>
+        <p>
+          Bun Bo Vy Da is a favorite dining destination for hundreds of Swinburne Da Nang students every morning and
+          afternoon. Conveniently located near the campus, the restaurant is famous for its 12-hour slow-cooked bone
+          broth, delivering authentic Hue flavors without artificial additives.
+        </p>
+        <p>
+          Swinburne students who present a valid physical or digital student card receive an instant 10% discount on
+          their total bill along with a complimentary glass of refreshing iced herbal tea.
+        </p>
+      </article>
+
+      <!-- MENU SECTION (3 HEADING LEVELS) -->
+      <section class="menu-section">
+        <h2 id="menu-title">Detailed Menu & Pricing</h2>
+        <p>Standard menu prices (Before applying 10% Swinburne student discount):</p>
+
+        <!-- Menu Group 1: Main Courses -->
+        <h3 class="menu-category-title">1. Main Courses (Beef Noodle Soup)</h3>
+        <div class="menu-items-grid">
+          <div class="menu-item-row">
+            <div>
+              <div class="menu-item-name">Special Beef Shank Noodle Soup</div>
+              <div class="menu-item-desc">Rare beef brisket + tender shank slice in hot spicy broth</div>
+            </div>
+            <div class="menu-item-price">35,000 ₫</div>
+          </div>
+
+          <div class="menu-item-row">
+            <div>
+              <div class="menu-item-name">Pork Knuckle Noodle Soup</div>
+              <div class="menu-item-desc">Chewy pork knuckle or tendon knuckle slow-cooked in chili oil</div>
+            </div>
+            <div class="menu-item-price">40,000 ₫</div>
+          </div>
+
+          <div class="menu-item-row">
+            <div>
+              <div class="menu-item-name">Vy Da Signature Combination Bowl</div>
+              <div class="menu-item-desc">Loaded with brisket, rare beef, crab sausage, and pork roll</div>
+            </div>
+            <div class="menu-item-price">45,000 ₫</div>
+          </div>
+
+          <div class="menu-item-row">
+            <div>
+              <div class="menu-item-name">Hue Crab Meatball Bowl</div>
+              <div class="menu-item-desc">Homemade crab sausage balls infused with lemongrass</div>
+            </div>
+            <div class="menu-item-price">35,000 ₫</div>
+          </div>
+        </div>
+
+        <!-- Menu Group 2: Side Dishes -->
+        <h3 class="menu-category-title">2. Side Dishes & Extras</h3>
+        <div class="menu-items-grid">
+          <div class="menu-item-row">
+            <div>
+              <div class="menu-item-name">Hue Wrapped Pork Roll</div>
+              <div class="menu-item-desc">Banana leaf wrapped savory sausage</div>
+            </div>
+            <div class="menu-item-price">5,000 ₫ / piece</div>
+          </div>
+
+          <div class="menu-item-row">
+            <div>
+              <div class="menu-item-name">Extra Crab Sausage Side Bowl</div>
+              <div class="menu-item-desc">Freshly steamed crab balls side portion</div>
+            </div>
+            <div class="menu-item-price">10,000 ₫</div>
+          </div>
+        </div>
+
+        <!-- Menu Group 3: Refreshing Drinks -->
+        <h3 class="menu-category-title">3. Refreshing Beverages</h3>
+        <div class="menu-items-grid">
+          <div class="menu-item-row">
+            <div>
+              <div class="menu-item-name">Herbal Iced Tea</div>
+              <div class="menu-item-desc">Traditional cooling herbal tea (Free for Swinburne Students)</div>
+            </div>
+            <div class="menu-item-price">5,000 ₫</div>
+          </div>
+
+          <div class="menu-item-row">
+            <div>
+              <div class="menu-item-name">Fresh Soy / Mung Bean Milk</div>
+              <div class="menu-item-desc">Artisanal plant-based milk served cold</div>
+            </div>
+            <div class="menu-item-price">10,000 ₫</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REVIEWS SECTION -->
+      <section style="margin-bottom: var(--space-48);">
+        <h2>Student Reviews & Community Feedback</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-24);">
+
+          <div
+            style="background: var(--white); padding: var(--space-24); border-radius: var(--radius); box-shadow: var(--shadow-sm); border: 1px solid var(--border-light);">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-12);">
+              <span style="font-weight: 700; color: var(--charcoal);">Tran Hoang Nam - Computer Science Year 2</span>
+              <span class="rating-badge"><span class="material-symbols-outlined">star</span> 5.0</span>
+            </div>
+            <p style="font-size: 0.9rem; color: #475569; margin-bottom: 0;">
+              "Rich and authentic Hue broth, generous beef portions for 35k. Presenting Swinburne ID gets 10% off down
+              to 31.5k ₫, incredible value!"
+            </p>
+          </div>
+
+          <div
+            style="background: var(--white); padding: var(--space-24); border-radius: var(--radius); box-shadow: var(--shadow-sm); border: 1px solid var(--border-light);">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-12);">
+              <span style="font-weight: 700; color: var(--charcoal);">Le Thu Thao - Business Major</span>
+              <span class="rating-badge"><span class="material-symbols-outlined">star</span> 4.5</span>
+            </div>
+            <p style="font-size: 0.9rem; color: #475569; margin-bottom: 0;">
+              "Clean dining space, super friendly owner. It takes only 5 minutes walking from school campus, perfect
+              lunch spot between classes."
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MAP & DIRECTIONS SECTION -->
+      <section
+        style="background: var(--white); padding: var(--space-40); border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: var(--space-48);">
+        <h2>Location & Campus Walking Directions</h2>
+        <p>Map showing Bun Bo Vy Da location relative to 16 Đ. 2 Tháng 9 Campus (900m distance):</p>
+        <div style="height: 320px; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: var(--space-16);">
+          <iframe
+            src="https://maps.google.com/maps?q=16%20Đ.%202%20Tháng%209,%20Hòa%20Cường,%20Đà%20Nẵng&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy"
+            title="Directions map to Bun Bo Vy Da from Campus">
+          </iframe>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Bun+Bo+Vy+Da+110+2+Thang+9+Da+Nang" target="_blank"
+          class="btn btn-secondary"><span class="material-symbols-outlined">map</span> View on Google Maps</a>
+      </section>
+
+      <!-- MANDATORY REQUIREMENT: LEAVE A REVIEW FORM -->
+      <section class="review-form-container">
+        <h2>Leave a Review</h2>
+        <p>Share your dining experience to assist fellow Swinburne students in discovering great places!</p>
+
+        <!-- Alert Notification on Submit -->
+        <div id="form-success-alert"
+          style="display: none; padding: 16px; background: var(--teal-light); color: var(--teal); border-radius: var(--radius-sm); margin-bottom: var(--space-20); font-weight: 600;">
+        </div>
+
+        <form id="review-form">
+          <div class="form-group">
+            <label for="name">Your Name & Major</label>
+            <input type="text" id="name" class="form-control" placeholder="e.g. John Doe (Swinburne IT Year 2)"
+              autocomplete="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="rating">Rating (Stars)</label>
+            <select id="rating" class="form-control" required>
+              <option value="5 Stars - Excellent">⭐⭐⭐⭐⭐ 5/5 - Excellent, highly recommended!</option>
+              <option value="4 Stars - Good">⭐⭐⭐⭐ 4/5 - Good food & value</option>
+              <option value="3 Stars - Average">⭐⭐⭐ 3/5 - Average experience</option>
+              <option value="2 Stars - Needs Improvement">⭐⭐ 2/5 - Below expectations</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="comment">Detailed Review</label>
+            <textarea id="comment" class="form-control" rows="4"
+              placeholder="Share details about flavor, service speed, price value, and hygiene..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="padding: 14px 32px;">Submit Review</button>
+        </form>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="material-symbols-outlined" style="color:var(--coral);">soup_kitchen</span> SwinFood Guide
+          </div>
+          <p style="color: #94a3b8; font-size: 0.9rem;">
+            DCO20004 - User Interface Design Assessment 3.<br>
+            Optimizing dining experiences for Swinburne University of Technology Da Nang students.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-title">Main Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="restaurant-list.html">Restaurant List</a></li>
+            <li><a href="restaurant-detail.html">Restaurant Detail</a></li>
+            <li><a href="saving-tips.html">Saving Tips</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Student Info</h4>
+          <ul class="footer-links">
+            <li><strong>Nguyen Thanh Kien</strong></li>
+            <li>ID: 105507742</li>
+            <li>Swinburne Da Nang Campus</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Campus Location</h4>
+          <p style="font-size: 0.88rem; color: #94a3b8;">
+            16 Đ. 2 Tháng 9, Hòa Cường, Đà Nẵng 550000, Việt Nam
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 SwinFood Guide Da Nang. All rights reserved. Built with Be Vietnam Pro & Material Symbols.
+        </div>
+        <div>DCO20004 Assessment 3 Prototype</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>
