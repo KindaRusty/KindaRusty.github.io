@@ -6,14 +6,14 @@
     <title>Travel Animator: turn your trip into a map video</title>
     <meta
       name="description"
-      content="A free, open-source studio for Windows and Android that turns your trip into a vertical map video. Add the legs, drop in your photos, pick a look and export an MP4. Everything stays on your device."
+      content="A free, open-source studio for Windows and Android that turns your trip into a vertical map video. Pick your photos and the app proposes the trip, or add the legs yourself. Choose a look and export an MP4. Everything stays on your device."
     />
     <meta name="theme-color" content="#ffe04a" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Travel Animator: turn your trip into a map video" />
     <meta
       property="og:description"
-      content="Add the legs, drop in your photos, pick a look and export a vertical MP4. Free and open source, for Windows and Android."
+      content="Pick your photos, let the app sort them into a trip, choose a look and export a vertical MP4. Free and open source, for Windows and Android."
     />
     <meta property="og:image" content="https://kindarusty.github.io/assets/img/og.jpg" />
     <meta property="og:url" content="https://kindarusty.github.io/" />
@@ -53,6 +53,7 @@
       </a>
       <nav class="links" aria-label="Sections">
         <a href="#trip" data-vi="Chuyến đi" data-ja="旅の行程" data-zh="行程">The trip</a>
+        <a href="#photos" data-vi="Từ ảnh" data-ja="写真から" data-zh="从照片开始">From photos</a>
         <a href="#features" data-vi="Tính năng" data-ja="機能" data-zh="功能">Features</a>
         <a href="#looks" data-vi="Bộ kiểu" data-ja="スタイル" data-zh="风格">Looks</a>
         <a href="#download" data-vi="Tải về" data-ja="ダウンロード" data-zh="下载">Download</a>
@@ -77,10 +78,8 @@
             <span data-vi="Miễn phí · Mã nguồn mở · Windows &amp; Android" data-ja="無料・オープンソース・Windows &amp; Android" data-zh="免费 · 开源 · Windows &amp; Android">Free · Open source · Windows &amp; Android</span>
           </p>
           <h1 data-vi="Biến chuyến đi thành <em>video bản đồ</em>" data-ja="旅の思い出を<wbr><em>地図動画</em>に" data-zh="把旅程变成<wbr><em>地图视频</em>">Turn your trip into a <em>map video</em></h1>
-          <p class="lead" data-vi="Thêm các chặng, thả ảnh vào đúng nơi đã chụp, chọn một bộ kiểu rồi xuất video MP4 dọc. Không cần tài khoản, mọi thứ nằm trên máy của bạn." data-ja="行程を追加し、写真を撮った場所に置いて、スタイルを選んだら縦型の MP4に書き出すだけ。アカウントは不要で、データはすべてお使いの端末に残ります。" data-zh="添加行程，把照片放到拍摄的地点，选一种风格，就能导出竖屏 MP4。无需账号，所有内容都留在你的设备上。">
-            Add the legs, drop each photo where you took it, pick a look and export a vertical MP4. No account,
-            nothing uploaded: it all stays on your device.
-          </p>
+          <p class="lead" data-vi="Chọn ảnh để app tự xếp thành chuyến đi, hoặc tự thêm từng chặng. Chọn một bộ kiểu rồi xuất video MP4 dọc. Không cần tài khoản, mọi thứ nằm trên máy của bạn." data-ja="写真を選ぶだけで、アプリが旅の行程にまとめます。自分で行程を追加することもできます。スタイルを選んだら縦型の MP4に書き出すだけ。アカウントは不要で、データはすべてお使いの端末に残ります。" data-zh="选好照片，应用会自动整理成行程，也可以自己逐段添加。选一种风格，就能导出竖屏 MP4。无需账号，所有内容都留在你的设备上。">Pick your photos and the app sorts them into a trip, or add the legs yourself. Choose a look and export a
+            vertical MP4. No account, nothing uploaded: it all stays on your device.</p>
           <div class="cta">
             <a class="btn primary" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator-Setup.exe">
               <svg><use href="#i-win" /></svg><span data-vi="Tải cho Windows" data-ja="Windows 版を入手" data-zh="下载 Windows 版">Get it for Windows</span>
@@ -240,6 +239,26 @@
         </div>
       </section>
 
+      <!-- A trip proposed from the photos themselves. -->
+      <section id="photos" class="from">
+        <div class="from-text">
+          <div class="reveal">
+            <p class="kicker" data-vi="Mới: tạo từ ảnh" data-ja="新機能：写真から作成" data-zh="新功能：从照片创建">New: from your photos</p>
+            <h2 data-vi="Chọn album, <em>có chuyến đi</em>" data-ja="アルバムを選べば<wbr><em>旅ができる</em>" data-zh="选好相册，<wbr><em>行程就有了</em>">Pick the album, <em>get the trip</em></h2>
+            <p data-vi="Ảnh có lưu nơi chụp và giờ chụp. App đọc các thông tin đó ngay trên máy, xếp ảnh theo từng nơi, từng ngày rồi đề xuất các chặng. Bạn xem lại, sửa chỗ cần sửa rồi tạo chuyến đi." data-ja="写真には撮影した場所と日時が記録されています。アプリはそれを端末の中で読み取り、場所と日ごとにまとめて行程を提案します。内容を確認し、必要なところを直して作成してください。" data-zh="照片会记录拍摄的地点和时间。应用在你的设备上读取这些信息，按地点和日期整理照片，并给出行程建议。你只需检查、修改，然后创建。">Photos remember where and when they were taken. The app reads that on your device, sorts them into places
+              and days, and proposes the legs. You check them, change what you like, and create the trip.</p>
+          </div>
+          <ul class="ticks reveal">
+            <li data-vi="Bỏ ảnh mờ và ảnh gần giống nhau" data-ja="ぶれた写真や似た写真を除外" data-zh="自动略过模糊和重复的照片">Leaves out blurred shots and near copies</li>
+            <li data-vi="Tự chọn 2, 4 hoặc 6 ảnh cho mỗi nơi" data-ja="1か所あたり 2・4・6枚から選択" data-zh="每个地点可选 2、4 或 6 张">You choose 2, 4 or 6 photos per place</li>
+            <li data-vi="Ảnh không lưu nơi chụp? Bạn tự chọn nơi" data-ja="場所の記録がない写真は、自分で場所を指定" data-zh="照片没有地点信息？自己选一个">A photo without a place? Choose the place yourself</li>
+          </ul>
+        </div>
+        <figure class="window sheet reveal">
+          <img src="assets/img/photos.webp" alt="The app proposing four legs from eleven photos: Shanghai, Suzhou, Hangzhou, Shanghai" loading="lazy" width="1400" height="1324" />
+        </figure>
+      </section>
+
       <!-- Features. -->
       <section id="features" class="features">
         <div class="head reveal">
@@ -289,6 +308,20 @@
               own volume.
             </p>
           </article>
+          <article class="card reveal">
+            <h3 data-vi="Làm mờ khuôn mặt" data-ja="顔をぼかす" data-zh="模糊人脸">Blur faces</h3>
+            <p data-vi="App tự tìm khuôn mặt và làm mờ, ngay trên máy. Có lúc app sẽ sót, nên bạn xem lại từng ảnh và kéo để che thêm." data-ja="アプリが端末の中で顔を探してぼかします。見落とすこともあるので、写真ごとに確認し、残りはドラッグで隠してください。" data-zh="应用在你的设备上查找人脸并加以模糊。可能会有遗漏，请逐张检查，再拖动遮住其余部分。">The app looks for faces and covers them, on your device. It can miss some, so check each photo and drag over
+              the rest.</p>
+          </article>
+          <article class="card reveal">
+            <h3 data-vi="Máy tính và điện thoại" data-ja="パソコンとスマホで" data-zh="电脑手机都能接着做">Computer and phone</h3>
+            <p data-vi="Lưu cả dự án kèm ảnh thành một file rồi mở trên máy kia. Bắt đầu trên điện thoại, làm tiếp trên màn hình lớn." data-ja="プロジェクトを写真ごと 1つのファイルに保存し、別の端末で開けます。スマホで始めて、続きは大きな画面で。" data-zh="把项目连同照片存成一个文件，在另一台设备上打开。手机上开始，大屏幕上完成。">Save a project as one file, photos included, and open it on the other device. Start on the phone, finish on
+              the big screen.</p>
+          </article>
+          <article class="card reveal">
+            <h3 data-vi="Vừa độ dài, có ảnh bìa" data-ja="ちょうどいい長さと表紙" data-zh="合适的时长，还有封面">The right length, and a cover</h3>
+            <p data-vi="Chỉnh video về 15, 30 hoặc 60 giây, trong mức số ảnh cho phép. Rồi lưu một khoảnh khắc bất kỳ làm ảnh bìa." data-ja="15秒、30秒、60秒を目安に、写真の枚数に応じて調整します。好きな瞬間を表紙の画像として保存できます。" data-zh="在照片数量允许的范围内，把视频调整到 15、30 或 60 秒。任意瞬间都能存为封面图。">Aim for 15, 30 or 60 seconds, as far as your photos allow. Then save any moment as a cover picture.</p>
+          </article>
           <article class="card yellow reveal">
             <h3 data-vi="Kéo tới đâu, xem tới đó" data-ja="動かして、すぐ確認" data-zh="拖到哪里，看到哪里">Scrub and see</h3>
             <p data-vi="Bản xem trước chạy ngay trong app. Kéo dòng thời gian để xem từng khoảnh khắc trước khi xuất." data-ja="プレビューはアプリの中でそのまま再生。書き出す前に、タイムラインを動かして好きな瞬間を確認できます。" data-zh="预览直接在应用里播放。导出之前，拖动时间轴就能查看任意瞬间。">
@@ -303,9 +336,9 @@
         <div class="head reveal">
           <p class="kicker" data-vi="Bộ kiểu" data-ja="スタイル" data-zh="风格">Looks</p>
           <h2 data-vi="Bốn bộ kiểu, <em>một cú bấm</em>" data-ja="4つのスタイルを<wbr><em>ワンタップで</em>" data-zh="四种风格，<wbr><em>一键切换</em>">Four looks, <em>one tap</em></h2>
-          <p data-vi="Cùng một khoảnh khắc ở Tô Châu trong bốn bộ kiểu. Bộ kiểu đổi màu bản đồ, đường đi, khung ảnh và cách ảnh xuất hiện, sau đó bạn vẫn chỉnh từng màu được." data-ja="蘇州の同じ場面を 4つのスタイルで。地図の色、ルートの線、写真のフレーム、写真の現れ方がまとめて変わります。色はあとから 1つずつ変更できます。" data-zh="苏州的同一瞬间，四种不同风格。风格会改变地图颜色、路线、照片边框和照片出现的方式，之后每种颜色仍可单独调整。">
+          <p data-vi="Cùng một khoảnh khắc ở Tô Châu trong bốn bộ kiểu. Bộ kiểu đổi màu bản đồ, đường đi, khung ảnh và cách ảnh xuất hiện, sau đó bạn vẫn chỉnh từng màu được, hoặc lấy màu từ chính ảnh của mình." data-ja="蘇州の同じ場面を 4つのスタイルで。地図の色、ルートの線、写真のフレーム、写真の現れ方がまとめて変わります。色はあとから 1つずつ変更でき、自分の写真から取り込むこともできます。" data-zh="苏州的同一瞬间，四种不同风格。风格会改变地图颜色、路线、照片边框和照片出现的方式，之后每种颜色仍可单独调整，也可以从你的照片中取色。">
             The same moment in Suzhou in each look. A look sets the map colors, the route lines, the photo frame and
-            how photos enter; you can still change every color after.
+            how photos enter; you can still change every color after, or take the colors from your own photos.
           </p>
         </div>
         <div class="look-row">
@@ -319,7 +352,7 @@
       <!-- Phone. -->
       <section class="pocket">
         <div class="pocket-img reveal">
-          <img src="assets/img/phone.webp" alt="Travel Animator on an Android phone" loading="lazy" width="640" height="1385" />
+          <img src="assets/img/phone.webp" alt="Travel Animator on an Android phone, in the dark look" loading="lazy" width="640" height="1385" />
         </div>
         <div class="pocket-text reveal">
           <p class="kicker" data-vi="Trên điện thoại" data-ja="スマホでも" data-zh="在手机上">On your phone</p>
@@ -331,7 +364,8 @@
           <ul class="ticks">
             <li data-vi="Chạy offline, không cần máy chủ" data-ja="オフラインで動作、サーバー不要" data-zh="离线运行，无需服务器">Works offline, no server</li>
             <li data-vi="Tự báo khi có bản mới, kiểm tra chữ ký trước khi cài" data-ja="新しい版をお知らせし、署名を確認してから更新" data-zh="有新版本时提醒你，安装前先验证签名">Tells you about new versions and checks their signature</li>
-            <li data-vi="Giao diện 4 ngôn ngữ, tự chọn góc, viền và màu nhấn" data-ja="4言語の画面、角・枠線・アクセント色も自由に" data-zh="4 种界面语言，边角、边框和强调色任你选">4 interface languages, your choice of corners, edges and accent</li>
+            <li data-vi="Chia sẻ video ngay từ app" data-ja="完成した動画をアプリからそのまま共有" data-zh="在应用里直接分享完成的视频">Share the finished video straight from the app</li>
+            <li data-vi="Giao diện sáng hoặc tối, 4 ngôn ngữ" data-ja="ライトとダーク、4言語の画面" data-zh="浅色或深色界面，支持 4 种语言">Light or dark, in 4 interface languages</li>
           </ul>
         </div>
       </section>
