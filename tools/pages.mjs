@@ -16,6 +16,9 @@ const LANGS = {
     title: 'Travel Animator: làm video bản đồ du lịch miễn phí, không logo',
     text: 'Biến chuyến đi thành video bản đồ dọc cho TikTok, Reels, Shorts. Chọn ảnh, app tự vẽ đường đi, xuất MP4. Miễn phí, mã nguồn mở, chạy trên trình duyệt, Windows và Android. Không cần tài khoản, ảnh không bị tải lên đâu cả.',
     sound: 'Bật tiếng',
+    tour: 'Travel Animator trong 47 giây',
+    about:
+      'Chuyến đi từ Hà Nội tới Bắc Kinh, Vạn Lý Trường Thành và Thượng Hải cho thấy app làm được gì: tạo chuyến đi từ ảnh, vẽ đường từ file GPX, bộ kiểu, nhạc, chú thích và xuất MP4.',
   },
   ja: {
     tag: 'ja',
@@ -23,6 +26,9 @@ const LANGS = {
     title: 'Travel Animator：旅行の地図動画を無料で作成、ロゴなし',
     text: '旅の写真から、ルートが動く縦型の地図動画を作れます。TikTok、リール、ショートに。ブラウザー、Windows、Android 対応の無料オープンソース。アカウントは不要で、写真は送信されません。',
     sound: '音を出す',
+    tour: '47秒でわかる Travel Animator',
+    about:
+      'ハノイから北京、万里の長城、上海への旅で、写真からの旅の作成、GPXのルート、スタイル、音楽、キャプション、MP4の書き出しを紹介します。',
   },
   zh: {
     tag: 'zh-Hans',
@@ -30,6 +36,8 @@ const LANGS = {
     title: 'Travel Animator：免费制作旅行地图视频，无水印',
     text: '把旅程变成竖屏地图动画视频，适合抖音、Reels 和 Shorts。选好照片，自动画出路线，导出 MP4。免费开源，支持浏览器、Windows 和 Android。无需账号，照片不会上传。',
     sound: '打开声音',
+    tour: '47 秒看懂 Travel Animator',
+    about: '从河内到北京、长城和上海的旅程，展示从照片生成行程、GPX 路线、风格、音乐、说明文字和导出 MP4。',
   },
 };
 // Browsers keep the style and the script for ten minutes. A new address for every change stops a new page from
@@ -67,7 +75,8 @@ function translate(html, lang) {
       if (!end) throw new Error('no end tag: ' + all.slice(0, 80));
       depth += end[1] ? -1 : 1;
     }
-    out += html.slice(at, m.index) + `<${tag}${attributes.replace(/\s+data-(vi|ja|zh)="[^"]*"/g, '')}>${text}`;
+    out +=
+      html.slice(at, m.index) + `<${tag}${attributes.replace(/\s+data-(vi|ja|zh)="[^"]*"/g, '')}>${text}`;
     at = open.lastIndex = end.index;
   }
   return out + html.slice(at);
@@ -80,25 +89,42 @@ const pick = re => {
 const title = pick(/<title>(.*?)<\/title>/),
   text = pick(/<meta\s+name="description"\s+content="([^"]*)"/);
 
+const tour = /"name": "([^"]*47 seconds)", "description": "([^"]*)"/.exec(source);
+
 for (const [lang, l] of Object.entries(LANGS)) {
   let html = translate(source, lang);
+  html = html.replaceAll(tour[1], l.tour).replaceAll(tour[2], l.about);
   html = html.replaceAll(title, l.title).replaceAll(text, l.text);
   html = swap(html, '<html lang="en">', `<html lang="${l.tag}">`);
-  html = swap(html, `<link rel="canonical" href="${SITE}/" />`, `<link rel="canonical" href="${SITE}/${lang}/" />`);
+  html = swap(
+    html,
+    `<link rel="canonical" href="${SITE}/" />`,
+    `<link rel="canonical" href="${SITE}/${lang}/" />`,
+  );
   html = swap(html, `property="og:url" content="${SITE}/"`, `property="og:url" content="${SITE}/${lang}/"`);
   html = swap(html, 'property="og:locale" content="en_US"', `property="og:locale" content="${l.og}"`);
   // These pages have one language: nothing to guess.
   html = html.replace(/ *<script id="guess">[\s\S]*?<\/script>\n/, '');
   html = html.replace(/ aria-current="true"/, '');
   html = swap(html, `data-lang="${lang}"`, `data-lang="${lang}" aria-current="true"`);
-  html = html.replaceAll('demo-en.mp4', `demo-${lang}.mp4`).replaceAll('poster-en.webp', `poster-${lang}.webp`);
+  html = html
+    .replaceAll('demo-en.mp4', `demo-${lang}.mp4`)
+    .replaceAll('poster-en.webp', `poster-${lang}.webp`);
+  if (lang === 'vi') html = html.replaceAll('/tour-en.', '/tour-vi.');
   html = swap(html, 'aria-label="Sound on"', `aria-label="${l.sound}"`);
-  html = html.replace('<!doctype html>\n', '<!doctype html>\n<!-- Made from ../index.html by tools/pages.mjs. Change that file. -->\n');
+  html = html.replace(
+    '<!doctype html>\n',
+    '<!doctype html>\n<!-- Made from ../index.html by tools/pages.mjs. Change that file. -->\n',
+  );
   fs.mkdirSync(path.join(root, lang), { recursive: true });
   fs.writeFileSync(path.join(root, lang, 'index.html'), html);
 }
 
-const alternates = [['en', ''], ...Object.entries(LANGS).map(([lang, l]) => [l.tag, lang + '/']), ['x-default', '']]
+const alternates = [
+  ['en', ''],
+  ...Object.entries(LANGS).map(([lang, l]) => [l.tag, lang + '/']),
+  ['x-default', ''],
+]
   .map(([tag, to]) => `    <xhtml:link rel="alternate" hreflang="${tag}" href="${SITE}/${to}"/>\n`)
   .join('');
 fs.writeFileSync(
