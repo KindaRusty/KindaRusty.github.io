@@ -1,0 +1,417 @@
+<!doctype html>
+<!-- Made from ../index.html by tools/pages.mjs. Change that file. -->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Travel Animator：旅行の地図動画を無料で作成、ロゴなし</title>
+    <meta
+      name="description"
+      content="旅の写真から、ルートが動く縦型の地図動画を作れます。TikTok、リール、ショートに。ブラウザー、Windows、Android 対応の無料オープンソース。アカウントは不要で、写真は送信されません。"
+    />
+    <link rel="canonical" href="https://kindarusty.github.io/ja/" />
+    <link rel="alternate" hreflang="en" href="https://kindarusty.github.io/" />
+    <link rel="alternate" hreflang="vi" href="https://kindarusty.github.io/vi/" />
+    <link rel="alternate" hreflang="ja" href="https://kindarusty.github.io/ja/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://kindarusty.github.io/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://kindarusty.github.io/" />
+    <meta name="theme-color" content="#ffe04a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Travel Animator" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content="Travel Animator：旅行の地図動画を無料で作成、ロゴなし" />
+    <meta property="og:description" content="旅の写真から、ルートが動く縦型の地図動画を作れます。TikTok、リール、ショートに。ブラウザー、Windows、Android 対応の無料オープンソース。アカウントは不要で、写真は送信されません。" />
+    <meta property="og:image" content="https://kindarusty.github.io/assets/img/og.jpg" />
+    <meta property="og:url" content="https://kindarusty.github.io/ja/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://kindarusty.github.io/#app", "name": "Travel Animator", "url": "https://kindarusty.github.io/", "description": "旅の写真から、ルートが動く縦型の地図動画を作れます。TikTok、リール、ショートに。ブラウザー、Windows、Android 対応の無料オープンソース。アカウントは不要で、写真は送信されません。", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11, Android 10, web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "image": "https://kindarusty.github.io/assets/img/og.jpg", "screenshot": "https://kindarusty.github.io/assets/img/editor.webp", "inLanguage": ["en", "vi", "ja", "zh-Hans"], "author": {"@type": "Person", "name": "KindaRusty", "url": "https://github.com/KindaRusty"}, "sameAs": "https://github.com/KindaRusty/Travel-Animator"}, {"@type": "VideoObject", "name": "Travel Animator：旅行の地図動画を無料で作成、ロゴなし", "description": "旅の写真から、ルートが動く縦型の地図動画を作れます。TikTok、リール、ショートに。ブラウザー、Windows、Android 対応の無料オープンソース。アカウントは不要で、写真は送信されません。", "thumbnailUrl": "https://kindarusty.github.io/assets/video/poster-ja.webp", "contentUrl": "https://kindarusty.github.io/assets/video/demo-ja.mp4", "uploadDate": "2026-12-24T15:26:14+07:00"}, {"@type": "WebSite", "name": "Travel Animator", "url": "https://kindarusty.github.io/"}]}
+    </script>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/site.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5V9l7.5 4.5v2l-7.5-2.2v4.9l2.2 1.6V21l-3.7-1-3.7 1v-1.2l2.2-1.6v-4.9L3 15.5v-2L10.5 9z" /></symbol>
+        <symbol id="i-train" viewBox="0 0 24 24"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3l2 3h-2.4l-2-3H9.4l-2 3H5l2-3a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm-1 4v4h12V7zm2 7.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm8 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z" /></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z" /></symbol>
+        <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zm8.5-1.2L21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zm8.5 0H21V21l-9.5-1.3z" /></symbol>
+        <symbol id="i-web" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.8a15 15 0 0 0-1.3-3.4A8 8 0 0 1 18.900 8zM12 4.100c.7 1 1.400 2.300 1.900 3.900h-3.800c.5-1.600 1.200-2.900 1.900-3.900zM4.300 14a8 8 0 0 1 0-4h3.300a17 17 0 0 0 0 4zm.8 2h2.800c.3 1.300.8 2.400 1.300 3.400A8 8 0 0 1 5.100 16zm2.800-8H5.100a8 8 0 0 1 4.100-3.400C8.700 5.600 8.200 6.700 7.900 8zM12 19.900c-.7-1-1.400-2.300-1.900-3.900h3.800c-.5 1.600-1.200 2.900-1.900 3.900zm2.300-5.900H9.700a15 15 0 0 1 0-4h4.600a15 15 0 0 1 0 4zm.5 5.400c.5-1 1-2.100 1.300-3.400h2.800a8 8 0 0 1-4.100 3.400zm1.600-5.400a17 17 0 0 0 0-4h3.300a8 8 0 0 1 0 4z" /></symbol>
+        <symbol id="i-android" viewBox="0 0 24 24"><path d="M7.2 4.1 5.9 2.4l.8-.6 1.4 1.9A8.3 8.3 0 0 1 12 3c1.4 0 2.7.3 3.9.7l1.4-1.9.8.6-1.3 1.7A7.6 7.6 0 0 1 20.5 10h-17a7.6 7.6 0 0 1 3.7-5.9zM9 6.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM3.5 11.2h17V20a1.8 1.8 0 0 1-1.8 1.8H5.3A1.8 1.8 0 0 1 3.5 20z" /></symbol>
+        <symbol id="i-git" viewBox="0 0 24 24"><path d="M12 1.8a10.3 10.3 0 0 0-3.3 20c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.3-3.5-1.3-.5-1.2-1.2-1.5-1.2-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.2-4.7-5.1 0-1.1.4-2 1.1-2.7-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.800 1a9.7 9.7 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .6 1.5.2 2.5.1 2.8.7.7 1.1 1.6 1.1 2.7 0 4-2.4 4.8-4.7 5.1.4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5a10.3 10.3 0 0 0-3.3-20z" /></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z" /></symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zm12.5-1.8a6.5 6.5 0 0 1 0 9.6l-1.4-1.4a4.5 4.5 0 0 0 0-6.8zm-2.4 2.4a3 3 0 0 1 0 4.8l-1.4-1.4a1 1 0 0 0 0-2z" /></symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zm11.3.3 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z" /></symbol>
+      </defs>
+    </svg>
+
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="Travel Animator">
+        <img src="/assets/favicon.svg" alt="" width="30" height="30" />
+        <span>Travel Animator</span>
+      </a>
+      <nav class="links" aria-label="Sections">
+        <a href="#trip">旅の行程</a>
+        <a href="#photos">写真から</a>
+        <a href="#features">機能</a>
+        <a href="#looks">スタイル</a>
+        <a href="#download">ダウンロード</a>
+      </nav>
+      <div class="navright">
+        <div class="lang" role="group" aria-label="Language">
+          <a href="/" data-lang="en" lang="en" hreflang="en" title="English">EN</a
+          ><a href="/vi/" data-lang="vi" lang="vi" hreflang="vi" title="Tiếng Việt">VI</a
+          ><a href="/ja/" data-lang="ja" aria-current="true" lang="ja" hreflang="ja" title="日本語">日本語</a
+          ><a href="/zh/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans" title="简体中文">中文</a>
+        </div>
+        <a class="gh" href="https://github.com/KindaRusty/Travel-Animator" aria-label="GitHub">
+          <svg><use href="#i-git" /></svg>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero: the real video, made with the app, inside a phone. -->
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">
+            <span class="dot"></span>
+            <span>無料・オープンソース・ロゴなし</span>
+          </p>
+          <h1>旅の思い出を<wbr><em>地図動画</em>に</h1>
+          <p class="lead">写真を選ぶだけで、アプリが旅の行程にまとめます。自分で行程を追加することもできます。スタイルを選んだら縦型の MP4に書き出すだけ。アカウントは不要で、データはすべてお使いの端末に残ります。</p>
+          <div class="cta">
+            <a class="btn primary" href="/app/">
+              <svg><use href="#i-web" /></svg><span>ブラウザーで使う</span>
+            </a>
+            <a class="btn" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator-Setup.exe">
+              <svg><use href="#i-win" /></svg><span>Windows 版を入手</span>
+            </a>
+            <a class="btn" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator.apk">
+              <svg><use href="#i-android" /></svg><span>Android 版を入手</span>
+            </a>
+          </div>
+          <p class="fine">Chrome、Edge、Safari 26・Windows 10/11・Android 10以降</p>
+        </div>
+
+        <div class="hero-stage">
+          <svg class="route" viewBox="0 0 520 620" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M30 590 C 70 430, 190 450, 210 310 S 340 110, 500 60" />
+          </svg>
+          <div class="plane" aria-hidden="true"><svg><use href="#i-plane" /></svg></div>
+          <figure class="polaroid p1">
+            <img src="/assets/img/trip/wukang.webp" alt="Wukang Mansion, Shanghai" width="360" height="450" />
+            <figcaption>武康大楼・上海</figcaption>
+          </figure>
+          <figure class="polaroid p2">
+            <img src="/assets/img/trip/tea.webp" alt="Longjing tea hills, Hangzhou" width="360" height="450" />
+            <figcaption>龍井の茶畑・杭州</figcaption>
+          </figure>
+          <figure class="polaroid p3">
+            <img src="/assets/img/trip/oldtown.webp" alt="Old town lanes, Suzhou" width="360" height="450" />
+            <figcaption>旧市街・蘇州</figcaption>
+          </figure>
+          <div class="phone">
+            <video id="demo" autoplay muted loop playsinline preload="auto" aria-label="Demo video made with Travel Animator">
+            </video>
+            <button class="sound" type="button" aria-label="音を出す" aria-pressed="false">
+              <svg><use href="#i-mute" /></svg>
+            </button>
+          </div>
+          <p class="made">このアプリで書き出した実際の動画です</p>
+        </div>
+      </section>
+
+      <!-- The route of the demo video, as a moving band. -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-row">
+          <span>ハノイ</span><svg><use href="#i-plane" /></svg><span>上海</span><svg><use href="#i-train" /></svg
+          ><span>蘇州</span><svg><use href="#i-train" /></svg><span>杭州</span><svg><use href="#i-train" /></svg
+          ><span>上海</span><b>✦</b><span>写真 11枚</span><b>✦</b><span>2,297 km</span><b>✦</b
+          ><span>飛行機 1回・列車 3回</span><b>✦</b>
+        </div>
+      </div>
+
+      <!-- The trip behind the demo: every photo sits where it was taken. -->
+      <section id="trip" class="trip">
+        <div class="head reveal">
+          <p class="kicker">動画の中の旅</p>
+          <h2>どの写真も<wbr><em>撮った場所に</em></h2>
+          <p>2026年 10月、江南をめぐる秋の 5日間。行程ごとに訪問地がひとつあり、写真はそれぞれ撮影した場所に置かれます。その間の空路や鉄道はアプリが描きます。</p>
+        </div>
+        <ol class="legs">
+          <li class="leg start reveal">
+            <span class="by"><svg><use href="#i-pin" /></svg></span>
+            <time datetime="2026-10-05">10/5</time>
+            <h3>ハノイ</h3>
+            <p>出発地</p>
+          </li>
+          <li class="leg reveal">
+            <span class="by"><svg><use href="#i-plane" /></svg></span>
+            <time datetime="2026-10-06">10/6</time>
+            <h3>上海</h3>
+            <div class="pics">
+              <img src="/assets/img/trip/nanjing.webp" alt="Nanjing Road at night" loading="lazy" width="360" height="450" />
+              <img src="/assets/img/trip/customs.webp" alt="The Customs House clock tower" loading="lazy" width="360" height="450" />
+              <img src="/assets/img/trip/bund.webp" alt="The Bund at night" loading="lazy" width="360" height="450" />
+            </div>
+            <p>南京路、上海税関ビル、外灘</p>
+          </li>
+          <li class="leg reveal">
+            <span class="by"><svg><use href="#i-train" /></svg></span>
+            <time datetime="2026-10-07">10/7</time>
+            <h3>蘇州</h3>
+            <div class="pics">
+              <img src="/assets/img/trip/oldtown.webp" alt="Old town lanes" loading="lazy" width="360" height="450" />
+              <img src="/assets/img/trip/bakery.webp" alt="A bakery counter" loading="lazy" width="360" height="450" />
+              <img src="/assets/img/trip/fish.webp" alt="Sweet and sour squirrel fish" loading="lazy" width="360" height="450" />
+            </div>
+            <p>旧市街の路地、パン屋、松鼠桂魚</p>
+          </li>
+          <li class="leg reveal">
+            <span class="by"><svg><use href="#i-train" /></svg></span>
+            <time datetime="2026-10-08">10/8</time>
+            <h3>杭州</h3>
+            <div class="pics">
+              <img src="/assets/img/trip/trees.webp" alt="A street under plane trees" loading="lazy" width="360" height="450" />
+              <img src="/assets/img/trip/tea.webp" alt="Longjing tea hills" loading="lazy" width="360" height="450" />
+              <img src="/assets/img/trip/noodles.webp" alt="Hangzhou noodles" loading="lazy" width="360" height="450" />
+            </div>
+            <p>プラタナスの並木、茶畑、麺料理</p>
+          </li>
+          <li class="leg reveal">
+            <span class="by"><svg><use href="#i-train" /></svg></span>
+            <time datetime="2026-10-10">10/10</time>
+            <h3>上海</h3>
+            <div class="pics one">
+              <img src="/assets/img/trip/skyline.webp" alt="Pudong skyline from the Bund" loading="lazy" width="360" height="450" />
+            </div>
+            <p>最後の夜、対岸の浦東を眺めて</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- How it works, next to the real editor. -->
+      <section class="how">
+        <div class="head reveal">
+          <p class="kicker">使い方</p>
+          <h2>3ステップ、<wbr><em>数分で完成</em></h2>
+        </div>
+        <div class="how-grid">
+          <ol class="steps">
+            <li class="reveal">
+              <b>1</b>
+              <div>
+                <h3>行程を追加</h3>
+                <p>都市名を入力し、日付と移動手段を選びます。飛行機、列車、車、バス、バイク、船、徒歩に対応。実際のルートに合わせて線を曲げることもできます。</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <b>2</b>
+              <div>
+                <h3>写真と動画を置く</h3>
+                <p>1か所につき写真や短い動画を 6点まで。切り抜き、見せたくない部分のぼかし、2言語のキャプションに対応しています。</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <b>3</b>
+              <div>
+                <h3>MP4に書き出す</h3>
+                <p>音楽と効果音の付いた 1080×1920の縦型動画で、TikTok、リール、ショートにそのまま投稿できます。2言語を選べば動画も 2本できます。</p>
+              </div>
+            </li>
+          </ol>
+          <figure class="window reveal">
+            <div class="bar"><i></i><i></i><i></i><span>Travel Animator</span></div>
+            <img src="/assets/img/editor.webp" alt="The Travel Animator editor with the Jiangnan trip open" loading="lazy" width="1600" height="1000" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- A trip proposed from the photos themselves. -->
+      <section id="photos" class="from">
+        <div class="from-text">
+          <div class="reveal">
+            <p class="kicker">新機能：写真から作成</p>
+            <h2>アルバムを選べば<wbr><em>旅ができる</em></h2>
+            <p>写真には撮影した場所と日時が記録されています。アプリはそれを端末の中で読み取り、場所と日ごとにまとめて行程を提案します。内容を確認し、必要なところを直して作成してください。</p>
+          </div>
+          <ul class="ticks reveal">
+            <li>ぶれた写真や似た写真を除外</li>
+            <li>1か所あたり 2・4・6枚から選択</li>
+            <li>場所の記録がない写真は、自分で場所を指定</li>
+          </ul>
+        </div>
+        <figure class="window sheet reveal">
+          <img src="/assets/img/photos.webp" alt="The app proposing four legs from eleven photos: Shanghai, Suzhou, Hangzhou, Shanghai" loading="lazy" width="1400" height="1324" />
+        </figure>
+      </section>
+
+      <!-- Features. -->
+      <section id="features" class="features">
+        <div class="head reveal">
+          <p class="kicker">機能</p>
+          <h2>旅のすべてを<wbr><em>伝える機能</em></h2>
+        </div>
+        <div class="bento">
+          <article class="card big reveal">
+            <div class="collage">
+              <img src="/assets/img/trip/nanjing.webp" alt="" loading="lazy" width="360" height="450" />
+              <img src="/assets/img/trip/fish.webp" alt="" loading="lazy" width="360" height="450" />
+              <img src="/assets/img/trip/tea.webp" alt="" loading="lazy" width="360" height="450" />
+            </div>
+            <h3>写真も動画も、地図の上に</h3>
+            <p>iPhone の HEIC 写真、横向きの写真、1〜8秒の動画に対応。フレームは写真ごとに、ポラロイド、細枠、角丸、切手、全画面から選べます。</p>
+          </article>
+          <article class="card reveal">
+            <h3>7つの移動手段</h3>
+            <p>それぞれに色と線のデザインがあります。飛行機は地球の上に弧を描き、列車は決めたルートに沿って走ります。</p>
+            <ul class="chips">
+              <li>飛行機</li><li>列車</li><li>車</li><li>バス</li
+              ><li>バイク</li><li>船</li><li>徒歩</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3>2言語を一度に</h3>
+            <p>動画の文字は日本語、英語、中国語、ベトナム語に対応。2つ選ぶと、一度の書き出しで両方の動画ができます。</p>
+            <ul class="chips"><li>Tiếng Việt</li><li>English</li><li lang="ja">日本語</li><li lang="zh">中文</li></ul>
+          </article>
+          <article class="card dark reveal">
+            <h3>プライバシーを第一に</h3>
+            <p>アカウントもアップロードも不要で、オフラインで動きます。写真がパソコンやスマホの外に出ることはありません。</p>
+          </article>
+          <article class="card reveal">
+            <h3>音楽と効果音</h3>
+            <p>内蔵の音楽でも、お好きな曲でも。写真が出るときのシャッター音や到着のベルも含め、音量は個別に調整できます。</p>
+          </article>
+          <article class="card reveal">
+            <h3>顔をぼかす</h3>
+            <p>アプリが端末の中で顔を探してぼかします。見落とすこともあるので、写真ごとに確認し、残りはドラッグで隠してください。</p>
+          </article>
+          <article class="card reveal">
+            <h3>パソコンとスマホで</h3>
+            <p>プロジェクトを写真ごと 1つのファイルに保存し、別の端末で開けます。スマホで始めて、続きは大きな画面で。</p>
+          </article>
+          <article class="card reveal">
+            <h3>ちょうどいい長さと表紙</h3>
+            <p>15秒、30秒、60秒を目安に、写真の枚数に応じて調整します。好きな瞬間を表紙の画像として保存できます。</p>
+          </article>
+          <article class="card yellow reveal">
+            <h3>動かして、すぐ確認</h3>
+            <p>プレビューはアプリの中でそのまま再生。書き出す前に、タイムラインを動かして好きな瞬間を確認できます。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- The four looks, same moment of the same trip. -->
+      <section id="looks" class="looks">
+        <div class="head reveal">
+          <p class="kicker">スタイル</p>
+          <h2>4つのスタイルを<wbr><em>ワンタップで</em></h2>
+          <p>蘇州の同じ場面を 4つのスタイルで。地図の色、ルートの線、写真のフレーム、写真の現れ方がまとめて変わります。色はあとから 1つずつ変更でき、自分の写真から取り込むこともできます。</p>
+        </div>
+        <div class="look-row">
+          <figure class="reveal"><img src="/assets/img/look-night.webp" alt="Pink Night look" loading="lazy" width="520" height="926" /><figcaption>ピンクナイト</figcaption></figure>
+          <figure class="reveal"><img src="/assets/img/look-postcard.webp" alt="Postcard look" loading="lazy" width="520" height="926" /><figcaption>ポストカード</figcaption></figure>
+          <figure class="reveal"><img src="/assets/img/look-paper.webp" alt="Paper Map look" loading="lazy" width="520" height="926" /><figcaption>紙の地図</figcaption></figure>
+          <figure class="reveal"><img src="/assets/img/look-sea.webp" alt="Bright Sea look" loading="lazy" width="520" height="926" /><figcaption>明るい海</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- Phone. -->
+      <section class="pocket">
+        <div class="pocket-img reveal">
+          <img src="/assets/img/phone.webp" alt="Travel Animator on an Android phone, in the dark look" loading="lazy" width="640" height="1385" />
+        </div>
+        <div class="pocket-text reveal">
+          <p class="kicker">スマホでも</p>
+          <h2>スタジオを<wbr><em>まるごと<wbr>ポケットに</em></h2>
+          <p>Android 版はパソコン版と同じ機能を備え、端末の映像チップで動画を書き出します。最近のスマホなら、写真 13枚と動画 2本が約 40秒で完成します。</p>
+          <ul class="ticks">
+            <li>オフラインで動作、サーバー不要</li>
+            <li>新しい版をお知らせし、署名を確認してから更新</li>
+            <li>完成した動画をアプリからそのまま共有</li>
+            <li>ライトとダーク、4言語の画面</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Download. -->
+      <section id="download" class="download">
+        <div class="head reveal">
+          <p class="kicker">ダウンロード</p>
+          <h2>ずっと<wbr><em>無料</em></h2>
+          <p>GPL-3.0のオープンソース。広告もデータ収集もありません。</p>
+        </div>
+        <div class="dl-grid">
+          <a class="dl reveal" href="/app/">
+            <svg class="os"><use href="#i-web" /></svg>
+            <span class="name">ブラウザー</span>
+            <span class="meta">インストール不要</span>
+            <span class="go"><svg><use href="#i-web" /></svg><span>アプリを開く</span></span>
+            <small>Chrome、Edge、または Safari 26以降。プロジェクトはお使いのブラウザーに保存され、写真は送信されません。</small>
+          </a>
+          <a class="dl reveal" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator-Setup.exe">
+            <svg class="os"><use href="#i-win" /></svg>
+            <span class="name">Windows</span>
+            <span class="meta">Windows 10/11・インストーラー 145 MB</span>
+            <span class="go"><svg><use href="#i-down" /></svg><span>インストーラーをダウンロード</span></span>
+            <small>コード署名証明書がまだないため、初回は Windows の警告が出ることがあります。<b>詳細情報</b>、<b>実行</b> の順に選んでください。</small>
+          </a>
+          <a class="dl reveal" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator.apk">
+            <svg class="os"><use href="#i-android" /></svg>
+            <span class="name">Android</span>
+            <span class="meta">Android 10以降・18 MB</span>
+            <span class="go"><svg><use href="#i-down" /></svg><span>APK をダウンロード</span></span>
+            <small>ダウンロードしたファイルを開き、この提供元からのインストールを許可してください。以降はアプリが自動で更新します。</small>
+          </a>
+        </div>
+        <p class="src">
+          <a href="https://github.com/KindaRusty/Travel-Animator"><svg><use href="#i-git" /></svg><span>GitHub のソースコード</span></a>
+          <a href="https://github.com/KindaRusty/Travel-Animator/releases">すべてのリリースと SHA-256チェックサム</a>
+        </p>
+      </section>
+
+      <section id="faq" class="faq">
+        <div class="head reveal">
+          <h2>よくある<em>質問</em></h2>
+        </div>
+        <details class="reveal">
+          <summary><h3>旅行の地図動画はどうやって作りますか？</h3></summary>
+          <p>旅の写真を選ぶだけです。撮影した場所と日時から行程を提案し、3Dの地球儀にルートを描きます。スタイルと音楽を選んだら、TikTok、リール、ショート、ストーリーズ向けの縦型 MP4を書き出せます。</p>
+        </details>
+        <details class="reveal">
+          <summary><h3>無料ですか？ロゴは入りますか？</h3></summary>
+          <p>GPL-3.0の無料オープンソースです。広告もアカウント登録もなく、動画にロゴは入りません。</p>
+        </details>
+        <details class="reveal">
+          <summary><h3>写真はアップロードされますか？</h3></summary>
+          <p>いいえ。ブラウザー版も含め、すべてお使いの端末の中で処理します。オフライン用に保存しておけば、ネットワークなしでも使えます。</p>
+        </details>
+        <details class="reveal">
+          <summary><h3>iPhone や Mac でも使えますか？</h3></summary>
+          <p>専用アプリはまだありません。Safari 26以降、または Mac の Chrome でブラウザー版をお試しください。</p>
+        </details>
+        <details class="reveal">
+          <summary><h3>動画の言語は何がありますか？</h3></summary>
+          <p>日本語、英語、ベトナム語、中国語です。2つ選ぶと、1回の書き出しで両方の動画ができます。</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div>
+        <p class="sig">制作：<b>KindaRusty</b></p>
+        <p>このページの写真は、2026年に作者が現地で撮影したものです。デモ動画は Travel Animator で書き出しました。</p>
+      </div>
+      <p class="legal">
+        <a href="https://github.com/KindaRusty/Travel-Animator/blob/main/LICENSE">GPL-3.0</a> ·
+        <a href="https://github.com/KindaRusty/Travel-Animator/blob/main/THIRD-PARTY-NOTICES.md">データの出典とライセンス</a> ·
+        <span>フォント：Be Vietnam Pro (OFL)</span>
+      </p>
+    </footer>
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

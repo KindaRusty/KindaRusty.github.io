@@ -6,12 +6,13 @@ root.classList.add('js');
 const row = document.querySelector('.ticker-row');
 row.innerHTML += row.innerHTML;
 
-// English sits in the HTML, the other languages in data-vi, data-ja and data-zh of the same element.
+// The first page speaks the language of the browser: English sits in the HTML, the others in data-vi, data-ja and
+// data-zh of the same element. /vi/, /ja/ and /zh/ (made by tools/pages.mjs) hold one language and change nothing here.
 const PAGE = {
-  en: { title: 'Travel Animator: turn your trip into a map video', sound: ['Sound on', 'Sound off'] },
-  vi: { title: 'Travel Animator: biến chuyến đi thành video bản đồ', sound: ['Bật tiếng', 'Tắt tiếng'] },
-  ja: { title: 'Travel Animator：旅の思い出を地図動画に', sound: ['音を出す', '音を消す'] },
-  zh: { title: 'Travel Animator：把旅程变成地图视频', sound: ['打开声音', '关闭声音'] },
+  en: { title: document.title, sound: ['Sound on', 'Sound off'] },
+  vi: { title: 'Travel Animator: làm video bản đồ du lịch miễn phí, không logo', sound: ['Bật tiếng', 'Tắt tiếng'] },
+  ja: { title: 'Travel Animator：旅行の地図動画を無料で作成、ロゴなし', sound: ['音を出す', '音を消す'] },
+  zh: { title: 'Travel Animator：免费制作旅行地图视频，无水印', sound: ['打开声音', '关闭声音'] },
 };
 const texts = [...document.querySelectorAll('[data-vi]')];
 for (const el of texts) el.dataset.en = el.innerHTML;
@@ -22,14 +23,14 @@ const nameSound = () => sound.setAttribute('aria-label', PAGE[langNow()].sound[v
 function setLang(lang) {
   root.lang = lang === 'zh' ? 'zh-Hans' : lang;
   for (const el of texts) el.innerHTML = el.dataset[lang];
-  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
-  document.title = PAGE[lang].title;
+  for (const b of document.querySelectorAll('[data-lang]')) b.toggleAttribute('aria-current', b.dataset.lang === lang);
+  if (texts.length) document.title = PAGE[lang].title;
   nameSound();
   // Each language has its own export of the demo; swap it and keep the place in the video.
-  const src = `assets/video/demo-${lang}.mp4`;
+  const src = `/assets/video/demo-${lang}.mp4`;
   if (video.getAttribute('src') !== src) {
     const at = video.currentTime;
-    video.poster = `assets/video/poster-${lang}.webp`;
+    video.poster = `/assets/video/poster-${lang}.webp`;
     video.src = src;
     video.addEventListener('loadedmetadata', () => (video.currentTime = at), { once: true });
     video.play().catch(() => {});
@@ -44,7 +45,6 @@ sound.addEventListener('click', () => {
 });
 for (const b of document.querySelectorAll('[data-lang]'))
   b.addEventListener('click', () => {
-    setLang(b.dataset.lang);
     try {
       localStorage.setItem('site.lang', b.dataset.lang);
     } catch {}

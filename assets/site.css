@@ -195,7 +195,7 @@ h1:is(:lang(ja), :lang(zh)) {
   background: #f1efea;
   border-radius: 99px;
 }
-.lang button {
+.lang a {
   border: 0;
   background: none;
   font: 700 13px/1 inherit;
@@ -203,9 +203,9 @@ h1:is(:lang(ja), :lang(zh)) {
   padding: 8px 11px;
   border-radius: 99px;
   color: var(--quiet);
-  cursor: pointer;
+  text-decoration: none;
 }
-.lang button[aria-pressed='true'] {
+.lang a[aria-current] {
   background: var(--ink);
   color: #fff;
 }
@@ -922,9 +922,9 @@ section.looks {
 }
 .dl-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  max-width: 900px;
+  max-width: 1180px;
   margin: 0 auto;
 }
 .dl {
@@ -990,6 +990,30 @@ section.looks {
   align-items: center;
   gap: 8px;
   text-underline-offset: 4px;
+}
+
+/* Questions */
+.faq {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.faq details {
+  border-top: 2px solid var(--ink);
+  padding: 20px 0;
+}
+.faq details:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+.faq summary {
+  cursor: pointer;
+}
+.faq summary h3 {
+  display: inline;
+  font-size: 20px;
+}
+.faq details p {
+  margin: 12px 0 0;
+  color: var(--body);
 }
 
 /* Footer */

@@ -1,6 +1,12 @@
 # kindarusty.github.io
 
-Home page of [Travel Animator](https://github.com/KindaRusty/Travel-Animator), in English, Vietnamese, Japanese and Chinese.
+Home page of [Travel Animator](https://github.com/KindaRusty/Travel-Animator), the free travel map video maker, in English, Vietnamese, Japanese and Chinese. The studio itself runs at [/app/](https://kindarusty.github.io/app/).
 
-Plain HTML, CSS and JavaScript, no build step. English text is in `index.html`; the other languages are in each element's `data-vi`, `data-ja` and `data-zh`.
-The demo video, screenshots and looks in `assets` were made with the app.
+Plain HTML, CSS and JavaScript.
+
+| Path | What it is |
+|---|---|
+| `index.html` | the page: English text, the other languages in each element's `data-vi`, `data-ja` and `data-zh` |
+| `vi/`, `ja/`, `zh/`, `sitemap.xml` | made from it with `node tools/pages.mjs`; run that after every change of `index.html` |
+| `app/` | the studio, made by `tools/build-web.mjs` in the Travel Animator repository; do not edit here |
+| `assets/` | demo videos, screenshots and looks, made with the app |
