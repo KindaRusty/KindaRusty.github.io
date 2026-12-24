@@ -6,42 +6,50 @@ root.classList.add('js');
 const row = document.querySelector('.ticker-row');
 row.innerHTML += row.innerHTML;
 
-// English sits in the HTML; Vietnamese in data-vi. The first switch keeps a copy of the English.
+// English sits in the HTML, the other languages in data-vi, data-ja and data-zh of the same element.
+const PAGE = {
+  en: { title: 'Travel Animator: turn your trip into a map video', sound: ['Sound on', 'Sound off'] },
+  vi: { title: 'Travel Animator: biến chuyến đi thành video bản đồ', sound: ['Bật tiếng', 'Tắt tiếng'] },
+  ja: { title: 'Travel Animator：旅の思い出を地図動画に', sound: ['音を出す', '音を消す'] },
+  zh: { title: 'Travel Animator：把旅程变成地图视频', sound: ['打开声音', '关闭声音'] },
+};
 const texts = [...document.querySelectorAll('[data-vi]')];
-const video = document.getElementById('demo');
+for (const el of texts) el.dataset.en = el.innerHTML;
+const video = document.getElementById('demo'),
+  sound = document.querySelector('.sound');
+const langNow = () => (PAGE[root.lang.slice(0, 2)] ? root.lang.slice(0, 2) : 'en');
+const nameSound = () => sound.setAttribute('aria-label', PAGE[langNow()].sound[video.muted ? 0 : 1]);
 function setLang(lang) {
-  root.lang = lang;
-  for (const el of texts) {
-    if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
-    el.innerHTML = lang === 'vi' ? el.dataset.vi : el.dataset.en;
-  }
+  root.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  for (const el of texts) el.innerHTML = el.dataset[lang];
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
-  document.title =
-    lang === 'vi' ? 'Travel Animator: biến chuyến đi thành video bản đồ' : 'Travel Animator: turn your trip into a map video';
-  // The demo video has its own Vietnamese export; swap it and keep the place in the video.
+  document.title = PAGE[lang].title;
+  nameSound();
+  // Each language has its own export of the demo; swap it and keep the place in the video.
   const src = `assets/video/demo-${lang}.mp4`;
-  if (video && !video.currentSrc.endsWith(src)) {
+  if (video.getAttribute('src') !== src) {
     const at = video.currentTime;
     video.poster = `assets/video/poster-${lang}.webp`;
     video.src = src;
     video.addEventListener('loadedmetadata', () => (video.currentTime = at), { once: true });
     video.play().catch(() => {});
   }
-  sound.setAttribute('aria-label', lang === 'vi' ? (video.muted ? 'Bật tiếng' : 'Tắt tiếng') : video.muted ? 'Sound on' : 'Sound off');
-  try {
-    localStorage.setItem('site.lang', lang);
-  } catch {}
 }
-const sound = document.querySelector('.sound');
 sound.addEventListener('click', () => {
   video.muted = !video.muted;
   if (!video.muted) video.play().catch(() => {});
   sound.querySelector('use').setAttribute('href', video.muted ? '#i-mute' : '#i-sound');
   sound.setAttribute('aria-pressed', !video.muted);
-  setLang(root.lang === 'vi' ? 'vi' : 'en');
+  nameSound();
 });
-for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => setLang(b.dataset.lang));
-setLang(root.lang === 'vi' ? 'vi' : 'en');
+for (const b of document.querySelectorAll('[data-lang]'))
+  b.addEventListener('click', () => {
+    setLang(b.dataset.lang);
+    try {
+      localStorage.setItem('site.lang', b.dataset.lang);
+    } catch {}
+  });
+setLang(langNow());
 
 // Pause the demo while it is off screen, to spare phones.
 if ('IntersectionObserver' in window) {

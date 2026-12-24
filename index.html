@@ -22,10 +22,12 @@
     <link rel="preload" href="assets/fonts/be-vietnam-pro-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/site.css" />
     <script>
-      // Pick the language before the first paint, so Vietnamese readers never see the English text flash.
+      // Pick the language before the first paint, so its fonts and line breaks apply at once.
       try {
-        const l = localStorage.getItem('site.lang') || (navigator.language || '').slice(0, 2);
-        if (l === 'vi') document.documentElement.lang = 'vi';
+        const known = ['en', 'vi', 'ja', 'zh'],
+          saved = localStorage.getItem('site.lang'),
+          wish = [saved, ...(navigator.languages || [])].map(l => (l || '').slice(0, 2)).find(l => known.includes(l));
+        document.documentElement.lang = wish === 'zh' ? 'zh-Hans' : wish || 'en';
       } catch {}
     </script>
   </head>
@@ -50,14 +52,15 @@
         <span>Travel Animator</span>
       </a>
       <nav class="links" aria-label="Sections">
-        <a href="#trip" data-vi="Chuyến đi">The trip</a>
-        <a href="#features" data-vi="Tính năng">Features</a>
-        <a href="#looks" data-vi="Bộ kiểu">Looks</a>
-        <a href="#download" data-vi="Tải về">Download</a>
+        <a href="#trip" data-vi="Chuyến đi" data-ja="旅の行程" data-zh="行程">The trip</a>
+        <a href="#features" data-vi="Tính năng" data-ja="機能" data-zh="功能">Features</a>
+        <a href="#looks" data-vi="Bộ kiểu" data-ja="スタイル" data-zh="风格">Looks</a>
+        <a href="#download" data-vi="Tải về" data-ja="ダウンロード" data-zh="下载">Download</a>
       </nav>
       <div class="navright">
         <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button>
+          <button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="vi" lang="vi" title="Tiếng Việt">VI</button
+          ><button type="button" data-lang="ja" lang="ja" title="日本語">日本語</button><button type="button" data-lang="zh" lang="zh-Hans" title="简体中文">中文</button>
         </div>
         <a class="gh" href="https://github.com/KindaRusty/Travel-Animator" aria-label="GitHub">
           <svg><use href="#i-git" /></svg>
@@ -71,22 +74,22 @@
         <div class="hero-text">
           <p class="eyebrow">
             <span class="dot"></span>
-            <span data-vi="Miễn phí · Mã nguồn mở · Windows &amp; Android">Free · Open source · Windows &amp; Android</span>
+            <span data-vi="Miễn phí · Mã nguồn mở · Windows &amp; Android" data-ja="無料・オープンソース・Windows &amp; Android" data-zh="免费 · 开源 · Windows &amp; Android">Free · Open source · Windows &amp; Android</span>
           </p>
-          <h1 data-vi="Biến chuyến đi thành <em>video bản đồ</em>">Turn your trip into a <em>map video</em></h1>
-          <p class="lead" data-vi="Thêm các chặng, thả ảnh vào đúng nơi đã chụp, chọn một bộ kiểu rồi xuất video MP4 dọc. Không cần tài khoản, mọi thứ nằm trên máy của bạn.">
+          <h1 data-vi="Biến chuyến đi thành <em>video bản đồ</em>" data-ja="旅の思い出を<wbr><em>地図動画</em>に" data-zh="把旅程变成<wbr><em>地图视频</em>">Turn your trip into a <em>map video</em></h1>
+          <p class="lead" data-vi="Thêm các chặng, thả ảnh vào đúng nơi đã chụp, chọn một bộ kiểu rồi xuất video MP4 dọc. Không cần tài khoản, mọi thứ nằm trên máy của bạn." data-ja="行程を追加し、写真を撮った場所に置いて、スタイルを選んだら縦型の MP4に書き出すだけ。アカウントは不要で、データはすべてお使いの端末に残ります。" data-zh="添加行程，把照片放到拍摄的地点，选一种风格，就能导出竖屏 MP4。无需账号，所有内容都留在你的设备上。">
             Add the legs, drop each photo where you took it, pick a look and export a vertical MP4. No account,
             nothing uploaded: it all stays on your device.
           </p>
           <div class="cta">
             <a class="btn primary" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator-Setup.exe">
-              <svg><use href="#i-win" /></svg><span data-vi="Tải cho Windows">Get it for Windows</span>
+              <svg><use href="#i-win" /></svg><span data-vi="Tải cho Windows" data-ja="Windows 版を入手" data-zh="下载 Windows 版">Get it for Windows</span>
             </a>
             <a class="btn" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator.apk">
-              <svg><use href="#i-android" /></svg><span data-vi="Tải cho Android">Get it for Android</span>
+              <svg><use href="#i-android" /></svg><span data-vi="Tải cho Android" data-ja="Android 版を入手" data-zh="下载 Android 版">Get it for Android</span>
             </a>
           </div>
-          <p class="fine" data-vi="Windows 10/11 · Android 10 trở lên · Tự cập nhật, có chữ ký">
+          <p class="fine" data-vi="Windows 10/11 · Android 10 trở lên · Tự cập nhật, có chữ ký" data-ja="Windows 10/11・Android 10以降・署名付きの自動更新" data-zh="Windows 10/11 · Android 10 及以上 · 带签名的自动更新">
             Windows 10/11 · Android 10+ · Signed auto-updates
           </p>
         </div>
@@ -98,44 +101,43 @@
           <div class="plane" aria-hidden="true"><svg><use href="#i-plane" /></svg></div>
           <figure class="polaroid p1">
             <img src="assets/img/trip/wukang.webp" alt="Wukang Mansion, Shanghai" width="360" height="450" />
-            <figcaption data-vi="Tòa nhà Võ Khang · Thượng Hải">Wukang Mansion · Shanghai</figcaption>
+            <figcaption data-vi="Tòa nhà Võ Khang · Thượng Hải" data-ja="武康大楼・上海" data-zh="武康大楼 · 上海">Wukang Mansion · Shanghai</figcaption>
           </figure>
           <figure class="polaroid p2">
             <img src="assets/img/trip/tea.webp" alt="Longjing tea hills, Hangzhou" width="360" height="450" />
-            <figcaption data-vi="Đồi chè Long Tỉnh · Hàng Châu">Longjing tea · Hangzhou</figcaption>
+            <figcaption data-vi="Đồi chè Long Tỉnh · Hàng Châu" data-ja="龍井の茶畑・杭州" data-zh="龙井茶山 · 杭州">Longjing tea · Hangzhou</figcaption>
           </figure>
           <figure class="polaroid p3">
             <img src="assets/img/trip/oldtown.webp" alt="Old town lanes, Suzhou" width="360" height="450" />
-            <figcaption data-vi="Phố cổ · Tô Châu">Old town · Suzhou</figcaption>
+            <figcaption data-vi="Phố cổ · Tô Châu" data-ja="旧市街・蘇州" data-zh="古城 · 苏州">Old town · Suzhou</figcaption>
           </figure>
           <div class="phone">
-            <video id="demo" autoplay muted loop playsinline preload="auto" poster="assets/video/poster-en.webp" aria-label="Demo video made with Travel Animator">
-              <source src="assets/video/demo-en.mp4" type="video/mp4" />
+            <video id="demo" autoplay muted loop playsinline preload="auto" aria-label="Demo video made with Travel Animator">
             </video>
-            <button class="sound" type="button" aria-label="Sound on" aria-pressed="false" data-vi-label="Bật tiếng">
+            <button class="sound" type="button" aria-label="Sound on" aria-pressed="false">
               <svg><use href="#i-mute" /></svg>
             </button>
           </div>
-          <p class="made" data-vi="Video thật, xuất bằng chính app">A real export, made with the app</p>
+          <p class="made" data-vi="Video thật, xuất bằng chính app" data-ja="このアプリで書き出した実際の動画です" data-zh="真实视频，由本应用导出">A real export, made with the app</p>
         </div>
       </section>
 
       <!-- The route of the demo video, as a moving band. -->
       <div class="ticker" aria-hidden="true">
         <div class="ticker-row">
-          <span data-vi="Hà Nội">Hanoi</span><svg><use href="#i-plane" /></svg><span data-vi="Thượng Hải">Shanghai</span><svg><use href="#i-train" /></svg
-          ><span data-vi="Tô Châu">Suzhou</span><svg><use href="#i-train" /></svg><span data-vi="Hàng Châu">Hangzhou</span><svg><use href="#i-train" /></svg
-          ><span data-vi="Thượng Hải">Shanghai</span><b>✦</b><span data-vi="11 ảnh">11 photos</span><b>✦</b><span data-vi="2.297 km">2,297 km</span><b>✦</b
-          ><span data-vi="1 chuyến bay · 3 chuyến tàu">1 flight · 3 train rides</span><b>✦</b>
+          <span data-vi="Hà Nội" data-ja="ハノイ" data-zh="河内">Hanoi</span><svg><use href="#i-plane" /></svg><span data-vi="Thượng Hải" data-ja="上海" data-zh="上海">Shanghai</span><svg><use href="#i-train" /></svg
+          ><span data-vi="Tô Châu" data-ja="蘇州" data-zh="苏州">Suzhou</span><svg><use href="#i-train" /></svg><span data-vi="Hàng Châu" data-ja="杭州" data-zh="杭州">Hangzhou</span><svg><use href="#i-train" /></svg
+          ><span data-vi="Thượng Hải" data-ja="上海" data-zh="上海">Shanghai</span><b>✦</b><span data-vi="11 ảnh" data-ja="写真 11枚" data-zh="11 张照片">11 photos</span><b>✦</b><span data-vi="2.297 km" data-ja="2,297 km" data-zh="2,297 公里">2,297 km</span><b>✦</b
+          ><span data-vi="1 chuyến bay · 3 chuyến tàu" data-ja="飛行機 1回・列車 3回" data-zh="1 次航班 · 3 趟火车">1 flight · 3 train rides</span><b>✦</b>
         </div>
       </div>
 
       <!-- The trip behind the demo: every photo sits where it was taken. -->
       <section id="trip" class="trip">
         <div class="head reveal">
-          <p class="kicker" data-vi="Chuyến đi trong video">The trip in the video</p>
-          <h2 data-vi="Ảnh nằm đúng <em>nơi đã chụp</em>">Every photo sits <em>where it was taken</em></h2>
-          <p data-vi="Năm ngày mùa thu ở Giang Nam, tháng 10/2026. Mỗi chặng là một điểm đến, mỗi ảnh gắn với nơi nó được chụp, và app vẽ đường bay hay đường tàu giữa các nơi.">
+          <p class="kicker" data-vi="Chuyến đi trong video" data-ja="動画の中の旅" data-zh="视频里的旅程">The trip in the video</p>
+          <h2 data-vi="Ảnh nằm đúng <em>nơi đã chụp</em>" data-ja="どの写真も<wbr><em>撮った場所に</em>" data-zh="每张照片都在<wbr><em>拍摄的地方</em>">Every photo sits <em>where it was taken</em></h2>
+          <p data-vi="Năm ngày mùa thu ở Giang Nam, tháng 10/2026. Mỗi chặng là một điểm đến, mỗi ảnh gắn với nơi nó được chụp, và app vẽ đường bay hay đường tàu giữa các nơi." data-ja="2026年 10月、江南をめぐる秋の 5日間。行程ごとに訪問地がひとつあり、写真はそれぞれ撮影した場所に置かれます。その間の空路や鉄道はアプリが描きます。" data-zh="2026 年 10 月，江南的五天秋日之旅。每段行程对应一个地点，每张照片都放在拍摄它的地方，地点之间的航线和铁路由应用绘制。">
             Five autumn days in Jiangnan, October 2026. Each leg is one place, each photo belongs to the place it
             was shot, and the app draws the flight or the train between them.
           </p>
@@ -143,51 +145,51 @@
         <ol class="legs">
           <li class="leg start reveal">
             <span class="by"><svg><use href="#i-pin" /></svg></span>
-            <time datetime="2026-10-05" data-vi="5/10">5 Oct</time>
-            <h3 data-vi="Hà Nội">Hanoi</h3>
-            <p data-vi="Điểm xuất phát">Starting point</p>
+            <time datetime="2026-10-05" data-vi="5/10" data-ja="10/5" data-zh="10/5">5 Oct</time>
+            <h3 data-vi="Hà Nội" data-ja="ハノイ" data-zh="河内">Hanoi</h3>
+            <p data-vi="Điểm xuất phát" data-ja="出発地" data-zh="出发地">Starting point</p>
           </li>
           <li class="leg reveal">
             <span class="by"><svg><use href="#i-plane" /></svg></span>
-            <time datetime="2026-10-06" data-vi="6/10">6 Oct</time>
-            <h3 data-vi="Thượng Hải">Shanghai</h3>
+            <time datetime="2026-10-06" data-vi="6/10" data-ja="10/6" data-zh="10/6">6 Oct</time>
+            <h3 data-vi="Thượng Hải" data-ja="上海" data-zh="上海">Shanghai</h3>
             <div class="pics">
               <img src="assets/img/trip/nanjing.webp" alt="Nanjing Road at night" loading="lazy" width="360" height="450" />
               <img src="assets/img/trip/customs.webp" alt="The Customs House clock tower" loading="lazy" width="360" height="450" />
               <img src="assets/img/trip/bund.webp" alt="The Bund at night" loading="lazy" width="360" height="450" />
             </div>
-            <p data-vi="Phố Nam Kinh, tháp đồng hồ, Bến Thượng Hải">Nanjing Road, the Customs House, the Bund</p>
+            <p data-vi="Phố Nam Kinh, tháp đồng hồ, Bến Thượng Hải" data-ja="南京路、上海税関ビル、外灘" data-zh="南京路、海关大楼、外滩">Nanjing Road, the Customs House, the Bund</p>
           </li>
           <li class="leg reveal">
             <span class="by"><svg><use href="#i-train" /></svg></span>
-            <time datetime="2026-10-07" data-vi="7/10">7 Oct</time>
-            <h3 data-vi="Tô Châu">Suzhou</h3>
+            <time datetime="2026-10-07" data-vi="7/10" data-ja="10/7" data-zh="10/7">7 Oct</time>
+            <h3 data-vi="Tô Châu" data-ja="蘇州" data-zh="苏州">Suzhou</h3>
             <div class="pics">
               <img src="assets/img/trip/oldtown.webp" alt="Old town lanes" loading="lazy" width="360" height="450" />
               <img src="assets/img/trip/bakery.webp" alt="A bakery counter" loading="lazy" width="360" height="450" />
               <img src="assets/img/trip/fish.webp" alt="Sweet and sour squirrel fish" loading="lazy" width="360" height="450" />
             </div>
-            <p data-vi="Phố cổ, tiệm bánh, cá sóc chua ngọt">Old lanes, a bakery, squirrel fish</p>
+            <p data-vi="Phố cổ, tiệm bánh, cá sóc chua ngọt" data-ja="旧市街の路地、パン屋、松鼠桂魚" data-zh="古城街巷、面包店、松鼠鳜鱼">Old lanes, a bakery, squirrel fish</p>
           </li>
           <li class="leg reveal">
             <span class="by"><svg><use href="#i-train" /></svg></span>
-            <time datetime="2026-10-08" data-vi="8/10">8 Oct</time>
-            <h3 data-vi="Hàng Châu">Hangzhou</h3>
+            <time datetime="2026-10-08" data-vi="8/10" data-ja="10/8" data-zh="10/8">8 Oct</time>
+            <h3 data-vi="Hàng Châu" data-ja="杭州" data-zh="杭州">Hangzhou</h3>
             <div class="pics">
               <img src="assets/img/trip/trees.webp" alt="A street under plane trees" loading="lazy" width="360" height="450" />
               <img src="assets/img/trip/tea.webp" alt="Longjing tea hills" loading="lazy" width="360" height="450" />
               <img src="assets/img/trip/noodles.webp" alt="Hangzhou noodles" loading="lazy" width="360" height="450" />
             </div>
-            <p data-vi="Hàng ngô đồng, đồi chè, mì Hàng Châu">Plane trees, tea hills, noodles</p>
+            <p data-vi="Hàng ngô đồng, đồi chè, mì Hàng Châu" data-ja="プラタナスの並木、茶畑、麺料理" data-zh="梧桐树、茶山、拌面">Plane trees, tea hills, noodles</p>
           </li>
           <li class="leg reveal">
             <span class="by"><svg><use href="#i-train" /></svg></span>
-            <time datetime="2026-10-10" data-vi="10/10">10 Oct</time>
-            <h3 data-vi="Thượng Hải">Shanghai</h3>
+            <time datetime="2026-10-10" data-vi="10/10" data-ja="10/10" data-zh="10/10">10 Oct</time>
+            <h3 data-vi="Thượng Hải" data-ja="上海" data-zh="上海">Shanghai</h3>
             <div class="pics one">
               <img src="assets/img/trip/skyline.webp" alt="Pudong skyline from the Bund" loading="lazy" width="360" height="450" />
             </div>
-            <p data-vi="Đêm cuối nhìn sang Phố Đông">Last night, looking across to Pudong</p>
+            <p data-vi="Đêm cuối nhìn sang Phố Đông" data-ja="最後の夜、対岸の浦東を眺めて" data-zh="最后一晚，隔江眺望浦东">Last night, looking across to Pudong</p>
           </li>
         </ol>
       </section>
@@ -195,16 +197,16 @@
       <!-- How it works, next to the real editor. -->
       <section class="how">
         <div class="head reveal">
-          <p class="kicker" data-vi="Cách làm">How it works</p>
-          <h2 data-vi="Ba bước, <em>vài phút</em>">Three steps, <em>a few minutes</em></h2>
+          <p class="kicker" data-vi="Cách làm" data-ja="使い方" data-zh="使用方法">How it works</p>
+          <h2 data-vi="Ba bước, <em>vài phút</em>" data-ja="3ステップ、<wbr><em>数分で完成</em>" data-zh="三个步骤，<wbr><em>几分钟完成</em>">Three steps, <em>a few minutes</em></h2>
         </div>
         <div class="how-grid">
           <ol class="steps">
             <li class="reveal">
               <b>1</b>
               <div>
-                <h3 data-vi="Thêm các chặng">Add the legs</h3>
-                <p data-vi="Gõ tên thành phố, chọn ngày và cách đi: máy bay, tàu, ô tô, xe buýt, xe máy, tàu thủy hay đi bộ. Có thể uốn đường đi cho đúng tuyến.">
+                <h3 data-vi="Thêm các chặng" data-ja="行程を追加" data-zh="添加行程">Add the legs</h3>
+                <p data-vi="Gõ tên thành phố, chọn ngày và cách đi: máy bay, tàu, ô tô, xe buýt, xe máy, tàu thủy hay đi bộ. Có thể uốn đường đi cho đúng tuyến." data-ja="都市名を入力し、日付と移動手段を選びます。飛行機、列車、車、バス、バイク、船、徒歩に対応。実際のルートに合わせて線を曲げることもできます。" data-zh="输入城市名，选择日期和交通方式：飞机、火车、汽车、大巴、摩托车、轮船或步行。还可以弯曲路线，让它贴合实际走向。">
                   Type a city, pick the date and how you got there: plane, train, car, bus, motorbike, ship or on
                   foot. Bend the route to match the real line.
                 </p>
@@ -213,8 +215,8 @@
             <li class="reveal">
               <b>2</b>
               <div>
-                <h3 data-vi="Thả ảnh và video vào">Drop in photos and clips</h3>
-                <p data-vi="Đến 6 ảnh hoặc video ngắn cho mỗi nơi. Cắt khung, làm mờ chỗ riêng tư, viết chú thích bằng hai ngôn ngữ.">
+                <h3 data-vi="Thả ảnh và video vào" data-ja="写真と動画を置く" data-zh="放入照片和视频">Drop in photos and clips</h3>
+                <p data-vi="Đến 6 ảnh hoặc video ngắn cho mỗi nơi. Cắt khung, làm mờ chỗ riêng tư, viết chú thích bằng hai ngôn ngữ." data-ja="1か所につき写真や短い動画を 6点まで。切り抜き、見せたくない部分のぼかし、2言語のキャプションに対応しています。" data-zh="每个地点最多 6 张照片或短视频。可以裁剪、模糊隐私部分，并用两种语言写说明。">
                   Up to six photos or short clips per place. Crop them, blur anything private and write captions in
                   two languages.
                 </p>
@@ -223,8 +225,8 @@
             <li class="reveal">
               <b>3</b>
               <div>
-                <h3 data-vi="Xuất video MP4">Export the MP4</h3>
-                <p data-vi="Video dọc 1080×1920 có nhạc và tiếng động, sẵn để đăng TikTok, Reels hay Shorts. Hai ngôn ngữ thì ra hai video.">
+                <h3 data-vi="Xuất video MP4" data-ja="MP4に書き出す" data-zh="导出 MP4">Export the MP4</h3>
+                <p data-vi="Video dọc 1080×1920 có nhạc và tiếng động, sẵn để đăng TikTok, Reels hay Shorts. Hai ngôn ngữ thì ra hai video." data-ja="音楽と効果音の付いた 1080×1920の縦型動画で、TikTok、リール、ショートにそのまま投稿できます。2言語を選べば動画も 2本できます。" data-zh="1080×1920 竖屏视频，自带音乐和音效，可直接发布到 TikTok、Reels 或 Shorts。选两种语言就会得到两个视频。">
                   A vertical 1080×1920 video with music and sound effects, ready for TikTok, Reels or Shorts. Two
                   languages give you two videos.
                 </p>
@@ -241,8 +243,8 @@
       <!-- Features. -->
       <section id="features" class="features">
         <div class="head reveal">
-          <p class="kicker" data-vi="Tính năng">Features</p>
-          <h2 data-vi="Đủ để kể <em>cả chuyến đi</em>">Everything to tell <em>the whole trip</em></h2>
+          <p class="kicker" data-vi="Tính năng" data-ja="機能" data-zh="功能">Features</p>
+          <h2 data-vi="Đủ để kể <em>cả chuyến đi</em>" data-ja="旅のすべてを<wbr><em>伝える機能</em>" data-zh="讲好<wbr><em>整段旅程</em>">Everything to tell <em>the whole trip</em></h2>
         </div>
         <div class="bento">
           <article class="card big reveal">
@@ -251,45 +253,45 @@
               <img src="assets/img/trip/fish.webp" alt="" loading="lazy" width="360" height="450" />
               <img src="assets/img/trip/tea.webp" alt="" loading="lazy" width="360" height="450" />
             </div>
-            <h3 data-vi="Ảnh và video của bạn, trên bản đồ">Your photos and clips, on the map</h3>
-            <p data-vi="Ảnh HEIC từ iPhone, ảnh xoay ngang, video ngắn 1 đến 8 giây. Mỗi ảnh có thể dùng một kiểu khung riêng: polaroid, viền mảnh, bo góc, tem thư hay tràn màn hình.">
+            <h3 data-vi="Ảnh và video của bạn, trên bản đồ" data-ja="写真も動画も、地図の上に" data-zh="你的照片和视频，都在地图上">Your photos and clips, on the map</h3>
+            <p data-vi="Ảnh HEIC từ iPhone, ảnh xoay ngang, video ngắn 1 đến 8 giây. Mỗi ảnh có thể dùng một kiểu khung riêng: polaroid, viền mảnh, bo góc, tem thư hay tràn màn hình." data-ja="iPhone の HEIC 写真、横向きの写真、1〜8秒の動画に対応。フレームは写真ごとに、ポラロイド、細枠、角丸、切手、全画面から選べます。" data-zh="支持 iPhone 的 HEIC 照片、横拍照片和 1 至 8 秒的短视频。每张照片都可以单独选边框：拍立得、细边框、圆角、邮票或全屏。">
               HEIC photos from an iPhone, sideways shots, clips of 1 to 8 seconds. Each photo can have its own frame:
               polaroid, thin border, rounded, stamp or full screen.
             </p>
           </article>
           <article class="card reveal">
-            <h3 data-vi="7 cách di chuyển">7 ways to travel</h3>
-            <p data-vi="Mỗi cách có màu và kiểu đường riêng. Chuyến bay vẽ thành đường cong, tàu chạy theo tuyến bạn uốn.">
+            <h3 data-vi="7 cách di chuyển" data-ja="7つの移動手段" data-zh="7 种交通方式">7 ways to travel</h3>
+            <p data-vi="Mỗi cách có màu và kiểu đường riêng. Chuyến bay vẽ thành đường cong, tàu chạy theo tuyến bạn uốn." data-ja="それぞれに色と線のデザインがあります。飛行機は地球の上に弧を描き、列車は決めたルートに沿って走ります。" data-zh="每种都有自己的颜色和线条。航班在地球上划出弧线，火车沿着你调整的路线行驶。">
               Each has its own color and line. Flights arc over the globe, trains follow the track you shape.
             </p>
             <ul class="chips">
-              <li data-vi="Máy bay">Plane</li><li data-vi="Tàu">Train</li><li data-vi="Ô tô">Car</li><li data-vi="Xe buýt">Bus</li
-              ><li data-vi="Xe máy">Motorbike</li><li data-vi="Tàu thủy">Ship</li><li data-vi="Đi bộ">Walk</li>
+              <li data-vi="Máy bay" data-ja="飛行機" data-zh="飞机">Plane</li><li data-vi="Tàu" data-ja="列車" data-zh="火车">Train</li><li data-vi="Ô tô" data-ja="車" data-zh="汽车">Car</li><li data-vi="Xe buýt" data-ja="バス" data-zh="大巴">Bus</li
+              ><li data-vi="Xe máy" data-ja="バイク" data-zh="摩托车">Motorbike</li><li data-vi="Tàu thủy" data-ja="船" data-zh="轮船">Ship</li><li data-vi="Đi bộ" data-ja="徒歩" data-zh="步行">Walk</li>
             </ul>
           </article>
           <article class="card reveal">
-            <h3 data-vi="Hai ngôn ngữ một lúc">Two languages at once</h3>
-            <p data-vi="Chữ trong video có tiếng Việt, Anh, Nhật, Trung. Chọn hai thứ tiếng là xuất ra hai video cùng lúc.">
+            <h3 data-vi="Hai ngôn ngữ một lúc" data-ja="2言語を一度に" data-zh="同时输出两种语言">Two languages at once</h3>
+            <p data-vi="Chữ trong video có tiếng Việt, Anh, Nhật, Trung. Chọn hai thứ tiếng là xuất ra hai video cùng lúc." data-ja="動画の文字は日本語、英語、中国語、ベトナム語に対応。2つ選ぶと、一度の書き出しで両方の動画ができます。" data-zh="视频文字支持中文、英文、日文和越南文。选两种语言，一次导出就能得到两个视频。">
               Video text in Vietnamese, English, Japanese and Chinese. Pick two and get both videos in one export.
             </p>
             <ul class="chips"><li>Tiếng Việt</li><li>English</li><li lang="ja">日本語</li><li lang="zh">中文</li></ul>
           </article>
           <article class="card dark reveal">
-            <h3 data-vi="Riêng tư từ đầu">Private by design</h3>
-            <p data-vi="Không tài khoản, không tải ảnh lên đâu cả, chạy được khi không có mạng. Ảnh của bạn ở lại trên máy của bạn.">
+            <h3 data-vi="Riêng tư từ đầu" data-ja="プライバシーを第一に" data-zh="从设计上保护隐私">Private by design</h3>
+            <p data-vi="Không tài khoản, không tải ảnh lên đâu cả, chạy được khi không có mạng. Ảnh của bạn ở lại trên máy của bạn." data-ja="アカウントもアップロードも不要で、オフラインで動きます。写真がパソコンやスマホの外に出ることはありません。" data-zh="无需账号，不上传任何内容，离线也能用。照片不会离开你的电脑或手机。">
               No account, no uploads, works offline. Your photos never leave your computer or phone.
             </p>
           </article>
           <article class="card reveal">
-            <h3 data-vi="Nhạc và tiếng động">Music and sound</h3>
-            <p data-vi="Nhạc nền có sẵn hoặc bài của bạn, tiếng máy ảnh khi ảnh hiện ra, tiếng chuông khi đến nơi, chỉnh âm lượng từng thứ.">
+            <h3 data-vi="Nhạc và tiếng động" data-ja="音楽と効果音" data-zh="音乐和音效">Music and sound</h3>
+            <p data-vi="Nhạc nền có sẵn hoặc bài của bạn, tiếng máy ảnh khi ảnh hiện ra, tiếng chuông khi đến nơi, chỉnh âm lượng từng thứ." data-ja="内蔵の音楽でも、お好きな曲でも。写真が出るときのシャッター音や到着のベルも含め、音量は個別に調整できます。" data-zh="可用内置音乐，也可用自己的歌曲。照片弹出时有快门声，到达时有铃声，音量都能单独调节。">
               Built-in music or your own track, a camera click as photos pop in, a bell on arrival, each with its
               own volume.
             </p>
           </article>
           <article class="card yellow reveal">
-            <h3 data-vi="Kéo tới đâu, xem tới đó">Scrub and see</h3>
-            <p data-vi="Bản xem trước chạy ngay trong app. Kéo dòng thời gian để xem từng khoảnh khắc trước khi xuất.">
+            <h3 data-vi="Kéo tới đâu, xem tới đó" data-ja="動かして、すぐ確認" data-zh="拖到哪里，看到哪里">Scrub and see</h3>
+            <p data-vi="Bản xem trước chạy ngay trong app. Kéo dòng thời gian để xem từng khoảnh khắc trước khi xuất." data-ja="プレビューはアプリの中でそのまま再生。書き出す前に、タイムラインを動かして好きな瞬間を確認できます。" data-zh="预览直接在应用里播放。导出之前，拖动时间轴就能查看任意瞬间。">
               The preview plays right in the editor. Drag the timeline to any moment before you export.
             </p>
           </article>
@@ -299,18 +301,18 @@
       <!-- The four looks, same moment of the same trip. -->
       <section id="looks" class="looks">
         <div class="head reveal">
-          <p class="kicker" data-vi="Bộ kiểu">Looks</p>
-          <h2 data-vi="Bốn bộ kiểu, <em>một cú bấm</em>">Four looks, <em>one tap</em></h2>
-          <p data-vi="Cùng một khoảnh khắc ở Tô Châu trong bốn bộ kiểu. Bộ kiểu đổi màu bản đồ, đường đi, khung ảnh và cách ảnh xuất hiện, sau đó bạn vẫn chỉnh từng màu được.">
+          <p class="kicker" data-vi="Bộ kiểu" data-ja="スタイル" data-zh="风格">Looks</p>
+          <h2 data-vi="Bốn bộ kiểu, <em>một cú bấm</em>" data-ja="4つのスタイルを<wbr><em>ワンタップで</em>" data-zh="四种风格，<wbr><em>一键切换</em>">Four looks, <em>one tap</em></h2>
+          <p data-vi="Cùng một khoảnh khắc ở Tô Châu trong bốn bộ kiểu. Bộ kiểu đổi màu bản đồ, đường đi, khung ảnh và cách ảnh xuất hiện, sau đó bạn vẫn chỉnh từng màu được." data-ja="蘇州の同じ場面を 4つのスタイルで。地図の色、ルートの線、写真のフレーム、写真の現れ方がまとめて変わります。色はあとから 1つずつ変更できます。" data-zh="苏州的同一瞬间，四种不同风格。风格会改变地图颜色、路线、照片边框和照片出现的方式，之后每种颜色仍可单独调整。">
             The same moment in Suzhou in each look. A look sets the map colors, the route lines, the photo frame and
             how photos enter; you can still change every color after.
           </p>
         </div>
         <div class="look-row">
-          <figure class="reveal"><img src="assets/img/look-night.webp" alt="Pink Night look" loading="lazy" width="520" height="926" /><figcaption data-vi="Hồng đêm">Pink Night</figcaption></figure>
-          <figure class="reveal"><img src="assets/img/look-postcard.webp" alt="Postcard look" loading="lazy" width="520" height="926" /><figcaption data-vi="Bưu thiếp">Postcard</figcaption></figure>
-          <figure class="reveal"><img src="assets/img/look-paper.webp" alt="Paper Map look" loading="lazy" width="520" height="926" /><figcaption data-vi="Bản đồ giấy">Paper Map</figcaption></figure>
-          <figure class="reveal"><img src="assets/img/look-sea.webp" alt="Bright Sea look" loading="lazy" width="520" height="926" /><figcaption data-vi="Biển sáng">Bright Sea</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/look-night.webp" alt="Pink Night look" loading="lazy" width="520" height="926" /><figcaption data-vi="Hồng đêm" data-ja="ピンクナイト" data-zh="粉色之夜">Pink Night</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/look-postcard.webp" alt="Postcard look" loading="lazy" width="520" height="926" /><figcaption data-vi="Bưu thiếp" data-ja="ポストカード" data-zh="明信片">Postcard</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/look-paper.webp" alt="Paper Map look" loading="lazy" width="520" height="926" /><figcaption data-vi="Bản đồ giấy" data-ja="紙の地図" data-zh="纸质地图">Paper Map</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/look-sea.webp" alt="Bright Sea look" loading="lazy" width="520" height="926" /><figcaption data-vi="Biển sáng" data-ja="明るい海" data-zh="晴海">Bright Sea</figcaption></figure>
         </div>
       </section>
 
@@ -320,16 +322,16 @@
           <img src="assets/img/phone.webp" alt="Travel Animator on an Android phone" loading="lazy" width="640" height="1385" />
         </div>
         <div class="pocket-text reveal">
-          <p class="kicker" data-vi="Trên điện thoại">On your phone</p>
-          <h2 data-vi="Cả xưởng phim <em>trong túi</em>">The whole studio <em>in your pocket</em></h2>
-          <p data-vi="Bản Android có đủ mọi thứ như bản máy tính và xuất video ngay trên máy bằng chip đồ họa. Trên một điện thoại đời mới, 13 ảnh và 2 video ngắn xuất xong trong khoảng 40 giây.">
+          <p class="kicker" data-vi="Trên điện thoại" data-ja="スマホでも" data-zh="在手机上">On your phone</p>
+          <h2 data-vi="Cả xưởng phim <em>trong túi</em>" data-ja="スタジオを<wbr><em>まるごと<wbr>ポケットに</em>" data-zh="整个工坊，<wbr><em>装进口袋</em>">The whole studio <em>in your pocket</em></h2>
+          <p data-vi="Bản Android có đủ mọi thứ như bản máy tính và xuất video ngay trên máy bằng chip đồ họa. Trên một điện thoại đời mới, 13 ảnh và 2 video ngắn xuất xong trong khoảng 40 giây." data-ja="Android 版はパソコン版と同じ機能を備え、端末の映像チップで動画を書き出します。最近のスマホなら、写真 13枚と動画 2本が約 40秒で完成します。" data-zh="Android 版拥有电脑版的全部功能，并用手机的视频芯片直接导出。在较新的手机上，13 张照片加 2 段短视频约 40 秒即可导出。">
             The Android app has everything the desktop one has, and exports on the phone with its video chip. On a
             recent phone, 13 photos and 2 clips export in about 40 seconds.
           </p>
           <ul class="ticks">
-            <li data-vi="Chạy offline, không cần máy chủ">Works offline, no server</li>
-            <li data-vi="Tự báo khi có bản mới, kiểm tra chữ ký trước khi cài">Tells you about new versions and checks their signature</li>
-            <li data-vi="Giao diện 4 ngôn ngữ, tự chọn góc, viền và màu nhấn">4 interface languages, your choice of corners, edges and accent</li>
+            <li data-vi="Chạy offline, không cần máy chủ" data-ja="オフラインで動作、サーバー不要" data-zh="离线运行，无需服务器">Works offline, no server</li>
+            <li data-vi="Tự báo khi có bản mới, kiểm tra chữ ký trước khi cài" data-ja="新しい版をお知らせし、署名を確認してから更新" data-zh="有新版本时提醒你，安装前先验证签名">Tells you about new versions and checks their signature</li>
+            <li data-vi="Giao diện 4 ngôn ngữ, tự chọn góc, viền và màu nhấn" data-ja="4言語の画面、角・枠線・アクセント色も自由に" data-zh="4 种界面语言，边角、边框和强调色任你选">4 interface languages, your choice of corners, edges and accent</li>
           </ul>
         </div>
       </section>
@@ -337,17 +339,17 @@
       <!-- Download. -->
       <section id="download" class="download">
         <div class="head reveal">
-          <p class="kicker" data-vi="Tải về">Download</p>
-          <h2 data-vi="Miễn phí, <em>mãi mãi</em>">Free, <em>for good</em></h2>
-          <p data-vi="Mã nguồn mở theo giấy phép GPL-3.0. Không quảng cáo, không thu thập dữ liệu.">Open source under GPL-3.0. No ads, no tracking.</p>
+          <p class="kicker" data-vi="Tải về" data-ja="ダウンロード" data-zh="下载">Download</p>
+          <h2 data-vi="Miễn phí, <em>mãi mãi</em>" data-ja="ずっと<wbr><em>無料</em>" data-zh="永久<wbr><em>免费</em>">Free, <em>for good</em></h2>
+          <p data-vi="Mã nguồn mở theo giấy phép GPL-3.0. Không quảng cáo, không thu thập dữ liệu." data-ja="GPL-3.0のオープンソース。広告もデータ収集もありません。" data-zh="基于 GPL-3.0 开源。没有广告，不收集数据。">Open source under GPL-3.0. No ads, no tracking.</p>
         </div>
         <div class="dl-grid">
           <a class="dl reveal" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator-Setup.exe">
             <svg class="os"><use href="#i-win" /></svg>
             <span class="name">Windows</span>
-            <span class="meta" data-vi="Windows 10/11 · bộ cài 145 MB">Windows 10/11 · 145 MB installer</span>
-            <span class="go"><svg><use href="#i-down" /></svg><span data-vi="Tải bộ cài">Download installer</span></span>
-            <small data-vi="App chưa có chứng chỉ ký mã, nên Windows có thể cảnh báo lần đầu: bấm <b>Thông tin thêm</b> rồi <b>Vẫn chạy</b>.">
+            <span class="meta" data-vi="Windows 10/11 · bộ cài 145 MB" data-ja="Windows 10/11・インストーラー 145 MB" data-zh="Windows 10/11 · 安装包 145 MB">Windows 10/11 · 145 MB installer</span>
+            <span class="go"><svg><use href="#i-down" /></svg><span data-vi="Tải bộ cài" data-ja="インストーラーをダウンロード" data-zh="下载安装包">Download installer</span></span>
+            <small data-vi="App chưa có chứng chỉ ký mã, nên Windows có thể cảnh báo lần đầu: bấm <b>Thông tin thêm</b> rồi <b>Vẫn chạy</b>." data-ja="コード署名証明書がまだないため、初回は Windows の警告が出ることがあります。<b>詳細情報</b>、<b>実行</b> の順に選んでください。" data-zh="应用还没有代码签名证书，Windows 首次运行时可能会发出警告：点击<b>更多信息</b>，再点<b>仍要运行</b>。">
               The app is not code-signed yet, so Windows may warn the first time: choose <b>More info</b>, then
               <b>Run anyway</b>.
             </small>
@@ -355,32 +357,32 @@
           <a class="dl reveal" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator.apk">
             <svg class="os"><use href="#i-android" /></svg>
             <span class="name">Android</span>
-            <span class="meta" data-vi="Android 10 trở lên · 18 MB">Android 10 or later · 18 MB</span>
-            <span class="go"><svg><use href="#i-down" /></svg><span data-vi="Tải file APK">Download APK</span></span>
-            <small data-vi="Mở file sau khi tải và cho phép cài từ nguồn này. Các bản sau app tự cập nhật.">
+            <span class="meta" data-vi="Android 10 trở lên · 18 MB" data-ja="Android 10以降・18 MB" data-zh="Android 10 及以上 · 18 MB">Android 10 or later · 18 MB</span>
+            <span class="go"><svg><use href="#i-down" /></svg><span data-vi="Tải file APK" data-ja="APK をダウンロード" data-zh="下载 APK">Download APK</span></span>
+            <small data-vi="Mở file sau khi tải và cho phép cài từ nguồn này. Các bản sau app tự cập nhật." data-ja="ダウンロードしたファイルを開き、この提供元からのインストールを許可してください。以降はアプリが自動で更新します。" data-zh="下载后打开文件，并允许安装来自此来源的应用。之后的版本由应用自行更新。">
               Open the file once downloaded and allow installs from that source. Later versions update themselves.
             </small>
           </a>
         </div>
         <p class="src">
-          <a href="https://github.com/KindaRusty/Travel-Animator"><svg><use href="#i-git" /></svg><span data-vi="Mã nguồn trên GitHub">Source code on GitHub</span></a>
-          <a href="https://github.com/KindaRusty/Travel-Animator/releases" data-vi="Các phiên bản và mã kiểm tra SHA-256">All releases and SHA-256 checksums</a>
+          <a href="https://github.com/KindaRusty/Travel-Animator"><svg><use href="#i-git" /></svg><span data-vi="Mã nguồn trên GitHub" data-ja="GitHub のソースコード" data-zh="GitHub 上的源代码">Source code on GitHub</span></a>
+          <a href="https://github.com/KindaRusty/Travel-Animator/releases" data-vi="Các phiên bản và mã kiểm tra SHA-256" data-ja="すべてのリリースと SHA-256チェックサム" data-zh="所有版本和 SHA-256 校验值">All releases and SHA-256 checksums</a>
         </p>
       </section>
     </main>
 
     <footer class="foot">
       <div>
-        <p class="sig" data-vi="Làm bởi <b>KindaRusty</b>">Made by <b>KindaRusty</b></p>
-        <p data-vi="Ảnh trên trang do tác giả tự chụp ở chính những nơi này trong năm 2026. Video mẫu được xuất bằng chính Travel Animator.">
+        <p class="sig" data-vi="Làm bởi <b>KindaRusty</b>" data-ja="制作：<b>KindaRusty</b>" data-zh="作者：<b>KindaRusty</b>">Made by <b>KindaRusty</b></p>
+        <p data-vi="Ảnh trên trang do tác giả tự chụp ở chính những nơi này trong năm 2026. Video mẫu được xuất bằng chính Travel Animator." data-ja="このページの写真は、2026年に作者が現地で撮影したものです。デモ動画は Travel Animator で書き出しました。" data-zh="本页照片均由作者 2026 年在当地拍摄。演示视频由 Travel Animator 导出。">
           The author took every photo on this page in these places in 2026. The demo video was exported with
           Travel Animator itself.
         </p>
       </div>
       <p class="legal">
         <a href="https://github.com/KindaRusty/Travel-Animator/blob/main/LICENSE">GPL-3.0</a> ·
-        <a href="https://github.com/KindaRusty/Travel-Animator/blob/main/THIRD-PARTY-NOTICES.md" data-vi="Nguồn dữ liệu và giấy phép">Data sources and licences</a> ·
-        <span data-vi="Phông chữ Be Vietnam Pro (OFL)">Font: Be Vietnam Pro (OFL)</span>
+        <a href="https://github.com/KindaRusty/Travel-Animator/blob/main/THIRD-PARTY-NOTICES.md" data-vi="Nguồn dữ liệu và giấy phép" data-ja="データの出典とライセンス" data-zh="数据来源与许可">Data sources and licences</a> ·
+        <span data-vi="Phông chữ Be Vietnam Pro (OFL)" data-ja="フォント：Be Vietnam Pro (OFL)" data-zh="字体：Be Vietnam Pro (OFL)">Font: Be Vietnam Pro (OFL)</span>
       </p>
     </footer>
     <script src="assets/site.js" defer></script>
