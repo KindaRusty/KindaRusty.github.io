@@ -1,285 +1,388 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Budget Food Guide for Swinburne Students in Da Nang — Discover delicious, affordable food options near campus with exclusive student discounts.">
-  <title>Home | Budget Food Guide Swinburne Da Nang</title>
-  
-  <!-- Google Fonts: Be Vietnam Pro & Material Symbols Outlined -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
-  
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Travel Animator: turn your trip into a map video</title>
+    <meta
+      name="description"
+      content="A free, open-source studio for Windows and Android that turns your trip into a vertical map video. Add the legs, drop in your photos, pick a look and export an MP4. Everything stays on your device."
+    />
+    <meta name="theme-color" content="#ffe04a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Travel Animator: turn your trip into a map video" />
+    <meta
+      property="og:description"
+      content="Add the legs, drop in your photos, pick a look and export a vertical MP4. Free and open source, for Windows and Android."
+    />
+    <meta property="og:image" content="https://kindarusty.github.io/assets/img/og.jpg" />
+    <meta property="og:url" content="https://kindarusty.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/be-vietnam-pro-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script>
+      // Pick the language before the first paint, so Vietnamese readers never see the English text flash.
+      try {
+        const l = localStorage.getItem('site.lang') || (navigator.language || '').slice(0, 2);
+        if (l === 'vi') document.documentElement.lang = 'vi';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5V9l7.5 4.5v2l-7.5-2.2v4.9l2.2 1.6V21l-3.7-1-3.7 1v-1.2l2.2-1.6v-4.9L3 15.5v-2L10.5 9z" /></symbol>
+        <symbol id="i-train" viewBox="0 0 24 24"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3l2 3h-2.4l-2-3H9.4l-2 3H5l2-3a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm-1 4v4h12V7zm2 7.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm8 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z" /></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z" /></symbol>
+        <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zm8.5-1.2L21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zm8.5 0H21V21l-9.5-1.3z" /></symbol>
+        <symbol id="i-android" viewBox="0 0 24 24"><path d="M7.2 4.1 5.9 2.4l.8-.6 1.4 1.9A8.3 8.3 0 0 1 12 3c1.4 0 2.7.3 3.9.7l1.4-1.9.8.6-1.3 1.7A7.6 7.6 0 0 1 20.5 10h-17a7.6 7.6 0 0 1 3.7-5.9zM9 6.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM3.5 11.2h17V20a1.8 1.8 0 0 1-1.8 1.8H5.3A1.8 1.8 0 0 1 3.5 20z" /></symbol>
+        <symbol id="i-git" viewBox="0 0 24 24"><path d="M12 1.8a10.3 10.3 0 0 0-3.3 20c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.3-3.5-1.3-.5-1.2-1.2-1.5-1.2-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.2-4.7-5.1 0-1.1.4-2 1.1-2.7-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.800 1a9.7 9.7 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .6 1.5.2 2.5.1 2.8.7.7 1.1 1.6 1.1 2.7 0 4-2.4 4.8-4.7 5.1.4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5a10.3 10.3 0 0 0-3.3-20z" /></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z" /></symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zm12.5-1.8a6.5 6.5 0 0 1 0 9.6l-1.4-1.4a4.5 4.5 0 0 0 0-6.8zm-2.4 2.4a3 3 0 0 1 0 4.8l-1.4-1.4a1 1 0 0 0 0-2z" /></symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zm11.3.3 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z" /></symbol>
+      </defs>
+    </svg>
 
-  <!-- ==========================================
-       HEADER & NAVIGATION (DESKTOP & MOBILE)
-       ========================================== -->
-  <header class="header-navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="brand-logo" id="main-logo">
-        <span class="material-symbols-outlined logo-icon">soup_kitchen</span> SwinFood
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="Travel Animator">
+        <img src="assets/favicon.svg" alt="" width="30" height="30" />
+        <span>Travel Animator</span>
       </a>
-
-      <!-- Desktop Nav Layout -->
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <ul class="nav-links">
-          <li><a href="index.html" class="nav-link active"><span class="material-symbols-outlined icon-sm">home</span> Home</a></li>
-          <li><a href="restaurant-list.html" class="nav-link"><span class="material-symbols-outlined icon-sm">restaurant</span> Restaurants</a></li>
-          <li><a href="restaurant-detail.html" class="nav-link"><span class="material-symbols-outlined icon-sm">menu_book</span> Detail</a></li>
-          <li><a href="saving-tips.html" class="nav-link"><span class="material-symbols-outlined icon-sm">savings</span> Saving Tips</a></li>
-          <li><a href="#" class="nav-link disabled"><span class="material-symbols-outlined icon-sm">info</span> About Us</a></li>
-          <li><a href="#" class="nav-link disabled"><span class="material-symbols-outlined icon-sm">mail</span> Contact</a></li>
-        </ul>
-        <div class="nav-actions">
-          <a href="restaurant-list.html" class="btn btn-primary">Find Food Now</a>
-        </div>
+      <nav class="links" aria-label="Sections">
+        <a href="#trip" data-vi="Chuyến đi">The trip</a>
+        <a href="#features" data-vi="Tính năng">Features</a>
+        <a href="#looks" data-vi="Bộ kiểu">Looks</a>
+        <a href="#download" data-vi="Tải về">Download</a>
       </nav>
-
-      <!-- Mobile Hamburger Icon -->
-      <button class="hamburger-btn" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Mobile Drawer / Sidebar Menu Layout -->
-  <div class="nav-overlay"></div>
-  <aside class="mobile-nav-drawer" aria-label="Mobile navigation">
-    <div>
-      <div class="brand-logo" style="margin-bottom: var(--space-32);">
-        <span class="material-symbols-outlined logo-icon">soup_kitchen</span> SwinFood
+      <div class="navright">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button>
+        </div>
+        <a class="gh" href="https://github.com/KindaRusty/Travel-Animator" aria-label="GitHub">
+          <svg><use href="#i-git" /></svg>
+        </a>
       </div>
-      <ul class="mobile-nav-links">
-        <li><a href="index.html" class="mobile-nav-link active"><span class="material-symbols-outlined">home</span> Home</a></li>
-        <li><a href="restaurant-list.html" class="mobile-nav-link"><span class="material-symbols-outlined">restaurant</span> Restaurant List</a></li>
-        <li><a href="restaurant-detail.html" class="mobile-nav-link"><span class="material-symbols-outlined">menu_book</span> Restaurant Detail</a></li>
-        <li><a href="saving-tips.html" class="mobile-nav-link"><span class="material-symbols-outlined">savings</span> Budget Saving Tips</a></li>
-        <li><a href="#" class="mobile-nav-link disabled" aria-disabled="true" style="opacity:0.5;"><span class="material-symbols-outlined">info</span> About Us</a></li>
-        <li><a href="#" class="mobile-nav-link disabled" aria-disabled="true" style="opacity:0.5;"><span class="material-symbols-outlined">mail</span> Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <a href="saving-tips.html" class="btn btn-primary btn-full">View Student Combos</a>
-    </div>
-  </aside>
+    </header>
 
-  <!-- ==========================================
-       MAIN CONTENT
-       ========================================== -->
-  <main>
-
-    <!-- HERO SECTION -->
-    <section class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-text-content">
-          <span class="hero-subtitle"><span class="material-symbols-outlined icon-sm">location_on</span> Swinburne Student Guide 2026</span>
-          <!-- Two-tone Pattern Heading — Design System: 60px Bold -->
-          <h1 id="hero-heading" class="hero-heading">
-            Eat Well, <span class="text-teal">Great Value</span>
-          </h1>
-          <p style="font-size: 1.15rem; color: var(--graphite);">
-            Delicious, clean, and highly affordable dining solutions designed specifically for Swinburne University students in Da Nang. Discover top-rated food spots under 1km radius from 16 Đ. 2 Tháng 9 campus.
+    <main id="top">
+      <!-- Hero: the real video, made with the app, inside a phone. -->
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">
+            <span class="dot"></span>
+            <span data-vi="Miễn phí · Mã nguồn mở · Windows &amp; Android">Free · Open source · Windows &amp; Android</span>
           </p>
-
-          <!-- Search Box -->
-          <div class="search-box">
-            <span class="material-symbols-outlined" style="color: #94a3b8;">search</span>
-            <input type="text" placeholder="Search noodle soup, broken rice, milk tea near Swinburne..." aria-label="Search food or restaurants">
-            <a href="restaurant-list.html" class="btn btn-primary">Search</a>
+          <h1 data-vi="Biến chuyến đi thành <em>video bản đồ</em>">Turn your trip into a <em>map video</em></h1>
+          <p class="lead" data-vi="Thêm các chặng, thả ảnh vào đúng nơi đã chụp, chọn một bộ kiểu rồi xuất video MP4 dọc. Không cần tài khoản, mọi thứ nằm trên máy của bạn.">
+            Add the legs, drop each photo where you took it, pick a look and export a vertical MP4. No account,
+            nothing uploaded: it all stays on your device.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator-Setup.exe">
+              <svg><use href="#i-win" /></svg><span data-vi="Tải cho Windows">Get it for Windows</span>
+            </a>
+            <a class="btn" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator.apk">
+              <svg><use href="#i-android" /></svg><span data-vi="Tải cho Android">Get it for Android</span>
+            </a>
           </div>
-
-          <!-- Category Tags Row -->
-          <div style="margin-top: var(--space-24); display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-            <span style="font-size: 0.85rem; font-weight: 600; color: #64748b;">Quick Filters:</span>
-            <a href="restaurant-list.html" class="tag tag-teal"><span class="material-symbols-outlined icon-sm">near_me</span> Nearby (&lt;500m)</a>
-            <a href="restaurant-list.html" class="tag tag-coral"><span class="material-symbols-outlined icon-sm">badge</span> 10% Student Deal</a>
-            <a href="restaurant-list.html" class="tag tag-sky"><span class="material-symbols-outlined icon-sm">wb_sunny</span> Breakfast &lt;$1.5</a>
-          </div>
-        </div>
-
-        <div class="hero-image-banner">
-          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80" alt="Delicious Vietnamese street food dishes for Swinburne Da Nang students">
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURED RESTAURANTS SECTION -->
-    <section style="padding: var(--space-64) 0; background: var(--fog);">
-      <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-40);">
-          <div>
-            <h2 id="featured-title">Featured Near Swinburne</h2>
-            <p style="margin-bottom: 0;">Highly recommended by Swinburne student community in Son Tra district</p>
-          </div>
-          <a href="restaurant-list.html" class="btn btn-secondary">Explore All Places (5+)</a>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-32);">
-          
-          <!-- Card 1 -->
-          <article class="card">
-            <div class="card-img-wrapper">
-              <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=600&q=80" alt="Bun Bo Hue O Le authentic spicy beef noodle soup near Swinburne Da Nang">
-              <span class="card-badge tag tag-coral">10% Student ID</span>
-            </div>
-            <div class="card-content">
-              <h3 class="card-title">Bun Bo Vy Da</h3>
-              <div class="card-meta">
-                <span class="rating-badge"><span class="material-symbols-outlined">star</span> 4.8</span>
-                <span class="card-meta-item"><span class="material-symbols-outlined icon-sm">directions_walk</span> 900m away</span>
-              </div>
-              <div class="card-tags">
-                <span class="tag tag-teal">Noodle Soup</span>
-                <span class="tag tag-sky">Local Specialty</span>
-              </div>
-              <p style="font-size: 0.92rem; color: #475569;">Authentic Hue beef noodle soup cooked with bone marrow broth, fresh beef shank, and beef meatballs. Free iced tea for Swinburne students.</p>
-              <div class="card-footer">
-                <span class="price-text">35,000₫ – 45,000₫</span>
-                <a href="restaurant-detail.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">Details</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="card">
-            <div class="card-img-wrapper">
-              <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80" alt="Mi Quang Ba Mua traditional central Vietnamese turmeric noodles">
-              <span class="card-badge tag tag-teal">Top Rated</span>
-            </div>
-            <div class="card-content">
-              <h3 class="card-title">Mi Quang Ba Mua</h3>
-              <div class="card-meta">
-                <span class="rating-badge"><span class="material-symbols-outlined">star</span> 4.9</span>
-                <span class="card-meta-item"><span class="material-symbols-outlined icon-sm">directions_walk</span> 1.5km away</span>
-              </div>
-              <div class="card-tags">
-                <span class="tag tag-plum">Quang Noodles</span>
-                <span class="tag tag-teal">Da Nang Classic</span>
-              </div>
-              <p style="font-size: 0.92rem; color: #475569;">Famous central Vietnamese noodle brand serving chicken, pork, and frog Quang noodles with crispy rice crackers and herbs.</p>
-              <div class="card-footer">
-                <span class="price-text">30,000₫ – 50,000₫</span>
-                <a href="restaurant-detail.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">Details</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="card">
-            <div class="card-img-wrapper">
-              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Com Tam Saigon 88 grilled pork chop broken rice dish">
-              <span class="card-badge tag tag-sky">Best Budget</span>
-            </div>
-            <div class="card-content">
-              <h3 class="card-title">Bep Cua Ngoai</h3>
-              <div class="card-meta">
-                <span class="rating-badge"><span class="material-symbols-outlined">star</span> 4.7</span>
-                <span class="card-meta-item"><span class="material-symbols-outlined icon-sm">directions_walk</span> 300m away</span>
-              </div>
-              <div class="card-tags">
-                <span class="tag tag-coral">Broken Rice</span>
-                <span class="tag tag-sky">Free Extra Soup</span>
-              </div>
-              <p style="font-size: 0.92rem; color: #475569;">Marinated grilled pork chops over fragrant broken rice, scallion oil, and house-made fish sauce. Free extra rice refills for students.</p>
-              <div class="card-footer">
-                <span class="price-text">30,000₫ – 40,000₫</span>
-                <a href="restaurant-detail.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">Details</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- WHY CHOOSE SECTION -->
-    <section style="padding: var(--space-64) 0; background: var(--white);">
-      <div class="container">
-        <div style="text-align: center; max-width: 700px; margin: 0 auto var(--space-48);">
-          <h2>Why Swinburne Students Trust Us</h2>
-          <p>We specifically eliminate budget anxiety and long walking distances for students studying at Swinburne Da Nang campus.</p>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-32);">
-          <div style="padding: var(--space-32); background: var(--fog); border-radius: var(--radius); text-align: center;">
-            <div style="margin-bottom: var(--space-16);"><span class="material-symbols-outlined icon-lg" style="color:var(--coral);">school</span></div>
-            <h3>Student ID Discounts</h3>
-            <p>Curated list of verified food venues offering 5% to 15% instant discounts when presenting your Swinburne student card.</p>
-          </div>
-          
-          <div style="padding: var(--space-32); background: var(--fog); border-radius: var(--radius); text-align: center;">
-            <div style="margin-bottom: var(--space-16);"><span class="material-symbols-outlined icon-lg" style="color:var(--teal);">timer</span></div>
-            <h3>Under 10 Mins Walk</h3>
-            <p>All restaurants are located within easy walking distance from 16 Đ. 2 Tháng 9, Hoa Cuong.</p>
-          </div>
-
-          <div style="padding: var(--space-32); background: var(--fog); border-radius: var(--radius); text-align: center;">
-            <div style="margin-bottom: var(--space-16);"><span class="material-symbols-outlined icon-lg" style="color:var(--sky-blue);">account_balance_wallet</span></div>
-            <h3>Budget Transparency</h3>
-            <p>Clear menu prices, student reviews, and weekly budget calculators helping students save up to $30–$50 per month.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==========================================
-       FOOTER
-       ========================================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">
-            <span class="material-symbols-outlined" style="color:var(--coral);">soup_kitchen</span> SwinFood Guide
-          </div>
-          <p style="color: #94a3b8; font-size: 0.9rem;">
-            DCO20004 — User Interface Design Assessment 3.<br>
-            Optimizing dining experiences for Swinburne University of Technology Da Nang students.
+          <p class="fine" data-vi="Phiên bản 1.0.4 · Windows 10/11 · Android 10 trở lên · Tự cập nhật, có chữ ký">
+            Version 1.0.4 · Windows 10/11 · Android 10+ · Signed auto-updates
           </p>
         </div>
-        <div>
-          <h4 class="footer-title">Main Pages</h4>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="restaurant-list.html">Restaurant List</a></li>
-            <li><a href="restaurant-detail.html">Restaurant Detail</a></li>
-            <li><a href="saving-tips.html">Saving Tips</a></li>
+
+        <div class="hero-stage">
+          <svg class="route" viewBox="0 0 520 620" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M30 590 C 70 430, 190 450, 210 310 S 340 110, 500 60" />
+          </svg>
+          <div class="plane" aria-hidden="true"><svg><use href="#i-plane" /></svg></div>
+          <figure class="polaroid p1">
+            <img src="assets/img/trip/wukang.webp" alt="Wukang Mansion, Shanghai" width="360" height="450" />
+            <figcaption data-vi="Tòa nhà Võ Khang · Thượng Hải">Wukang Mansion · Shanghai</figcaption>
+          </figure>
+          <figure class="polaroid p2">
+            <img src="assets/img/trip/tea.webp" alt="Longjing tea hills, Hangzhou" width="360" height="450" />
+            <figcaption data-vi="Đồi chè Long Tỉnh · Hàng Châu">Longjing tea · Hangzhou</figcaption>
+          </figure>
+          <figure class="polaroid p3">
+            <img src="assets/img/trip/oldtown.webp" alt="Old town lanes, Suzhou" width="360" height="450" />
+            <figcaption data-vi="Phố cổ · Tô Châu">Old town · Suzhou</figcaption>
+          </figure>
+          <div class="phone">
+            <video id="demo" autoplay muted loop playsinline preload="auto" poster="assets/video/poster-en.webp" aria-label="Demo video made with Travel Animator">
+              <source src="assets/video/demo-en.mp4" type="video/mp4" />
+            </video>
+            <button class="sound" type="button" aria-label="Sound on" aria-pressed="false" data-vi-label="Bật tiếng">
+              <svg><use href="#i-mute" /></svg>
+            </button>
+          </div>
+          <p class="made" data-vi="Video thật, xuất bằng chính app">A real export, made with the app</p>
+        </div>
+      </section>
+
+      <!-- The route of the demo video, as a moving band. -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-row">
+          <span data-vi="Hà Nội">Hanoi</span><svg><use href="#i-plane" /></svg><span data-vi="Thượng Hải">Shanghai</span><svg><use href="#i-train" /></svg
+          ><span data-vi="Tô Châu">Suzhou</span><svg><use href="#i-train" /></svg><span data-vi="Hàng Châu">Hangzhou</span><svg><use href="#i-train" /></svg
+          ><span data-vi="Thượng Hải">Shanghai</span><b>✦</b><span data-vi="11 ảnh">11 photos</span><b>✦</b><span data-vi="2.297 km">2,297 km</span><b>✦</b
+          ><span data-vi="1 chuyến bay · 3 chuyến tàu">1 flight · 3 train rides</span><b>✦</b>
+        </div>
+      </div>
+
+      <!-- The trip behind the demo: every photo sits where it was taken. -->
+      <section id="trip" class="trip">
+        <div class="head reveal">
+          <p class="kicker" data-vi="Chuyến đi trong video">The trip in the video</p>
+          <h2 data-vi="Ảnh nằm đúng <em>nơi đã chụp</em>">Every photo sits <em>where it was taken</em></h2>
+          <p data-vi="Năm ngày mùa thu ở Giang Nam, tháng 10/2026. Mỗi chặng là một điểm đến, mỗi ảnh gắn với nơi nó được chụp, và app vẽ đường bay hay đường tàu giữa các nơi.">
+            Five autumn days in Jiangnan, October 2026. Each leg is one place, each photo belongs to the place it
+            was shot, and the app draws the flight or the train between them.
+          </p>
+        </div>
+        <ol class="legs">
+          <li class="leg start reveal">
+            <span class="by"><svg><use href="#i-pin" /></svg></span>
+            <time datetime="2026-10-05" data-vi="5/10">5 Oct</time>
+            <h3 data-vi="Hà Nội">Hanoi</h3>
+            <p data-vi="Điểm xuất phát">Starting point</p>
+          </li>
+          <li class="leg reveal">
+            <span class="by"><svg><use href="#i-plane" /></svg></span>
+            <time datetime="2026-10-06" data-vi="6/10">6 Oct</time>
+            <h3 data-vi="Thượng Hải">Shanghai</h3>
+            <div class="pics">
+              <img src="assets/img/trip/nanjing.webp" alt="Nanjing Road at night" loading="lazy" width="360" height="450" />
+              <img src="assets/img/trip/customs.webp" alt="The Customs House clock tower" loading="lazy" width="360" height="450" />
+              <img src="assets/img/trip/bund.webp" alt="The Bund at night" loading="lazy" width="360" height="450" />
+            </div>
+            <p data-vi="Phố Nam Kinh, tháp đồng hồ, Bến Thượng Hải">Nanjing Road, the Customs House, the Bund</p>
+          </li>
+          <li class="leg reveal">
+            <span class="by"><svg><use href="#i-train" /></svg></span>
+            <time datetime="2026-10-07" data-vi="7/10">7 Oct</time>
+            <h3 data-vi="Tô Châu">Suzhou</h3>
+            <div class="pics">
+              <img src="assets/img/trip/oldtown.webp" alt="Old town lanes" loading="lazy" width="360" height="450" />
+              <img src="assets/img/trip/bakery.webp" alt="A bakery counter" loading="lazy" width="360" height="450" />
+              <img src="assets/img/trip/fish.webp" alt="Sweet and sour squirrel fish" loading="lazy" width="360" height="450" />
+            </div>
+            <p data-vi="Phố cổ, tiệm bánh, cá sóc chua ngọt">Old lanes, a bakery, squirrel fish</p>
+          </li>
+          <li class="leg reveal">
+            <span class="by"><svg><use href="#i-train" /></svg></span>
+            <time datetime="2026-10-08" data-vi="8/10">8 Oct</time>
+            <h3 data-vi="Hàng Châu">Hangzhou</h3>
+            <div class="pics">
+              <img src="assets/img/trip/trees.webp" alt="A street under plane trees" loading="lazy" width="360" height="450" />
+              <img src="assets/img/trip/tea.webp" alt="Longjing tea hills" loading="lazy" width="360" height="450" />
+              <img src="assets/img/trip/noodles.webp" alt="Hangzhou noodles" loading="lazy" width="360" height="450" />
+            </div>
+            <p data-vi="Hàng ngô đồng, đồi chè, mì Hàng Châu">Plane trees, tea hills, noodles</p>
+          </li>
+          <li class="leg reveal">
+            <span class="by"><svg><use href="#i-train" /></svg></span>
+            <time datetime="2026-10-10" data-vi="10/10">10 Oct</time>
+            <h3 data-vi="Thượng Hải">Shanghai</h3>
+            <div class="pics one">
+              <img src="assets/img/trip/skyline.webp" alt="Pudong skyline from the Bund" loading="lazy" width="360" height="450" />
+            </div>
+            <p data-vi="Đêm cuối nhìn sang Phố Đông">Last night, looking across to Pudong</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- How it works, next to the real editor. -->
+      <section class="how">
+        <div class="head reveal">
+          <p class="kicker" data-vi="Cách làm">How it works</p>
+          <h2 data-vi="Ba bước, <em>vài phút</em>">Three steps, <em>a few minutes</em></h2>
+        </div>
+        <div class="how-grid">
+          <ol class="steps">
+            <li class="reveal">
+              <b>1</b>
+              <div>
+                <h3 data-vi="Thêm các chặng">Add the legs</h3>
+                <p data-vi="Gõ tên thành phố, chọn ngày và cách đi: máy bay, tàu, ô tô, xe buýt, xe máy, tàu thủy hay đi bộ. Có thể uốn đường đi cho đúng tuyến.">
+                  Type a city, pick the date and how you got there: plane, train, car, bus, motorbike, ship or on
+                  foot. Bend the route to match the real line.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <b>2</b>
+              <div>
+                <h3 data-vi="Thả ảnh và video vào">Drop in photos and clips</h3>
+                <p data-vi="Đến 6 ảnh hoặc video ngắn cho mỗi nơi. Cắt khung, làm mờ chỗ riêng tư, viết chú thích bằng hai ngôn ngữ.">
+                  Up to six photos or short clips per place. Crop them, blur anything private and write captions in
+                  two languages.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <b>3</b>
+              <div>
+                <h3 data-vi="Xuất video MP4">Export the MP4</h3>
+                <p data-vi="Video dọc 1080×1920 có nhạc và tiếng động, sẵn để đăng TikTok, Reels hay Shorts. Hai ngôn ngữ thì ra hai video.">
+                  A vertical 1080×1920 video with music and sound effects, ready for TikTok, Reels or Shorts. Two
+                  languages give you two videos.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <figure class="window reveal">
+            <div class="bar"><i></i><i></i><i></i><span>Travel Animator</span></div>
+            <img src="assets/img/editor.webp" alt="The Travel Animator editor with the Jiangnan trip open" loading="lazy" width="1600" height="1000" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- Features. -->
+      <section id="features" class="features">
+        <div class="head reveal">
+          <p class="kicker" data-vi="Tính năng">Features</p>
+          <h2 data-vi="Đủ để kể <em>cả chuyến đi</em>">Everything to tell <em>the whole trip</em></h2>
+        </div>
+        <div class="bento">
+          <article class="card big reveal">
+            <div class="collage">
+              <img src="assets/img/trip/nanjing.webp" alt="" loading="lazy" width="360" height="450" />
+              <img src="assets/img/trip/fish.webp" alt="" loading="lazy" width="360" height="450" />
+              <img src="assets/img/trip/tea.webp" alt="" loading="lazy" width="360" height="450" />
+            </div>
+            <h3 data-vi="Ảnh và video của bạn, trên bản đồ">Your photos and clips, on the map</h3>
+            <p data-vi="Ảnh HEIC từ iPhone, ảnh xoay ngang, video ngắn 1 đến 8 giây. Mỗi ảnh có thể dùng một kiểu khung riêng: polaroid, viền mảnh, bo góc, tem thư hay tràn màn hình.">
+              HEIC photos from an iPhone, sideways shots, clips of 1 to 8 seconds. Each photo can have its own frame:
+              polaroid, thin border, rounded, stamp or full screen.
+            </p>
+          </article>
+          <article class="card reveal">
+            <h3 data-vi="7 cách di chuyển">7 ways to travel</h3>
+            <p data-vi="Mỗi cách có màu và kiểu đường riêng. Chuyến bay vẽ thành đường cong, tàu chạy theo tuyến bạn uốn.">
+              Each has its own color and line. Flights arc over the globe, trains follow the track you shape.
+            </p>
+            <ul class="chips">
+              <li data-vi="Máy bay">Plane</li><li data-vi="Tàu">Train</li><li data-vi="Ô tô">Car</li><li data-vi="Xe buýt">Bus</li
+              ><li data-vi="Xe máy">Motorbike</li><li data-vi="Tàu thủy">Ship</li><li data-vi="Đi bộ">Walk</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3 data-vi="Hai ngôn ngữ một lúc">Two languages at once</h3>
+            <p data-vi="Chữ trong video có tiếng Việt, Anh, Nhật, Trung. Chọn hai thứ tiếng là xuất ra hai video cùng lúc.">
+              Video text in Vietnamese, English, Japanese and Chinese. Pick two and get both videos in one export.
+            </p>
+            <ul class="chips"><li>Tiếng Việt</li><li>English</li><li lang="ja">日本語</li><li lang="zh">中文</li></ul>
+          </article>
+          <article class="card dark reveal">
+            <h3 data-vi="Riêng tư từ đầu">Private by design</h3>
+            <p data-vi="Không tài khoản, không tải ảnh lên đâu cả, chạy được khi không có mạng. Ảnh của bạn ở lại trên máy của bạn.">
+              No account, no uploads, works offline. Your photos never leave your computer or phone.
+            </p>
+          </article>
+          <article class="card reveal">
+            <h3 data-vi="Nhạc và tiếng động">Music and sound</h3>
+            <p data-vi="Nhạc nền có sẵn hoặc bài của bạn, tiếng máy ảnh khi ảnh hiện ra, tiếng chuông khi đến nơi, chỉnh âm lượng từng thứ.">
+              Built-in music or your own track, a camera click as photos pop in, a bell on arrival, each with its
+              own volume.
+            </p>
+          </article>
+          <article class="card yellow reveal">
+            <h3 data-vi="Kéo tới đâu, xem tới đó">Scrub and see</h3>
+            <p data-vi="Bản xem trước chạy ngay trong app. Kéo dòng thời gian để xem từng khoảnh khắc trước khi xuất.">
+              The preview plays right in the editor. Drag the timeline to any moment before you export.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- The four looks, same moment of the same trip. -->
+      <section id="looks" class="looks">
+        <div class="head reveal">
+          <p class="kicker" data-vi="Bộ kiểu">Looks</p>
+          <h2 data-vi="Bốn bộ kiểu, <em>một cú bấm</em>">Four looks, <em>one tap</em></h2>
+          <p data-vi="Cùng một khoảnh khắc ở Tô Châu trong bốn bộ kiểu. Bộ kiểu đổi màu bản đồ, đường đi, khung ảnh và cách ảnh xuất hiện, sau đó bạn vẫn chỉnh từng màu được.">
+            The same moment in Suzhou in each look. A look sets the map colors, the route lines, the photo frame and
+            how photos enter; you can still change every color after.
+          </p>
+        </div>
+        <div class="look-row">
+          <figure class="reveal"><img src="assets/img/look-night.webp" alt="Pink Night look" loading="lazy" width="520" height="926" /><figcaption data-vi="Hồng đêm">Pink Night</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/look-postcard.webp" alt="Postcard look" loading="lazy" width="520" height="926" /><figcaption data-vi="Bưu thiếp">Postcard</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/look-paper.webp" alt="Paper Map look" loading="lazy" width="520" height="926" /><figcaption data-vi="Bản đồ giấy">Paper Map</figcaption></figure>
+          <figure class="reveal"><img src="assets/img/look-sea.webp" alt="Bright Sea look" loading="lazy" width="520" height="926" /><figcaption data-vi="Biển sáng">Bright Sea</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- Phone. -->
+      <section class="pocket">
+        <div class="pocket-img reveal">
+          <img src="assets/img/phone.webp" alt="Travel Animator on an Android phone" loading="lazy" width="640" height="1385" />
+        </div>
+        <div class="pocket-text reveal">
+          <p class="kicker" data-vi="Trên điện thoại">On your phone</p>
+          <h2 data-vi="Cả xưởng phim <em>trong túi</em>">The whole studio <em>in your pocket</em></h2>
+          <p data-vi="Bản Android có đủ mọi thứ như bản máy tính và xuất video ngay trên máy bằng chip đồ họa. Trên một điện thoại đời mới, 13 ảnh và 2 video ngắn xuất xong trong khoảng 40 giây.">
+            The Android app has everything the desktop one has, and exports on the phone with its video chip. On a
+            recent phone, 13 photos and 2 clips export in about 40 seconds.
+          </p>
+          <ul class="ticks">
+            <li data-vi="Chạy offline, không cần máy chủ">Works offline, no server</li>
+            <li data-vi="Tự báo khi có bản mới, kiểm tra chữ ký trước khi cài">Tells you about new versions and checks their signature</li>
+            <li data-vi="Giao diện 4 ngôn ngữ, tự chọn góc, viền và màu nhấn">4 interface languages, your choice of corners, edges and accent</li>
           </ul>
         </div>
-        <div>
-          <h4 class="footer-title">Student Info</h4>
-          <ul class="footer-links">
-            <li><strong>Nguyen Thanh Kien</strong></li>
-            <li>ID: 105507742</li>
-            <li>Swinburne Da Nang Campus</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="footer-title">Campus Location</h4>
-          <p style="font-size: 0.88rem; color: #94a3b8;">
-            16 Đ. 2 Tháng 9, Hòa Cường, Đà Nẵng 550000, Việt Nam
-          </p>
-        </div>
-      </div>
+      </section>
 
-      <div class="footer-bottom">
-        <div>&copy; 2026 SwinFood Guide Da Nang. All rights reserved. Built with Be Vietnam Pro & Material Symbols.</div>
-        <div>DCO20004 Assessment 3 Prototype</div>
-      </div>
-    </div>
-  </footer>
+      <!-- Download. -->
+      <section id="download" class="download">
+        <div class="head reveal">
+          <p class="kicker" data-vi="Tải về">Download</p>
+          <h2 data-vi="Miễn phí, <em>mãi mãi</em>">Free, <em>for good</em></h2>
+          <p data-vi="Mã nguồn mở theo giấy phép GPL-3.0. Không quảng cáo, không thu thập dữ liệu.">Open source under GPL-3.0. No ads, no tracking.</p>
+        </div>
+        <div class="dl-grid">
+          <a class="dl reveal" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator-Setup.exe">
+            <svg class="os"><use href="#i-win" /></svg>
+            <span class="name">Windows</span>
+            <span class="meta" data-vi="Windows 10/11 · bộ cài 145 MB">Windows 10/11 · 145 MB installer</span>
+            <span class="go"><svg><use href="#i-down" /></svg><span data-vi="Tải bộ cài">Download installer</span></span>
+            <small data-vi="App chưa có chứng chỉ ký mã, nên Windows có thể cảnh báo lần đầu: bấm <b>Thông tin thêm</b> rồi <b>Vẫn chạy</b>.">
+              The app is not code-signed yet, so Windows may warn the first time: choose <b>More info</b>, then
+              <b>Run anyway</b>.
+            </small>
+          </a>
+          <a class="dl reveal" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator.apk">
+            <svg class="os"><use href="#i-android" /></svg>
+            <span class="name">Android</span>
+            <span class="meta" data-vi="Android 10 trở lên · 18 MB">Android 10 or later · 18 MB</span>
+            <span class="go"><svg><use href="#i-down" /></svg><span data-vi="Tải file APK">Download APK</span></span>
+            <small data-vi="Mở file sau khi tải và cho phép cài từ nguồn này. Các bản sau app tự cập nhật.">
+              Open the file once downloaded and allow installs from that source. Later versions update themselves.
+            </small>
+          </a>
+        </div>
+        <p class="src">
+          <a href="https://github.com/KindaRusty/Travel-Animator"><svg><use href="#i-git" /></svg><span data-vi="Mã nguồn trên GitHub">Source code on GitHub</span></a>
+          <a href="https://github.com/KindaRusty/Travel-Animator/releases" data-vi="Các phiên bản và mã kiểm tra SHA-256">All releases and SHA-256 checksums</a>
+        </p>
+      </section>
+    </main>
 
-  <!-- Main JavaScript File -->
-  <script src="js/main.js"></script>
-</body>
+    <footer class="foot">
+      <div>
+        <p class="sig" data-vi="Làm bởi <b>KindaRusty</b>">Made by <b>KindaRusty</b></p>
+        <p data-vi="Ảnh trên trang do tác giả tự chụp ở chính những nơi này trong năm 2026. Video mẫu được xuất bằng chính Travel Animator.">
+          The author took every photo on this page in these places in 2026. The demo video was exported with
+          Travel Animator itself.
+        </p>
+      </div>
+      <p class="legal">
+        <a href="https://github.com/KindaRusty/Travel-Animator/blob/main/LICENSE">GPL-3.0</a> ·
+        <a href="https://github.com/KindaRusty/Travel-Animator/blob/main/THIRD-PARTY-NOTICES.md" data-vi="Nguồn dữ liệu và giấy phép">Data sources and licences</a> ·
+        <span data-vi="Phông chữ Be Vietnam Pro (OFL)">Font: Be Vietnam Pro (OFL)</span>
+      </p>
+    </footer>
+    <script src="assets/site.js" defer></script>
+  </body>
 </html>
