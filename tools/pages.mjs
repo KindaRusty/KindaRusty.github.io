@@ -1,9 +1,11 @@
 // Makes the pages of the other languages, so each has an address of its own that search engines can list:
 //   node tools/pages.mjs
 // index.html is the source: English text, the other languages in data-vi, data-ja and data-zh of the same element.
-// Writes vi/index.html, ja/index.html, zh/index.html and sitemap.xml. Run it after every change of index.html.
+// Writes vi/index.html, ja/index.html, zh/index.html and sitemap.xml. Run it after every change of index.html,
+// assets/site.css or assets/site.js.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const root = path.resolve(import.meta.dirname, '..'),
   SITE = 'https://kindarusty.github.io';
@@ -30,7 +32,16 @@ const LANGS = {
     sound: '打开声音',
   },
 };
-const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replaceAll('\r\n', '\n');
+// Browsers keep the style and the script for ten minutes. A new address for every change stops a new page from
+// meeting an old style.
+const page = path.join(root, 'index.html'),
+  old = fs.readFileSync(page, 'utf8');
+const stamped = old.replace(/\/assets\/(site\.(?:css|js))(?:\?v=\w+)?"/g, (_, name) => {
+  const text = fs.readFileSync(path.join(root, 'assets', name), 'utf8').replaceAll('\r\n', '\n');
+  return `/assets/${name}?v=${crypto.createHash('sha256').update(text).digest('hex').slice(0, 8)}"`;
+});
+if (stamped !== old) fs.writeFileSync(page, stamped);
+const source = stamped.replaceAll('\r\n', '\n');
 
 const swap = (text, from, to) => {
   const parts = text.split(from);
