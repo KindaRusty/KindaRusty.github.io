@@ -257,7 +257,7 @@
       <section id="photos" class="from">
         <div class="from-text">
           <div class="reveal">
-            <p class="kicker" data-vi="Mới: tạo từ ảnh" data-ja="新機能：写真から作成" data-zh="新功能：从照片创建">New: from your photos</p>
+            <p class="kicker" data-vi="Tạo từ ảnh" data-ja="写真から作成" data-zh="从照片创建">From your photos</p>
             <h2 data-vi="Chọn album, <em>có chuyến đi</em>" data-ja="アルバムを選べば<wbr><em>旅ができる</em>" data-zh="选好相册，<wbr><em>行程就有了</em>">Pick the album, <em>get the trip</em></h2>
             <p data-vi="Ảnh có lưu nơi chụp và giờ chụp. App đọc các thông tin đó ngay trên máy, xếp ảnh theo từng nơi, từng ngày rồi đề xuất các chặng. Bạn xem lại, sửa chỗ cần sửa rồi tạo chuyến đi." data-ja="写真には撮影した場所と日時が記録されています。アプリはそれを端末の中で読み取り、場所と日ごとにまとめて行程を提案します。内容を確認し、必要なところを直して作成してください。" data-zh="照片会记录拍摄的地点和时间。应用在你的设备上读取这些信息，按地点和日期整理照片，并给出行程建议。你只需检查、修改，然后创建。">Photos remember where and when they were taken. The app reads that on your device, sorts them into places
               and days, and proposes the legs. You check them, change what you like, and create the trip.</p>
@@ -271,6 +271,31 @@
         <figure class="window sheet reveal">
           <img src="/assets/img/photos.webp" alt="The app proposing four legs from eleven photos: Shanghai, Suzhou, Hangzhou, Shanghai" loading="lazy" width="1400" height="1324" />
         </figure>
+      </section>
+
+      <!-- What the app does for you. -->
+      <section id="help" class="help">
+        <div class="head reveal">
+          <p class="kicker" data-vi="Mới" data-ja="新機能" data-zh="新功能">New</p>
+          <h2 data-vi="Bớt việc, <em>vẫn đủ chuyện</em>" data-ja="手間は少なく、<wbr><em>思い出はそのまま</em>" data-zh="更省事，<wbr><em>故事不减</em>">Less work, <em>same story</em></h2>
+        </div>
+        <div class="bento">
+          <article class="card shot reveal">
+            <img src="/assets/img/route.webp" alt="A route over the Hai Van pass between Hue and Da Nang, taken from a file" loading="lazy" width="800" height="600" />
+            <h3 data-vi="Đúng con đường bạn đã đi" data-ja="実際に通った道を<wbr>そのまま" data-zh="画出你真正走过的路">The road you really took</h3>
+            <p data-vi="Mở file GPX hoặc KML từ đồng hồ, điện thoại hay app bản đồ, đường trên bản đồ sẽ đi theo đó. File được đọc ngay trên máy bạn." data-ja="時計やスマホ、地図アプリの GPX・KML ファイルを開くと、地図の線がそのルートをたどります。ファイルは端末の中で読み取ります。" data-zh="打开手表、手机或地图应用导出的 GPX 或 KML 文件，地图上的线就会沿着它走。文件只在你的设备上读取。">Open a GPX or KML file from your watch, phone or map app, and the line on the map follows it. The file is read on your device.</p>
+          </article>
+          <article class="card shot reveal">
+            <img src="/assets/img/crop.webp" alt="A suggested crop around the Shanghai skyline at night" loading="lazy" width="800" height="600" />
+            <h3 data-vi="Gợi ý khung cắt" data-ja="切り抜きを提案" data-zh="推荐裁剪">A crop, suggested</h3>
+            <p data-vi="Bấm một cái, app khoanh phần nổi bật nhất của ảnh. Bạn giữ nguyên hoặc kéo khung theo ý mình." data-ja="ワンタップで、写真の目を引く部分に枠を合わせます。そのままでも、ドラッグで調整してもかまいません。" data-zh="点一下，应用就会框出照片中最突出的部分。可以直接采用，也可以自己拖动边框。">One tap frames the part of a photo that stands out. Keep it, or drag the frame your way.</p>
+          </article>
+          <article class="card shot reveal">
+            <img src="/assets/img/captions.webp" alt="A photo in the video with the caption: Morning in Suzhou" loading="lazy" width="800" height="600" />
+            <h3 data-vi="Chú thích tự viết" data-ja="キャプションを<wbr>自動で" data-zh="说明自动写好">Captions that write themselves</h3>
+            <p data-vi="Dựa vào giờ và nơi chụp, bằng mọi ngôn ngữ của video. Chú thích bạn đã viết được giữ nguyên." data-ja="撮影した時刻と場所から、動画で使うすべての言語で書きます。自分で入力したものは変わりません。" data-zh="根据每张照片的时间和地点生成，视频用到的每种语言都有。你自己写的会保留。">From the time and place of each photo, in every language of your video. The ones you wrote stay as they are.</p>
+          </article>
+        </div>
       </section>
 
       <!-- Features. -->
@@ -317,10 +342,13 @@
           </article>
           <article class="card reveal">
             <h3 data-vi="Nhạc và tiếng động" data-ja="音楽と効果音" data-zh="音乐和音效">Music and sound</h3>
-            <p data-vi="Nhạc nền có sẵn hoặc bài của bạn, tiếng máy ảnh khi ảnh hiện ra, tiếng chuông khi đến nơi, chỉnh âm lượng từng thứ." data-ja="内蔵の音楽でも、お好きな曲でも。写真が出るときのシャッター音や到着のベルも含め、音量は個別に調整できます。" data-zh="可用内置音乐，也可用自己的歌曲。照片弹出时有快门声，到达时有铃声，音量都能单独调节。">
-              Built-in music or your own track, a camera click as photos pop in, a bell on arrival, each with its
-              own volume.
-            </p>
+            <p data-vi="Bốn bản nhạc do app tự tạo, dùng tự do trong video của bạn, hoặc bài của riêng bạn. Có tiếng máy ảnh khi ảnh hiện ra, tiếng chuông khi đến nơi, chỉnh âm lượng từng thứ. Nghe thử:" data-ja="アプリが作る 4つの曲は動画に自由に使えます。お好きな曲も使えます。写真が出るときのシャッター音や到着のベルも、音量は個別に調整できます。試聴：" data-zh="应用自己生成的四首音乐，可在你的视频中自由使用，也可以用自己的歌曲。照片弹出时有快门声，到达时有铃声，音量都能单独调节。试听：">Four tunes made by the app, free to use in your videos, or your own track. A camera click as photos pop in, a bell on arrival, each with its own volume. Have a listen:</p>
+            <div class="chips tunes">
+              <button type="button" data-tune="builtin" aria-pressed="false"><svg><use href="#i-sound" /></svg><span data-vi="Có sẵn" data-ja="標準" data-zh="默认">Built-in</span></button>
+              <button type="button" data-tune="calm" aria-pressed="false"><svg><use href="#i-sound" /></svg><span data-vi="Êm dịu" data-ja="穏やか" data-zh="舒缓">Calm</span></button>
+              <button type="button" data-tune="lofi" aria-pressed="false"><svg><use href="#i-sound" /></svg><span data-vi="Lo-fi" data-ja="ローファイ" data-zh="Lo-fi">Lo-fi</span></button>
+              <button type="button" data-tune="sunny" aria-pressed="false"><svg><use href="#i-sound" /></svg><span data-vi="Tươi vui" data-ja="明るい" data-zh="轻快">Sunny</span></button>
+            </div>
           </article>
           <article class="card reveal">
             <h3 data-vi="Làm mờ khuôn mặt" data-ja="顔をぼかす" data-zh="模糊人脸">Blur faces</h3>
@@ -446,6 +474,10 @@
         <details class="reveal">
           <summary><h3 data-vi="Dùng trên iPhone và Mac được không?" data-ja="iPhone や Mac でも使えますか？" data-zh="iPhone 和 Mac 能用吗？">Does it work on iPhone and Mac?</h3></summary>
           <p data-vi="Hiện chưa có app riêng. Bạn có thể thử bản web bằng Safari 26 trở lên, hoặc bằng Chrome trên Mac." data-ja="専用アプリはまだありません。Safari 26以降、または Mac の Chrome でブラウザー版をお試しください。" data-zh="目前还没有单独的应用。可以用 Safari 26 及以上版本，或在 Mac 上用 Chrome 试用浏览器版。">There is no separate app for them yet. You can try the browser version in Safari 26 or later, or in Chrome on a Mac.</p>
+        </details>
+        <details class="reveal">
+          <summary><h3 data-vi="Bản đồ có vẽ theo đúng con đường tôi đã đi không?" data-ja="実際に通ったルートを地図に描けますか？" data-zh="地图能按我真正走过的路线来画吗？">Can the map follow the road I really took?</h3></summary>
+          <p data-vi="Được. Bạn xuất file GPX hoặc KML từ đồng hồ thể thao, điện thoại hay app bản đồ rồi mở cho chặng đi đường bộ, đường sắt, đường thủy hoặc đi bộ. Bạn cũng có thể tự uốn đường bằng tay." data-ja="はい。スポーツウォッチ、スマホ、地図アプリから GPX または KML ファイルを書き出し、車、列車、船、徒歩などの行程で開いてください。線は手でも調整できます。" data-zh="可以。从运动手表、手机或地图应用导出 GPX 或 KML 文件，在公路、铁路、水路或步行的行程中打开即可。也可以手动调整线条。">Yes. Export a GPX or KML file from your sports watch, phone or map app and open it for a leg by road, rail, water or on foot. You can also shape the line by hand.</p>
         </details>
         <details class="reveal">
           <summary><h3 data-vi="Video có những ngôn ngữ nào?" data-ja="動画の言語は何がありますか？" data-zh="视频支持哪些语言？">Which languages can the video use?</h3></summary>

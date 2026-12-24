@@ -38,11 +38,31 @@ function setLang(lang) {
 }
 sound.addEventListener('click', () => {
   video.muted = !video.muted;
-  if (!video.muted) video.play().catch(() => {});
+  if (!video.muted) {
+    video.play().catch(() => {});
+    tune.pause();
+    showTune(null);
+  }
   sound.querySelector('use').setAttribute('href', video.muted ? '#i-mute' : '#i-sound');
   sound.setAttribute('aria-pressed', !video.muted);
   nameSound();
 });
+// The tunes of the app, one at a time; the demo falls silent meanwhile.
+const tune = new Audio();
+const tunes = [...document.querySelectorAll('[data-tune]')];
+const showTune = on => tunes.forEach(b => b.setAttribute('aria-pressed', b === on));
+tune.addEventListener('ended', () => showTune(null));
+for (const b of tunes)
+  b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') {
+      tune.pause();
+      return showTune(null);
+    }
+    if (!video.muted) sound.click();
+    tune.src = `/assets/audio/${b.dataset.tune}.m4a`;
+    tune.play().catch(() => showTune(null));
+    showTune(b);
+  });
 for (const b of document.querySelectorAll('[data-lang]'))
   b.addEventListener('click', () => {
     try {

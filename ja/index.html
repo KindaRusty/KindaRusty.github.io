@@ -234,7 +234,7 @@
       <section id="photos" class="from">
         <div class="from-text">
           <div class="reveal">
-            <p class="kicker">新機能：写真から作成</p>
+            <p class="kicker">写真から作成</p>
             <h2>アルバムを選べば<wbr><em>旅ができる</em></h2>
             <p>写真には撮影した場所と日時が記録されています。アプリはそれを端末の中で読み取り、場所と日ごとにまとめて行程を提案します。内容を確認し、必要なところを直して作成してください。</p>
           </div>
@@ -247,6 +247,31 @@
         <figure class="window sheet reveal">
           <img src="/assets/img/photos.webp" alt="The app proposing four legs from eleven photos: Shanghai, Suzhou, Hangzhou, Shanghai" loading="lazy" width="1400" height="1324" />
         </figure>
+      </section>
+
+      <!-- What the app does for you. -->
+      <section id="help" class="help">
+        <div class="head reveal">
+          <p class="kicker">新機能</p>
+          <h2>手間は少なく、<wbr><em>思い出はそのまま</em></h2>
+        </div>
+        <div class="bento">
+          <article class="card shot reveal">
+            <img src="/assets/img/route.webp" alt="A route over the Hai Van pass between Hue and Da Nang, taken from a file" loading="lazy" width="800" height="600" />
+            <h3>実際に通った道を<wbr>そのまま</h3>
+            <p>時計やスマホ、地図アプリの GPX・KML ファイルを開くと、地図の線がそのルートをたどります。ファイルは端末の中で読み取ります。</p>
+          </article>
+          <article class="card shot reveal">
+            <img src="/assets/img/crop.webp" alt="A suggested crop around the Shanghai skyline at night" loading="lazy" width="800" height="600" />
+            <h3>切り抜きを提案</h3>
+            <p>ワンタップで、写真の目を引く部分に枠を合わせます。そのままでも、ドラッグで調整してもかまいません。</p>
+          </article>
+          <article class="card shot reveal">
+            <img src="/assets/img/captions.webp" alt="A photo in the video with the caption: Morning in Suzhou" loading="lazy" width="800" height="600" />
+            <h3>キャプションを<wbr>自動で</h3>
+            <p>撮影した時刻と場所から、動画で使うすべての言語で書きます。自分で入力したものは変わりません。</p>
+          </article>
+        </div>
       </section>
 
       <!-- Features. -->
@@ -284,7 +309,13 @@
           </article>
           <article class="card reveal">
             <h3>音楽と効果音</h3>
-            <p>内蔵の音楽でも、お好きな曲でも。写真が出るときのシャッター音や到着のベルも含め、音量は個別に調整できます。</p>
+            <p>アプリが作る 4つの曲は動画に自由に使えます。お好きな曲も使えます。写真が出るときのシャッター音や到着のベルも、音量は個別に調整できます。試聴：</p>
+            <div class="chips tunes">
+              <button type="button" data-tune="builtin" aria-pressed="false"><svg><use href="#i-sound" /></svg><span>標準</span></button>
+              <button type="button" data-tune="calm" aria-pressed="false"><svg><use href="#i-sound" /></svg><span>穏やか</span></button>
+              <button type="button" data-tune="lofi" aria-pressed="false"><svg><use href="#i-sound" /></svg><span>ローファイ</span></button>
+              <button type="button" data-tune="sunny" aria-pressed="false"><svg><use href="#i-sound" /></svg><span>明るい</span></button>
+            </div>
           </article>
           <article class="card reveal">
             <h3>顔をぼかす</h3>
@@ -393,6 +424,10 @@
         <details class="reveal">
           <summary><h3>iPhone や Mac でも使えますか？</h3></summary>
           <p>専用アプリはまだありません。Safari 26以降、または Mac の Chrome でブラウザー版をお試しください。</p>
+        </details>
+        <details class="reveal">
+          <summary><h3>実際に通ったルートを地図に描けますか？</h3></summary>
+          <p>はい。スポーツウォッチ、スマホ、地図アプリから GPX または KML ファイルを書き出し、車、列車、船、徒歩などの行程で開いてください。線は手でも調整できます。</p>
         </details>
         <details class="reveal">
           <summary><h3>動画の言語は何がありますか？</h3></summary>

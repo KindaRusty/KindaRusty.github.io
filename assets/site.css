@@ -708,6 +708,53 @@ h2 {
   transform: perspective(1600px) rotateY(5deg) rotateX(2deg);
 }
 
+/* What the app does for you */
+.card.shot {
+  padding: 0 0 26px;
+  overflow: hidden;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 24px;
+}
+.shot :is(h3, p) {
+  padding: 0 28px;
+}
+@media (min-width: 621px) {
+  .help .bento {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 960px) {
+  .shot :is(h3, p) {
+    padding: 0 20px;
+  }
+}
+.tunes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 14.5px/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.tunes button svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+.tunes button[aria-pressed='true'] {
+  background: var(--mark);
+}
+
 /* Features */
 .bento {
   display: grid;
