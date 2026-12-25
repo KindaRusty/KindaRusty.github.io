@@ -342,6 +342,7 @@ h1 em {
 
 .hero-stage {
   position: relative;
+  container-type: size;
   height: min(680px, 78svh);
   min-height: 540px;
 }
@@ -390,9 +391,11 @@ h1 em {
 .phone {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: min(300px, 62%);
+  top: calc(50% - 14px);
+  /* In a low window it shrinks, so that the line below it (.made) stays free. */
+  width: min(300px, 62%, (100cqh - 76px) * 9 / 16);
   aspect-ratio: 9 / 16;
+  box-sizing: border-box;
   translate: -50% -50%;
   padding: 10px;
   border-radius: 46px;
@@ -463,7 +466,7 @@ h1 em {
 }
 .p3 {
   left: 4%;
-  bottom: 4%;
+  bottom: 56px;
   rotate: 5deg;
   width: 150px;
   animation-delay: -5s;
@@ -475,7 +478,7 @@ h1 em {
 }
 .made {
   position: absolute;
-  inset: auto 0 -8px;
+  inset: auto 0 0;
   margin: 0;
   text-align: center;
   font:
