@@ -735,6 +735,97 @@ h2 {
   transform: perspective(1600px) rotateY(5deg) rotateX(2deg);
 }
 
+/* A written plan: the text on the left again, the picture on the right. */
+.write {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+.write .from-text {
+  order: 0;
+}
+.write .sheet,
+.js .write .sheet.reveal.in {
+  transform: perspective(1600px) rotateY(-5deg) rotateX(2deg);
+}
+
+/* Formats: widths follow the shapes, so all three stand equally tall. */
+.format-row {
+  display: flex;
+  gap: 20px;
+}
+.format-row figure {
+  min-width: 0;
+  margin: 0;
+}
+.format-row .wide {
+  flex: 1.7778;
+}
+.format-row .feed {
+  flex: 0.8;
+}
+.format-row .tall {
+  flex: 0.5625;
+}
+.format-row img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 26px 50px -22px rgb(22 22 26 / 0.55);
+}
+.format-row figcaption {
+  display: grid;
+  margin-top: 14px;
+  line-height: 1.4;
+}
+.format-row b {
+  font-size: 18px;
+}
+.format-row span {
+  font-size: 14.5px;
+  color: var(--body);
+}
+
+/* My map */
+.keep {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.keep-text p:not(.kicker) {
+  margin: 20px 0 24px;
+  font-size: 19px;
+  color: var(--body);
+}
+.prints {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prints figure {
+  width: 49%;
+  margin: 0;
+}
+.prints img {
+  border-radius: 14px;
+  box-shadow: 0 30px 60px -20px rgb(22 22 26 / 0.5);
+}
+.prints figure:first-child img {
+  rotate: -3deg;
+}
+.prints figure:last-child {
+  z-index: 1;
+  margin: 70px 0 0 -1%;
+}
+.prints figure:last-child img {
+  rotate: 4deg;
+  border-radius: 4px;
+}
+.prints figcaption {
+  margin-top: 22px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--quiet);
+}
+
 /* The tour */
 .tour {
   display: grid;
@@ -1003,6 +1094,27 @@ section.looks {
   text-align: center;
 }
 
+.sun {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 50px;
+  align-items: center;
+  margin: 90px 0 0;
+}
+.sun img {
+  width: 100%;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.7);
+}
+.sun h3 {
+  font-size: clamp(28px, 3.4vw, 42px);
+}
+.sun p {
+  margin: 16px 0 0;
+  font-size: 18px;
+  color: #c2c6d4;
+}
+
 /* Phone */
 .pocket {
   display: grid;
@@ -1259,6 +1371,8 @@ section.looks {
   .how-grid,
   .from,
   .tour,
+  .keep,
+  .sun,
   .pocket {
     grid-template-columns: 1fr;
   }
@@ -1269,8 +1383,17 @@ section.looks {
     order: 0;
   }
   .window,
-  .js .window.reveal.in {
+  .js .window.reveal.in,
+  .js .write .sheet.reveal.in {
     transform: none;
+  }
+  .sun {
+    gap: 26px;
+    margin-top: 60px;
+  }
+  .prints {
+    max-width: 560px;
+    margin: 0 auto;
   }
   .bento {
     grid-template-columns: 1fr 1fr;
@@ -1387,5 +1510,12 @@ section.looks {
   }
   .look-row figure {
     flex-basis: 74%;
+  }
+  .format-row {
+    flex-wrap: wrap;
+    gap: 22px 14px;
+  }
+  .format-row .wide {
+    flex: 1 0 100%;
   }
 }

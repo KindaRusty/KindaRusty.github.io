@@ -14,7 +14,7 @@ const LANGS = {
     tag: 'vi',
     og: 'vi_VN',
     title: 'Travel Animator: làm video bản đồ du lịch miễn phí, không logo',
-    text: 'Biến chuyến đi thành video bản đồ dọc cho TikTok, Reels, Shorts. Chọn ảnh, app tự vẽ đường đi, xuất MP4. Miễn phí, mã nguồn mở, chạy trên trình duyệt, Windows và Android. Không cần tài khoản, ảnh không bị tải lên đâu cả.',
+    text: 'Biến chuyến đi thành video bản đồ cho TikTok, Reels, Shorts hay YouTube. Chọn ảnh, app tự vẽ đường đi, xuất MP4. Miễn phí, mã nguồn mở, chạy trên trình duyệt, Windows và Android. Không cần tài khoản, ảnh không bị tải lên đâu cả.',
     sound: 'Bật tiếng',
     tour: 'Travel Animator trong 47 giây',
     about:
@@ -24,7 +24,7 @@ const LANGS = {
     tag: 'ja',
     og: 'ja_JP',
     title: 'Travel Animator：旅行の地図動画を無料で作成、ロゴなし',
-    text: '旅の写真から、ルートが動く縦型の地図動画を作れます。TikTok、リール、ショートに。ブラウザー、Windows、Android 対応の無料オープンソース。アカウントは不要で、写真は送信されません。',
+    text: '旅の写真から、ルートが動く地図動画を作れます。TikTok、リール、ショート、YouTube に。ブラウザー、Windows、Android 対応の無料オープンソース。アカウントは不要で、写真は送信されません。',
     sound: '音を出す',
     tour: '47秒でわかる Travel Animator',
     about:
@@ -34,7 +34,7 @@ const LANGS = {
     tag: 'zh-Hans',
     og: 'zh_CN',
     title: 'Travel Animator：免费制作旅行地图视频，无水印',
-    text: '把旅程变成竖屏地图动画视频，适合抖音、Reels 和 Shorts。选好照片，自动画出路线，导出 MP4。免费开源，支持浏览器、Windows 和 Android。无需账号，照片不会上传。',
+    text: '把旅程变成地图动画视频，适合抖音、Reels、Shorts 和 YouTube。选好照片，自动画出路线，导出 MP4。免费开源，支持浏览器、Windows 和 Android。无需账号，照片不会上传。',
     sound: '打开声音',
     tour: '47 秒看懂 Travel Animator',
     about: '从河内到北京、长城和上海的旅程，展示从照片生成行程、GPX 路线、风格、音乐、说明文字和导出 MP4。',
