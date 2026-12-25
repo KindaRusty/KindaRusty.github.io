@@ -16,9 +16,9 @@ const LANGS = {
     title: 'Travel Animator: làm video bản đồ du lịch miễn phí, không logo',
     text: 'Biến chuyến đi thành video bản đồ cho TikTok, Reels, Shorts hay YouTube. Chọn ảnh, app tự vẽ đường đi, xuất MP4. Miễn phí, mã nguồn mở, chạy trên trình duyệt, Windows và Android. Không cần tài khoản, ảnh không bị tải lên đâu cả.',
     sound: 'Bật tiếng',
-    tour: 'Travel Animator trong 47 giây',
+    tour: 'Travel Animator trong một phút',
     about:
-      'Chuyến đi từ Hà Nội tới Bắc Kinh, Vạn Lý Trường Thành và Thượng Hải cho thấy app làm được gì: tạo chuyến đi từ ảnh, vẽ đường từ file GPX, bộ kiểu, nhạc, chú thích và xuất MP4.',
+      'Chuyến đi từ Thượng Hải tới New York cho thấy app làm được gì: viết lịch trình, tạo chuyến đi từ ảnh, bộ kiểu, nhạc, ba khung hình, Bản đồ của tôi và xuất MP4.',
   },
   ja: {
     tag: 'ja',
@@ -26,9 +26,9 @@ const LANGS = {
     title: 'Travel Animator：旅行の地図動画を無料で作成、ロゴなし',
     text: '旅の写真から、ルートが動く地図動画を作れます。TikTok、リール、ショート、YouTube に。ブラウザー、Windows、Android 対応の無料オープンソース。アカウントは不要で、写真は送信されません。',
     sound: '音を出す',
-    tour: '47秒でわかる Travel Animator',
+    tour: '1分でわかる Travel Animator',
     about:
-      'ハノイから北京、万里の長城、上海への旅で、写真からの旅の作成、GPXのルート、スタイル、音楽、キャプション、MP4の書き出しを紹介します。',
+      '上海からニューヨークへの旅で、文章や写真からの旅の作成、スタイル、音楽、3つの画面の形、わたしの地図、MP4の書き出しを紹介します。',
   },
   zh: {
     tag: 'zh-Hans',
@@ -36,8 +36,8 @@ const LANGS = {
     title: 'Travel Animator：免费制作旅行地图视频，无水印',
     text: '把旅程变成地图动画视频，适合抖音、Reels、Shorts 和 YouTube。选好照片，自动画出路线，导出 MP4。免费开源，支持浏览器、Windows 和 Android。无需账号，照片不会上传。',
     sound: '打开声音',
-    tour: '47 秒看懂 Travel Animator',
-    about: '从河内到北京、长城和上海的旅程，展示从照片生成行程、GPX 路线、风格、音乐、说明文字和导出 MP4。',
+    tour: '一分钟看懂 Travel Animator',
+    about: '从上海到纽约的旅程，展示用文字或照片生成行程、风格、音乐、三种画幅、我的地图和导出 MP4。',
   },
 };
 // Browsers keep the style and the script for ten minutes. A new address for every change stops a new page from
@@ -89,7 +89,7 @@ const pick = re => {
 const title = pick(/<title>(.*?)<\/title>/),
   text = pick(/<meta\s+name="description"\s+content="([^"]*)"/);
 
-const tour = /"name": "([^"]*47 seconds)", "description": "([^"]*)"/.exec(source);
+const tour = /"name": "([^"]*in one minute)", "description": "([^"]*)"/.exec(source);
 
 for (const [lang, l] of Object.entries(LANGS)) {
   let html = translate(source, lang);

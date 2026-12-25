@@ -558,22 +558,23 @@ h2 {
 .legs {
   position: relative;
   display: grid;
-  grid-template-columns: 0.6fr repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 44px 18px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.legs::before {
-  content: '';
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  top: 21px;
-  border-top: 2.5px dashed #c9c3b9;
-}
 .leg {
   position: relative;
+}
+/* The dashed line runs on to the next stop. */
+.leg:not(.total)::before {
+  content: '';
+  position: absolute;
+  left: 50px;
+  right: -12px;
+  top: 21px;
+  border-top: 2.5px dashed #c9c3b9;
 }
 .by {
   display: grid;
@@ -586,7 +587,8 @@ h2 {
   color: var(--mark);
   box-shadow: 0 0 0 6px var(--paper);
 }
-.start .by {
+.start .by,
+.total .by {
   background: var(--pink);
   color: #fff;
 }
@@ -622,7 +624,8 @@ h2 {
   grid-column: span 2;
   aspect-ratio: 4 / 3;
 }
-.pics.one img {
+.pics.two img:first-child {
+  grid-column: auto;
   aspect-ratio: 4 / 5;
 }
 .pics img:hover {
@@ -1275,6 +1278,35 @@ section.looks {
   color: var(--body);
 }
 
+/* Update log */
+.log summary time {
+  margin-left: 12px;
+  color: var(--quiet);
+  font-size: 15px;
+}
+.log ul {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  color: var(--body);
+}
+.log li + li {
+  margin-top: 6px;
+}
+.log .all {
+  margin: 24px 0 0;
+  font-weight: 600;
+}
+.credits {
+  margin-top: 10px;
+}
+.credits summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.credits p {
+  margin-top: 8px;
+}
+
 /* Footer */
 .foot {
   display: flex;
@@ -1362,11 +1394,8 @@ section.looks {
   .legs {
     grid-template-columns: repeat(2, 1fr);
   }
-  .legs::before {
+  .leg::before {
     display: none;
-  }
-  .start {
-    grid-column: span 2;
   }
   .how-grid,
   .from,
@@ -1484,7 +1513,6 @@ section.looks {
   .dl-grid {
     grid-template-columns: 1fr;
   }
-  .start,
   .card.big,
   .card.dark {
     grid-column: auto;
