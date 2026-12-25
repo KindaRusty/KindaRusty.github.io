@@ -5,7 +5,7 @@ import { exporting } from './server.js';
 import { saveFile } from '/app/web/studio/files/save-file.js';
 
 // Size of all files of the app, filled in by tools/build-web.mjs.
-const MEGABYTES = 31;
+const MEGABYTES = 28;
 export const onWeb = !window.TA;
 /** True when the browser lacks something the studio cannot do without. */
 export async function unsupported() {
