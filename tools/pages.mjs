@@ -1,6 +1,7 @@
 // Makes the pages of the other languages, so each has an address of its own that search engines can list:
 //   node tools/pages.mjs
-// index.html is the source: English text, the other languages in data-vi, data-ja and data-zh of the same element.
+// index.html is the source: English text, the other languages in data-vi, data-ja and data-zh of the same element, and
+// those of alt and aria-label in data-vi-alt, data-vi-aria-label and so on.
 // Writes vi/index.html, ja/index.html, zh/index.html and sitemap.xml. Run it after every change of index.html,
 // assets/site.css or assets/site.js.
 import fs from 'node:fs';
@@ -15,7 +16,6 @@ const LANGS = {
     og: 'vi_VN',
     title: 'Travel Animator: làm video bản đồ du lịch miễn phí, không logo',
     text: 'Biến chuyến đi thành video bản đồ cho TikTok, Reels, Shorts hay YouTube. Chọn ảnh, app tự vẽ đường đi, xuất MP4. Miễn phí, mã nguồn mở, chạy trên trình duyệt, Windows và Android. Không cần tài khoản, ảnh không bị tải lên đâu cả.',
-    sound: 'Bật tiếng',
     tour: 'Travel Animator trong một phút',
     about:
       'Chuyến đi từ Thượng Hải tới New York cho thấy app làm được gì: viết lịch trình, tạo chuyến đi từ ảnh, bộ kiểu, nhạc, ba khung hình, Bản đồ của tôi và xuất MP4.',
@@ -25,19 +25,17 @@ const LANGS = {
     og: 'ja_JP',
     title: 'Travel Animator：旅行の地図動画を無料で作成、ロゴなし',
     text: '旅の写真から、ルートが動く地図動画を作れます。TikTok、リール、ショート、YouTube に。ブラウザー、Windows、Android 対応の無料オープンソース。アカウントは不要で、写真は送信されません。',
-    sound: '音を出す',
     tour: '1分でわかる Travel Animator',
     about:
-      '上海からニューヨークへの旅で、文章や写真からの旅の作成、スタイル、音楽、3つの画面の形、わたしの地図、MP4の書き出しを紹介します。',
+      '上海からニューヨークへの旅で、文章や写真からの旅の作成、テーマ、音楽、3つの画面の形、わたしの地図、MP4の書き出しを紹介します。',
   },
   zh: {
     tag: 'zh-Hans',
     og: 'zh_CN',
     title: 'Travel Animator：免费制作旅行地图视频，无水印',
     text: '把旅程变成地图动画视频，适合抖音、Reels、Shorts 和 YouTube。选好照片，自动画出路线，导出 MP4。免费开源，支持浏览器、Windows 和 Android。无需账号，照片不会上传。',
-    sound: '打开声音',
     tour: '一分钟看懂 Travel Animator',
-    about: '从上海到纽约的旅程，展示用文字或照片生成行程、风格、音乐、三种画幅、我的地图和导出 MP4。',
+    about: '从上海到纽约的旅程，展示用文字或照片生成行程、主题、音乐、三种画幅、我的地图和导出 MP4。',
   },
 };
 // Browsers keep the style and the script for ten minutes. A new address for every change stops a new page from
@@ -81,6 +79,23 @@ function translate(html, lang) {
   }
   return out + html.slice(at);
 }
+const NAMES = ['alt', 'aria-label'];
+/**
+ * Puts the alt and aria-label of `lang` in place and drops those of all languages. A named picture or control without a
+ * translation stops the script; a decoration keeps alt="".
+ */
+function describe(html, lang) {
+  const tags = /<(\w+)((?:\s+[\w:-]+(?:="[^"]*")?)*)(\s*\/?>)/g;
+  return html.replace(tags, (all, tag, attributes, end) => {
+    for (const name of NAMES) {
+      if (!new RegExp(`\\s${name}="[^"]+"`).test(attributes)) continue;
+      const said = new RegExp(`\\sdata-${lang}-${name}="([^"]+)"`).exec(attributes)?.[1];
+      if (!said) throw new Error(`no data-${lang}-${name}: ${all.slice(0, 120)}`);
+      attributes = attributes.replace(new RegExp(`(\\s${name}=)"[^"]*"`), (_, before) => `${before}"${said}"`);
+    }
+    return `<${tag}${attributes.replace(/\s+data-(vi|ja|zh)-(alt|aria-label)="[^"]*"/g, '')}${end}`;
+  });
+}
 const pick = re => {
   const m = re.exec(source);
   if (!m) throw new Error('missing: ' + re);
@@ -92,7 +107,7 @@ const title = pick(/<title>(.*?)<\/title>/),
 const tour = /"name": "([^"]*in one minute)", "description": "([^"]*)"/.exec(source);
 
 for (const [lang, l] of Object.entries(LANGS)) {
-  let html = translate(source, lang);
+  let html = translate(describe(source, lang), lang);
   html = html.replaceAll(tour[1], l.tour).replaceAll(tour[2], l.about);
   html = html.replaceAll(title, l.title).replaceAll(text, l.text);
   html = swap(html, '<html lang="en">', `<html lang="${l.tag}">`);
@@ -111,7 +126,6 @@ for (const [lang, l] of Object.entries(LANGS)) {
     .replaceAll('demo-en.mp4', `demo-${lang}.mp4`)
     .replaceAll('poster-en.webp', `poster-${lang}.webp`);
   if (lang === 'vi') html = html.replaceAll('/tour-en.', '/tour-vi.');
-  html = swap(html, 'aria-label="Sound on"', `aria-label="${l.sound}"`);
   html = html.replace(
     '<!doctype html>\n',
     '<!doctype html>\n<!-- Made from ../index.html by tools/pages.mjs. Change that file. -->\n',

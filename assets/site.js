@@ -19,6 +19,10 @@ const PAGE = {
 };
 const texts = [...document.querySelectorAll('[data-vi]')];
 for (const el of texts) el.dataset.en = el.innerHTML;
+// Names of pictures and controls; the sound button has its own (nameSound).
+const named = ['alt', 'aria-label'].flatMap(name =>
+  [...document.querySelectorAll(`[data-vi-${name}]:not(.sound)`)].map(el => ({ el, name, en: el.getAttribute(name) })),
+);
 const video = document.getElementById('demo'),
   sound = document.querySelector('.sound'),
   tour = document.getElementById('tour-video');
@@ -27,6 +31,8 @@ const nameSound = () => sound.setAttribute('aria-label', PAGE[langNow()].sound[v
 function setLang(lang) {
   root.lang = lang === 'zh' ? 'zh-Hans' : lang;
   for (const el of texts) el.innerHTML = el.dataset[lang];
+  for (const { el, name, en } of named)
+    el.setAttribute(name, lang === 'en' ? en : el.getAttribute(`data-${lang}-${name}`));
   for (const b of document.querySelectorAll('[data-lang]'))
     b.toggleAttribute('aria-current', b.dataset.lang === lang);
   if (texts.length) document.title = PAGE[lang].title;
