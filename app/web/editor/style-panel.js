@@ -1,5 +1,5 @@
 // Choices of look, photo frame, entrance, marker and stamp, with real pictures.
-import { allMedia, fold, press, toggle } from '/app/web/editor/controls.js';
+import { allMedia, fold, foldOnPhone, press, toggle } from '/app/web/editor/controls.js';
 import { show, working } from '/app/web/editor/preview.js';
 import { state } from '/app/web/editor/state.js';
 import { t as T } from '/app/web/i18n.js';
@@ -68,8 +68,8 @@ export function lookPanel() {
     kept() +
     (LOOKS[s.look] && s.look !== 'night'
       ? ''
-      : `<h3>${T('style.light')}</h3>${press(named('light', Object.keys(LIGHTS)), s.light || 'day', 'light')}`) +
-    `<h3>${T('style.frame')}</h3>` +
+      : `${foldOnPhone('light', T('style.light'), T('light.' + (s.light || 'day')))}${press(named('light', Object.keys(LIGHTS)), s.light || 'day', 'light')}`) +
+    foldOnPhone('frame', T('style.frame'), T('frame.' + frameOf(s))) +
     picks('frame', named('frame', Object.keys(FRAMES)), frameOf(s), drawn('frames')) +
     (own ? `<button class="reset" data-act="oneframe">${T('style.ownFrames', { n: own })}</button>` : '') +
     (allMedia().some(q => !isVideo(q.m))

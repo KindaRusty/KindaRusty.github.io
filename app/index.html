@@ -32,7 +32,7 @@
     <script type="importmap">
       { "imports": { "three": "/app/node_modules/three/build/three.module.js" } }
     </script>
-    <script src="/app/node_modules/topojson-client/dist/topojson-client.min.js"></script>
+    <script defer src="/app/node_modules/topojson-client/dist/topojson-client.min.js"></script>
     <link rel="modulepreload" href="/app/web/local/boot.js" />
     <link rel="modulepreload" href="/app/web/local/server.js" />
     <link rel="modulepreload" href="/app/web/shared.js" />
@@ -79,42 +79,13 @@
     <link rel="modulepreload" href="/app/web/editor/style-panel.js" />
     <link rel="modulepreload" href="/app/web/studio/my-styles.js" />
     <link rel="modulepreload" href="/app/web/editor/timeline.js" />
-    <link rel="modulepreload" href="/app/web/engine.js" />
-    <link rel="modulepreload" href="/app/web/engine/camera.js" />
-    <link rel="modulepreload" href="/app/node_modules/three/build/three.module.js" />
-    <link rel="modulepreload" href="/app/node_modules/three/build/three.core.js" />
-    <link rel="modulepreload" href="/app/web/engine/daylight.js" />
-    <link rel="modulepreload" href="/app/web/engine/files.js" />
-    <link rel="modulepreload" href="/app/web/engine/math.js" />
-    <link rel="modulepreload" href="/app/web/engine/geo.js" />
-    <link rel="modulepreload" href="/app/web/engine/cards.js" />
-    <link rel="modulepreload" href="/app/web/engine/layout.js" />
-    <link rel="modulepreload" href="/app/web/engine/stage.js" />
-    <link rel="modulepreload" href="/app/web/engine/countries.js" />
-    <link rel="modulepreload" href="/app/web/engine/draw.js" />
-    <link rel="modulepreload" href="/app/web/engine/colors.js" />
-    <link rel="modulepreload" href="/app/web/engine/pins.js" />
-    <link rel="modulepreload" href="/app/web/engine/ending.js" />
-    <link rel="modulepreload" href="/app/web/engine/flat-map.js" />
-    <link rel="modulepreload" href="/app/web/engine/frame.js" />
-    <link rel="modulepreload" href="/app/web/engine/hud.js" />
-    <link rel="modulepreload" href="/app/web/engine/media.js" />
-    <link rel="modulepreload" href="/app/web/engine/tone.js" />
-    <link rel="modulepreload" href="/app/web/engine/poster.js" />
-    <link rel="modulepreload" href="/app/web/engine/project.js" />
-    <link rel="modulepreload" href="/app/web/engine/beat.js" />
-    <link rel="modulepreload" href="/app/web/engine/stamps.js" />
-    <link rel="modulepreload" href="/app/web/engine/themes.js" />
-    <link rel="modulepreload" href="/app/web/engine/scene.js" />
-    <link rel="modulepreload" href="/app/web/engine/shaders.js" />
-    <link rel="modulepreload" href="/app/web/engine/swatches.js" />
-    <link rel="modulepreload" href="/app/web/engine/vehicles.js" />
     <link rel="modulepreload" href="/app/web/studio/pace.js" />
     <link rel="modulepreload" href="/app/web/editor/settings.js" />
     <link rel="modulepreload" href="/app/web/editor/page-look.js" />
     <link rel="modulepreload" href="/app/web/studio/trip/place-names.js" />
     <link rel="modulepreload" href="/app/web/studio/web-page.js" />
     <link rel="modulepreload" href="/app/web/editor/ending-panel.js" />
+    <link rel="modulepreload" href="/app/web/engine/files.js" />
     <link rel="modulepreload" href="/app/web/studio/art.js" />
     <link rel="modulepreload" href="/app/web/studio/files/exported.js" />
     <link rel="modulepreload" href="/app/web/studio/trip/titles.js" />
@@ -143,9 +114,6 @@
     <link rel="modulepreload" href="/app/web/studio/files/project-file.js" />
     <link rel="modulepreload" href="/app/web/studio/files/zip.js" />
     <link rel="modulepreload" href="/app/web/home/credits.js" />
-    <link rel="modulepreload" href="/app/web/home/guide.js" />
-    <link rel="modulepreload" href="/app/web/home/show-me.js" />
-    <link rel="modulepreload" href="/app/web/lang/guide.js" />
     <link rel="modulepreload" href="/app/web/home/news.js" />
     <link rel="modulepreload" href="/app/web/lang/news.js" />
     <link rel="modulepreload" href="/app/web/home/trash.js" />
@@ -155,8 +123,6 @@
     <link rel="modulepreload" href="/app/web/studio/photos/upload.js" />
     <link rel="modulepreload" href="/app/web/studio/trip/trip-from-text.js" />
     <link rel="modulepreload" href="/app/web/studio/trip/past-trips.js" />
-    <link rel="modulepreload" href="/app/web/studio/trip/bend-dialog.js" />
-    <link rel="modulepreload" href="/app/web/studio/trip/track.js" />
     <link rel="modulepreload" href="/app/web/studio/photos/media-dialogs.js" />
     <link rel="modulepreload" href="/app/web/studio/photos/clip-pick.js" />
     <link rel="modulepreload" href="/app/web/studio/photos/focus.js" />
@@ -257,6 +223,11 @@
           </div>
         </div>
       </section>
+    </div>
+    <!-- The shape of the first page, until web/app.js shows one of the two above. -->
+    <div id="start" aria-hidden="true">
+      <div class="logo"><img src="/app/web/icon.svg" alt="" width="32" height="32" />Travel Animator</div>
+      <div class="shapes"><i></i><b></b><b></b><b></b></div>
     </div>
     <div id="toast" role="status" popover="manual" hidden></div>
     <div id="update" role="status" hidden></div>

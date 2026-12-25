@@ -8,7 +8,6 @@ import { addStop, askPlace, keep, moveStop } from '/app/web/editor/stops.js';
 import { thumbOf } from '/app/web/editor/timeline.js';
 import { frameOf, isVideo, MAX_STAY, timing, WAYS } from '/app/web/shared.js';
 import { api, pickFile, say } from '/app/web/studio/base.js';
-import { bendDialog } from '/app/web/studio/trip/bend-dialog.js';
 import { clipDialog, photoDialog } from '/app/web/studio/photos/media-dialogs.js';
 
 export const movePic = (a, b) =>
@@ -46,6 +45,7 @@ export const tripActs = {
   async bend() {
     const i = state.sel,
       s = stop(),
+      { bendDialog } = await import('/app/web/studio/trip/bend-dialog.js'),
       via = await bendDialog(placeOf(i - 1), placeOf(i), s.via);
     if (via && state.project.stops[i] === s && JSON.stringify(via) !== JSON.stringify(s.via || []))
       update(
