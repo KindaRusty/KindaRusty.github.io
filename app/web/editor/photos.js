@@ -1,9 +1,9 @@
 // Photos: added to a stop, or turned into a whole trip.
-import { home } from '/app/web/editor/home.js';
 import { hasFiles } from '/app/web/editor/scrub.js';
 import { pairNow, placeOf, state, update } from '/app/web/editor/state.js';
 import { addLegs, askPlace } from '/app/web/editor/stops.js';
 import { reveal } from '/app/web/editor/timeline.js';
+import { home } from '/app/web/home/home.js';
 import { errorText, t as T } from '/app/web/i18n.js';
 import { isVideo, MAX_MEDIA, timing } from '/app/web/shared.js';
 import { $, api, guard, list, pickFile, say, toast, uid } from '/app/web/studio/base.js';
@@ -158,10 +158,10 @@ export async function projectFromPhotos(projects) {
       return openMade(id);
     }
   } catch (e) {
-    await api('/app/api/projects/' + id, 'DELETE').catch(() => {});
+    await api(`/app/api/projects/${id}?forever`, 'DELETE').catch(() => {});
     throw e;
   }
-  await api('/app/api/projects/' + id, 'DELETE');
+  await api(`/app/api/projects/${id}?forever`, 'DELETE');
 }
 
 /** Uploads photos and videos into leg `i`, skipping the ones that do not fit or fail. */

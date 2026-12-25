@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The studio page: home screen, editor, dialog and toast. web/app.js fills and drives it. -->
+<!-- The studio page: menu and pages, editor, dialog and toast. web/app.js fills and drives it. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -27,6 +27,8 @@
     <link rel="stylesheet" href="/app/node_modules/@fontsource/be-vietnam-pro/800.css" />
     <link rel="stylesheet" href="/app/web/icons.css" />
     <link rel="stylesheet" href="/app/web/app.css" />
+    <link rel="stylesheet" href="/app/web/home/home.css" />
+    <link rel="stylesheet" href="/app/web/home/demos.css" />
     <script type="importmap">
       { "imports": { "three": "/app/node_modules/three/build/three.module.js" } }
     </script>
@@ -115,6 +117,7 @@
     <link rel="modulepreload" href="/app/web/studio/web-page.js" />
     <link rel="modulepreload" href="/app/web/editor/ending-panel.js" />
     <link rel="modulepreload" href="/app/web/studio/art.js" />
+    <link rel="modulepreload" href="/app/web/studio/files/exported.js" />
     <link rel="modulepreload" href="/app/web/studio/trip/titles.js" />
     <link rel="modulepreload" href="/app/web/studio/files/cover.js" />
     <link rel="modulepreload" href="/app/web/studio/trip/fit-length.js" />
@@ -130,14 +133,32 @@
     <link rel="modulepreload" href="/app/web/editor/actions/trip.js" />
     <link rel="modulepreload" href="/app/web/editor/from-text.js" />
     <link rel="modulepreload" href="/app/web/editor/photos.js" />
-    <link rel="modulepreload" href="/app/web/editor/home.js" />
+    <link rel="modulepreload" href="/app/web/editor/scrub.js" />
     <link rel="modulepreload" href="/app/web/editor/stops.js" />
     <link rel="modulepreload" href="/app/web/studio/photos/photo-groups.js" />
     <link rel="modulepreload" href="/app/web/studio/trip/place-dialog.js" />
     <link rel="modulepreload" href="/app/web/studio/trip/maps.js" />
+    <link rel="modulepreload" href="/app/web/home/home.js" />
+    <link rel="modulepreload" href="/app/web/home/dashboard.js" />
+    <link rel="modulepreload" href="/app/web/home/projects.js" />
     <link rel="modulepreload" href="/app/web/studio/files/project-file.js" />
     <link rel="modulepreload" href="/app/web/studio/files/zip.js" />
-    <link rel="modulepreload" href="/app/web/editor/scrub.js" />
+    <link rel="modulepreload" href="/app/web/home/credits.js" />
+    <link rel="modulepreload" href="/app/web/home/guide.js" />
+    <link rel="modulepreload" href="/app/web/home/show-me.js" />
+    <link rel="modulepreload" href="/app/web/lang/guide.js" />
+    <link rel="modulepreload" href="/app/web/home/demos/index.js" />
+    <link rel="modulepreload" href="/app/web/home/demos/app.js" />
+    <link rel="modulepreload" href="/app/web/home/demos/parts.js" />
+    <link rel="modulepreload" href="/app/web/home/land.js" />
+    <link rel="modulepreload" href="/app/web/home/demos/film.js" />
+    <link rel="modulepreload" href="/app/web/home/demos/look.js" />
+    <link rel="modulepreload" href="/app/web/home/demos/start.js" />
+    <link rel="modulepreload" href="/app/web/home/demos/trip.js" />
+    <link rel="modulepreload" href="/app/web/home/news.js" />
+    <link rel="modulepreload" href="/app/web/lang/news.js" />
+    <link rel="modulepreload" href="/app/web/home/trash.js" />
+    <link rel="modulepreload" href="/app/web/home/videos.js" />
     <link rel="modulepreload" href="/app/web/studio/photos/from-photos.js" />
     <link rel="modulepreload" href="/app/web/studio/photos/photo-pick.js" />
     <link rel="modulepreload" href="/app/web/studio/photos/upload.js" />
@@ -148,46 +169,34 @@
     <link rel="modulepreload" href="/app/web/studio/photos/media-dialogs.js" />
     <link rel="modulepreload" href="/app/web/studio/photos/clip-pick.js" />
     <link rel="modulepreload" href="/app/web/studio/photos/focus.js" />
+    <link rel="modulepreload" href="/app/web/editor/shortcuts.js" />
     <link rel="modulepreload" href="/app/web/editor/split.js" />
   </head>
   <body>
+    <!-- Everything outside the editor; web/home/ draws the page into <main>. -->
     <div id="home" hidden>
-      <nav>
-        <span data-i18n="app.title"></span
-        ><span class="navset"
-          ><button
+      <nav id="rail" data-i18n-label="nav.menu">
+        <a class="logo" href="#"
+          ><img src="/app/web/icon.svg" alt="" width="32" height="32" /><span data-i18n="app.title"></span
+        ></a>
+        <div class="links">
+          <a href="#" data-page="home" data-icon="home" data-i18n="page.home"></a>
+          <a href="#projects" data-page="projects" data-icon="folder" data-i18n="page.projects"></a>
+          <a href="#map" data-page="map" data-icon="mymap" data-i18n="mymap.title"></a>
+          <a href="#guide" data-page="guide" data-icon="guide" data-i18n="page.guide"></a>
+          <a href="#news" data-page="news" data-icon="news" data-i18n="page.news"></a>
+        </div>
+        <div class="navset">
+          <button
             class="btn gear"
             data-i18n-label="set.title"
             data-i18n-title="set.title"
             data-icon="settings"
           ></button
-          ><select class="uilang" data-i18n-label="ui.lang"></select
-        ></span>
+          ><select class="uilang" data-i18n-label="ui.lang"></select>
+        </div>
       </nav>
-      <section class="hero">
-        <div>
-          <h1 data-i18n="home.h1"></h1>
-          <p data-i18n="home.intro"></p>
-          <div class="start">
-            <button class="btn main" id="new" data-icon="newproject" data-i18n="home.create"></button>
-            <button class="btn" id="newphotos" data-icon="fromphotos" data-i18n="auto.btn"></button>
-            <button class="btn" id="newtext" data-icon="typeplan" data-i18n="type.btn"></button>
-          </div>
-        </div>
-        <div class="table" id="table"></div>
-      </section>
-      <section class="shelf">
-        <div class="shelfhead">
-          <h2 data-i18n="home.projects"></h2>
-          <div class="pairs">
-            <button class="btn" id="mymap" data-icon="mymap" data-i18n="mymap.title" hidden></button>
-            <button class="btn" id="openfile" data-icon="openfile" data-i18n="pack.open"></button>
-          </div>
-        </div>
-        <div class="cards" id="cards"></div>
-        <div class="note webnotes" id="webnotes" hidden></div>
-      </section>
-      <div class="foot-home"><button class="reset" id="sources" data-i18n="src.title"></button></div>
+      <main id="page"></main>
     </div>
 
     <div id="editor" hidden>

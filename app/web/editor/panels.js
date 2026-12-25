@@ -37,6 +37,7 @@ import {
 } from '/app/web/shared.js';
 import { ART } from '/app/web/studio/art.js';
 import { $, esc, guard, list, num, size } from '/app/web/studio/base.js';
+import { videoButtons } from '/app/web/studio/files/exported.js';
 import { titlesFor } from '/app/web/studio/trip/titles.js';
 import { TUNES } from '/app/web/tunes.js';
 
@@ -287,11 +288,7 @@ const panels = {
                 `<div class="file"><b>${esc(f.file)}</b><p class="note">${size(f.size)}, ` +
                 new Date(f.time).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }) +
                 `</p><div class="tools" style="margin-top:6px">` +
-                `<button class="btn" data-act="watch" data-v="${esc(f.file)}" data-icon="watch">${T('ex.watch')}</button>` +
-                (window.TA?.share || window.WEB?.canShare
-                  ? `<button class="btn" data-act="share" data-v="${esc(f.file)}" data-icon="share">${T('share.btn')}</button>`
-                  : '') +
-                `<a class="btn" data-icon="download" href="/app/projects/${state.project.id}/exports/${esc(f.file)}?download" download>${T('ex.download')}</a></div></div>`,
+                `${videoButtons(state.project.id, f.file)}</div></div>`,
             )
             .join('') +
           (window.WEB
@@ -342,14 +339,13 @@ export const buttons = () => {
   $('#undo').disabled = !state.undo.length;
   $('#redo').disabled = !state.redo.length;
 };
+export const TABS = Object.keys(panels);
 /** Redraws the side panel for the current tab. */
 export function draw() {
-  $('#tabs').innerHTML = Object.keys(panels)
-    .map(
-      k =>
-        `<button role="tab" data-tab="${k}" data-icon="${k}" aria-selected="${k === state.tab}">${T('tab.' + k)}</button>`,
-    )
-    .join('');
+  $('#tabs').innerHTML = TABS.map(
+    k =>
+      `<button role="tab" data-tab="${k}" data-icon="${k}" aria-selected="${k === state.tab}">${T('tab.' + k)}</button>`,
+  ).join('');
   const f = document.activeElement?.closest?.('#panel') && document.activeElement,
     key =
       f &&

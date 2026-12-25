@@ -1,16 +1,17 @@
 // The studio page: puts the parts of web/editor/ together, opens projects, and handles the top bar and shortcuts.
 import '/app/web/editor/panel-input.js';
 import '/app/web/editor/scrub.js';
+import '/app/web/editor/shortcuts.js';
 import { pollJob } from '/app/web/editor/export-job.js';
-import { home } from '/app/web/editor/home.js';
 import { LOOK, useStyle } from '/app/web/editor/page-look.js';
-import { draw } from '/app/web/editor/panels.js';
+import { draw, TABS } from '/app/web/editor/panels.js';
 import { boot, rebuild, refresh, setPlay } from '/app/web/editor/preview.js';
 import { dirty, nothingToSave, save, status } from '/app/web/editor/save.js';
 import { langs } from '/app/web/editor/settings.js';
 import { split } from '/app/web/editor/split.js';
 import { openState, state, step, update } from '/app/web/editor/state.js';
 import { clearTimeline, reveal, track } from '/app/web/editor/timeline.js';
+import { home } from '/app/web/home/home.js';
 import { apply, LANGS, locale, mark, setLang, t as T, uiLang } from '/app/web/i18n.js';
 import { $, $$, api, dialog, guard, say, toastText } from '/app/web/studio/base.js';
 import { upText } from '/app/web/studio/photos/upload.js';
@@ -79,29 +80,12 @@ $('#saved').onclick = guard(async () => {
     say('hist.restored');
   }
 });
-addEventListener('keydown', e => {
-  if (!state.project || $('#dlg').open) return;
-  const typing = e.target.matches('input:not([type=range]):not([type=color]), select, textarea'),
-    k = e.key.toLowerCase();
-  if ((e.ctrlKey || e.metaKey) && !typing && (k === 'z' || k === 'y')) {
-    e.preventDefault();
-    k === 'y' || e.shiftKey ? step(state.redo, state.undo) : step(state.undo, state.redo);
-  } else if (
-    e.key === ' ' &&
-    !typing &&
-    !e.target.closest('button') &&
-    state.events &&
-    state.project.stops.length
-  ) {
-    e.preventDefault();
-    setPlay(!state.playing);
-  }
-});
 
-/** Opens one project in the editor. */
-async function edit(id) {
+/** Opens one project in the editor, at a tab of the side panel when one is named. */
+async function edit(id, tab) {
   setPlay(false);
   openState(await api('/app/api/projects/' + id));
+  if (TABS.includes(tab)) state.tab = tab;
   clearTimeline();
   nothingToSave();
   $('#home').hidden = true;
@@ -155,10 +139,12 @@ addEventListener('storage', e => {
 apply();
 document.title = T(window.WEB ? 'web.tab' : 'app.title');
 const route = guard(async () => {
-  const id = location.hash.slice(2);
+  // "#/name" or "#/name/style"; without the slash it is a page of web/home/.
+  const [page, id, tab] = location.hash.slice(1).split('/');
+  if (tab) history.replaceState(null, '', '#/' + id);
   if (dirty && state.project) await save();
   try {
-    await (id ? edit(id) : home());
+    await (!page && id ? edit(id, tab) : home());
   } catch (e) {
     if (e.code === 404) {
       location.hash = '';

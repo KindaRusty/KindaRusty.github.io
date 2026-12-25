@@ -6,10 +6,11 @@ import { save } from '/app/web/editor/save.js';
 import { settings } from '/app/web/editor/settings.js';
 import { state, update } from '/app/web/editor/state.js';
 import { clock } from '/app/web/editor/timeline.js';
-import { mark, t as T, uiLang } from '/app/web/i18n.js';
+import { t as T, uiLang } from '/app/web/i18n.js';
 import { outroSeconds } from '/app/web/shared.js';
-import { $, api, dialog, esc, num, say } from '/app/web/studio/base.js';
+import { $, api, num, say } from '/app/web/studio/base.js';
 import { coverPicture, posterPicture } from '/app/web/studio/files/cover.js';
+import { dropVideo, shareVideo, watchVideo } from '/app/web/studio/files/exported.js';
 import { fitLength } from '/app/web/studio/trip/fit-length.js';
 import { fileName, saveFile } from '/app/web/studio/files/save-file.js';
 import { tripWords } from '/app/web/studio/trip/trip-words.js';
@@ -49,18 +50,21 @@ export const exportActs = {
     await api('/app/api/jobs/' + state.exportsInfo.job.id, 'DELETE');
     say('job.cancelling', {}, 2000);
   },
-  watch: v =>
-    dialog(
-      `<div class="in">` +
-        `<video controls autoplay src="/app/projects/${state.project.id}/exports/${esc(v)}"></video>` +
-        `<div class="foot">` +
-        `<button class="btn" data-close${mark('btn.close')}></button></div></div>`,
-      () => setPlay(false),
-    ),
-  folder: () => api(`/app/api/projects/${state.project.id}/folder`, 'POST'),
-  async share(v) {
-    if (!(await (window.WEB ? window.WEB.share(state.project.id, v) : window.TA.share(v)))) say('share.gone');
+  watch(v) {
+    setPlay(false);
+    return watchVideo(state.project.id, v);
   },
+  share: v => shareVideo(state.project.id, v),
+  async dropvideo(v) {
+    if (
+      await dropVideo(
+        state.project.id,
+        state.exportsInfo.files.find(f => f.file === v),
+      )
+    )
+      pollJob();
+  },
+  folder: () => api(`/app/api/projects/${state.project.id}/folder`, 'POST'),
   async fit(v) {
     const pid = state.project.id;
     // The length is known only when the last edit is in the preview.
