@@ -11,11 +11,11 @@ row.innerHTML += row.innerHTML;
 const PAGE = {
   en: { title: document.title, sound: ['Sound on', 'Sound off'] },
   vi: {
-    title: 'Travel Animator: làm video bản đồ du lịch miễn phí, không logo',
+    title: 'Làm video bản đồ du lịch miễn phí, không logo | Travel Animator',
     sound: ['Bật tiếng', 'Tắt tiếng'],
   },
-  ja: { title: 'Travel Animator：旅行の地図動画を無料で作成、ロゴなし', sound: ['音を出す', '音を消す'] },
-  zh: { title: 'Travel Animator：免费制作旅行地图视频，无水印', sound: ['打开声音', '关闭声音'] },
+  ja: { title: '旅行の地図動画を無料で作成、ロゴなし | Travel Animator', sound: ['音を出す', '音を消す'] },
+  zh: { title: '免费制作旅行地图视频，无水印 | Travel Animator', sound: ['打开声音', '关闭声音'] },
 };
 const texts = [...document.querySelectorAll('[data-vi]')];
 for (const el of texts) el.dataset.en = el.innerHTML;
