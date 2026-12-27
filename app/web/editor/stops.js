@@ -3,7 +3,7 @@ import { fixLang, nm, pairNow, state, update } from '/app/web/editor/state.js';
 import { MAX_STOPS } from '/app/web/shared.js';
 import { reveal } from '/app/web/editor/timeline.js';
 import { uid } from '/app/web/studio/base.js';
-import { far } from '/app/web/studio/photos/photo-groups.js';
+import { far, ONE_TOWN } from '/app/web/studio/photos/photo-groups.js';
 import { placeDialog } from '/app/web/studio/trip/place-dialog.js';
 
 /** Asks for a place; resolves with it or null. */
@@ -60,7 +60,7 @@ export function addLegs(p, legs, replace) {
   for (const { place, leg } of legs.slice(0, MAX_STOPS - p.stops.length)) {
     // Photos of one town lie apart: coming back is still the same place.
     const same = Object.values(p.places).find(
-      o => o.code === place.code && nm(o.name, 'en') === nm(place.name, 'en') && far(o, place) < 30,
+      o => o.code === place.code && nm(o.name, 'en') === nm(place.name, 'en') && far(o, place) < ONE_TOWN,
     );
     p.stops.push({ ...leg, to: same ? same.id : keep(p, place) });
   }

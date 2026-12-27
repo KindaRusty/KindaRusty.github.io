@@ -5,7 +5,7 @@ import { exporting } from './server.js';
 import { saveFile } from '/app/web/studio/files/save-file.js';
 
 // Size of all files of the app, filled in by tools/build-web.mjs.
-const MEGABYTES = 28;
+const MEGABYTES = 33;
 export const onWeb = !window.TA;
 /** True when the browser lacks something the studio cannot do without. */
 export async function unsupported() {
@@ -73,9 +73,9 @@ export function prepareWeb(registration) {
     async share(id, name) {
       const file = await video(id, name);
       if (!file) return false;
-      // Closing the share menu is no error.
+      // Closing the share menu is no error, nor is a second press while it opens.
       await navigator.share({ files: [asFile(file, name)] }).catch(e => {
-        if (e.name !== 'AbortError') throw e;
+        if (!['AbortError', 'InvalidStateError'].includes(e.name)) throw e;
       });
       return true;
     },
