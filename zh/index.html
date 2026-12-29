@@ -29,7 +29,7 @@
     </script>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/site.css?v=a118da6d" />
+    <link rel="stylesheet" href="/assets/site.css?v=3c9f05ce" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -440,7 +440,7 @@
             <p>在视频中均衡照片的亮度。夜景依然是夜景，原照片不会改动。</p>
           </article>
           <article class="card shot reveal">
-            <img src="/assets/img/style-from-photos.webp" alt="“根据照片选择样式”按钮和四种主题" loading="lazy" width="800" height="600" />
+            <img src="/assets/img/style-from-photos.webp" alt="“根据照片选择样式”按钮和主题列表" loading="lazy" width="800" height="600" />
             <h3>配合照片的样式</h3>
             <p>点一下，应用就会挑选相配的主题、相框、印章和音乐。再点一次，换个方案。</p>
           </article>
@@ -529,11 +529,12 @@
       <section id="looks" class="looks">
         <div class="head reveal">
           <p class="kicker">主题</p>
-          <h2>四种主题，<wbr><em>一键切换</em></h2>
-          <p>巴黎的同一瞬间，四种不同主题。主题会改变地图颜色、路线、相框和照片出现的方式，之后每种颜色仍可单独调整，也可以从你的照片中取色。</p>
+          <h2>五种主题，<wbr><em>一键切换</em></h2>
+          <p>巴黎的同一瞬间，五种不同主题。主题会改变地图颜色、路线、相框和照片出现的方式，之后每种颜色仍可单独调整，也可以从你的照片中取色，或给地图加上电影般的色彩滤镜。</p>
         </div>
         <div class="look-row">
           <figure class="reveal"><img src="/assets/img/look-night.webp" alt="“粉色之夜”主题" loading="lazy" width="520" height="926" /><figcaption>粉色之夜</figcaption></figure>
+          <figure class="reveal"><img src="/assets/img/look-real.webp" alt="“真实地球”主题" loading="lazy" width="520" height="926" /><figcaption>真实地球</figcaption></figure>
           <figure class="reveal"><img src="/assets/img/look-postcard.webp" alt="“明信片”主题" loading="lazy" width="520" height="926" /><figcaption>明信片</figcaption></figure>
           <figure class="reveal"><img src="/assets/img/look-paper.webp" alt="“纸质地图”主题" loading="lazy" width="520" height="926" /><figcaption>纸质地图</figcaption></figure>
           <figure class="reveal"><img src="/assets/img/look-sea.webp" alt="“晴海”主题" loading="lazy" width="520" height="926" /><figcaption>晴海</figcaption></figure>
@@ -542,7 +543,7 @@
           <img src="/assets/img/day-night.webp" alt="飞机飞越大西洋，欧洲亮起灯火，北美还是白天" loading="lazy" width="800" height="600" />
           <figcaption>
             <h3>让夜色<wbr><em>在途中降临</em></h3>
-            <p>在“粉色之夜”中，昼夜会随着旅程在地球上移动，也可以全程都是夜晚，看城市灯光在下方闪烁。</p>
+            <p>在“粉色之夜”和“真实地球”中，昼夜会随着旅程在地球上移动，也可以全程都是夜晚，看城市灯光在下方闪烁。</p>
           </figcaption>
         </figure>
       </section>
@@ -622,14 +623,14 @@
           <a class="dl reveal" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator-Setup.exe">
             <svg class="os"><use href="#i-win" /></svg>
             <span class="name">Windows</span>
-            <span class="meta">Windows 10/11 · 安装包 114 MB</span>
+            <span class="meta">Windows 10/11 · 安装包 116 MB</span>
             <span class="go"><svg><use href="#i-down" /></svg><span>下载安装包</span></span>
             <small>应用还没有代码签名证书，Windows 首次运行时可能会发出警告：点击<b>更多信息</b>，再点<b>仍要运行</b>。</small>
           </a>
           <a class="dl reveal" href="https://github.com/KindaRusty/Travel-Animator/releases/latest/download/TravelAnimator.apk">
             <svg class="os"><use href="#i-android" /></svg>
             <span class="name">Android</span>
-            <span class="meta">Android 10 及以上 · 20 MB</span>
+            <span class="meta">Android 10 及以上 · 21 MB</span>
             <span class="go"><svg><use href="#i-down" /></svg><span>下载 APK</span></span>
             <small>下载后打开文件，并允许安装来自此来源的应用。之后的版本由应用自行更新。</small>
           </a>
@@ -647,6 +648,14 @@
           <h2>有哪些<em>新变化</em></h2>
         </div>
           <details class="reveal" open>
+            <summary><h3>1.4.7</h3><time datetime="2026-12-29">2026年12月29日</time></summary>
+            <ul>
+              <li>新主题“真实地球”：山有向阳面和背阴面，海面映出阳光，云在飘动，地球外有一层大气</li>
+              <li>地图色彩滤镜，适用于任何主题：电影感、寒境、金色时光、鲜艳、黑白。照片和文字的颜色不变</li>
+              <li>导出时路线绘制更快，并且只载入行程需要的清晰地图</li>
+            </ul>
+          </details>
+          <details class="reveal">
             <summary><h3>1.4.6</h3><time datetime="2026-12-27">2026年12月27日</time></summary>
             <ul>
               <li>更多地方的近景地图变清晰：新加坡、马来西亚、泰国南部、欧洲大部分地区，以及美国东西海岸</li>

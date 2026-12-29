@@ -15,7 +15,7 @@ export default {
       ['Write or paste your plan', 'Press “Write your plan” and type it in English, Vietnamese, Japanese or Chinese, on one line or many. “Day 1, Day 3” and “2 nights” work too.'],
       ['Check the legs', 'Every place, vehicle and date appears below while you type. Correct what was read wrongly.'],
       ['Shape the way', 'Drag the line of a train or a road to where it really runs, or open a GPX file.'],
-      ['Choose a look and export', 'Four themes, from a night globe to an old paper map. Export for a story, a post or YouTube.'],
+      ['Choose a look and export', 'Five themes, from a night globe to an old paper map. Export for a story, a post or YouTube.'],
     ],
     more: {
       title: 'Plain words in, route out',
@@ -53,7 +53,7 @@ export default {
       ['Viết hoặc dán lịch trình', 'Bấm “Viết lịch trình” rồi gõ bằng tiếng Việt, Anh, Nhật hoặc Trung, một dòng hay nhiều dòng đều được. Kiểu “Ngày 1, Ngày 3” hay “2 đêm” cũng hiểu.'],
       ['Xem lại các chặng', 'Địa điểm, phương tiện và ngày hiện ra bên dưới ngay khi bạn gõ. Chỗ nào đọc sai thì sửa lại.'],
       ['Uốn đường cho đúng', 'Kéo đường tàu, đường bộ về đúng lối thật, hoặc mở file GPX.'],
-      ['Chọn kiểu và xuất', 'Bốn bộ kiểu, từ quả địa cầu ban đêm tới bản đồ giấy cũ. Xuất cho story, bài đăng hoặc YouTube.'],
+      ['Chọn kiểu và xuất', 'Năm bộ kiểu, từ quả địa cầu ban đêm tới bản đồ giấy cũ. Xuất cho story, bài đăng hoặc YouTube.'],
     ],
     more: {
       title: 'Viết chữ, ra đường đi',
@@ -91,7 +91,7 @@ export default {
       ['旅程を書く、または貼り付ける', '「予定を入力」を押し、日本語、英語、ベトナム語、中国語で書きます。1行でも複数行でもよく、「1日目」「2泊」も読み取ります。'],
       ['区間を確認する', '入力すると、場所、乗り物、日付が下に並びます。違っているところだけ直します。'],
       ['道筋を整える', '線路や道路の線をドラッグして実際の道に合わせるか、GPX ファイルを開きます。'],
-      ['見た目を選んで書き出す', '夜の地球から古い紙の地図まで、4つのテーマがあります。ストーリーズ、投稿、YouTube に合わせて書き出します。'],
+      ['見た目を選んで書き出す', '夜の地球から古い紙の地図まで、5つのテーマがあります。ストーリーズ、投稿、YouTube に合わせて書き出します。'],
     ],
     more: {
       title: '文章がルートになる',
@@ -129,7 +129,7 @@ export default {
       ['写下或粘贴行程', '点击“输入行程”，用中文、英语、日语或越南语输入，一行或多行都可以，“第一天”“住两晚”也能识别。'],
       ['检查每段行程', '输入的同时，下方会列出地点、交通工具和日期，读错的地方改一下就好。'],
       ['调整路线', '把铁路或公路的线拖到真实的位置，或打开 GPX 文件。'],
-      ['选择风格并导出', '四种主题，从夜晚的地球到旧纸地图。可导出为快拍、帖子或 YouTube 视频。'],
+      ['选择风格并导出', '五种主题，从夜晚的地球到旧纸地图。可导出为快拍、帖子或 YouTube 视频。'],
     ],
     more: {
       title: '写下文字，得到路线',

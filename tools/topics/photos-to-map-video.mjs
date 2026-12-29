@@ -14,7 +14,7 @@ export default {
       ['Choose the whole album', 'Press “From photos” and select everything at once: JPG, PNG, WebP or HEIC photos and short clips. Nothing is uploaded.'],
       ['Check the stops', 'Photos taken near each other become one place, in the order of the trip. Rename a place, join two of them, or switch one off.'],
       ['Correct the way you travelled', 'The app suggests a vehicle for each leg. Change it to plane, train, car, bus, motorbike, ship or walking.'],
-      ['Choose a theme and export', 'Pick one of four themes, add music, and export a tall, 4:5 or wide MP4.'],
+      ['Choose a theme and export', 'Pick one of five themes, add music, and export a tall, 4:5 or wide MP4.'],
     ],
     more: {
       title: 'It picks the good photos for you',
@@ -46,7 +46,7 @@ export default {
       ['Chọn cả album', 'Bấm “Tạo từ ảnh” rồi chọn tất cả một lượt: ảnh JPG, PNG, WebP, HEIC và cả video ngắn. Không có gì bị tải lên mạng.'],
       ['Xem lại các điểm đến', 'Ảnh chụp gần nhau được gom thành một nơi, theo đúng thứ tự chuyến đi. Bạn đổi tên, gộp hai nơi hoặc tắt nơi không cần.'],
       ['Sửa cách di chuyển', 'App gợi ý phương tiện cho từng chặng. Bạn đổi được sang máy bay, tàu, ô tô, xe khách, xe máy, tàu thủy hay đi bộ.'],
-      ['Chọn bộ kiểu và xuất', 'Chọn một trong bốn bộ kiểu, thêm nhạc, rồi xuất MP4 dọc, 4:5 hoặc ngang.'],
+      ['Chọn bộ kiểu và xuất', 'Chọn một trong năm bộ kiểu, thêm nhạc, rồi xuất MP4 dọc, 4:5 hoặc ngang.'],
     ],
     more: {
       title: 'App chọn ảnh đẹp giúp bạn',
@@ -78,7 +78,7 @@ export default {
       ['アルバムをまとめて選ぶ', '「写真から作る」を押して、JPG、PNG、WebP、HEIC の写真と短い動画を一度に選びます。アップロードはされません。'],
       ['行き先を確認する', '近くで撮った写真が1つの場所にまとまり、旅の順に並びます。名前の変更、2か所の結合、不要な場所の除外ができます。'],
       ['移動手段を直す', '区間ごとの乗り物はアプリが提案します。飛行機、電車、車、バス、バイク、船、徒歩に変更できます。'],
-      ['テーマを選んで書き出す', '4つのテーマから選び、音楽を加えて、縦、4:5、横の MP4 に書き出します。'],
+      ['テーマを選んで書き出す', '5つのテーマから選び、音楽を加えて、縦、4:5、横の MP4 に書き出します。'],
     ],
     more: {
       title: 'よい写真は<wbr>アプリが選びます',
@@ -110,7 +110,7 @@ export default {
       ['一次选好整本相册', '点击“从照片生成”，一次选中所有 JPG、PNG、WebP、HEIC 照片和短视频。不会上传任何内容。'],
       ['检查目的地', '拍摄位置相近的照片会归为一个地点，并按旅程顺序排列。你可以改名、合并两个地点，或去掉不需要的。'],
       ['修正交通方式', '应用会为每一段推荐交通工具，你可以改成飞机、火车、汽车、大巴、摩托车、轮船或步行。'],
-      ['选择主题并导出', '从四种主题里选一种，配上音乐，导出竖屏、4:5 或横屏 MP4。'],
+      ['选择主题并导出', '从五种主题里选一种，配上音乐，导出竖屏、4:5 或横屏 MP4。'],
     ],
     more: {
       title: '好照片由应用帮你挑',
