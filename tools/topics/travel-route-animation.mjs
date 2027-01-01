@@ -25,7 +25,7 @@ export default {
     },
     also: {
       title: 'Or take a trip out of Google Maps Timeline',
-      text: 'Timeline knows where you have been, but cannot make a video of it. Export its file on your phone and open it here: the app lists every trip more than 60 km from home, and you choose one.',
+      text: 'Timeline knows where you have been, but cannot make a video of it. Export its file on your phone and open it here: the app lists every trip more than 30 km from home, and you choose one.',
       ticks: ['Android: Settings, Location, Location services, Timeline, Export Timeline data', 'iPhone: Google Maps, Your Timeline, the three dots, Location and privacy settings, Export Timeline data', 'The file is read on your device and not kept'],
       alt: 'A trip found in a Timeline file: Lisbon, Porto, Madrid, Barcelona and back to Amsterdam',
     },
@@ -63,7 +63,7 @@ export default {
     },
     also: {
       title: 'Hoặc lấy chuyến đi từ Dòng thời gian Google Maps',
-      text: 'Dòng thời gian biết bạn đã đi đâu, nhưng không làm thành video được. Xuất file trên điện thoại rồi mở ở đây: app liệt kê mọi chuyến đi cách nhà hơn 60 km để bạn chọn.',
+      text: 'Dòng thời gian biết bạn đã đi đâu, nhưng không làm thành video được. Xuất file trên điện thoại rồi mở ở đây: app liệt kê mọi chuyến đi cách nhà hơn 30 km để bạn chọn.',
       ticks: ['Android: Cài đặt, Vị trí, Dịch vụ vị trí, Dòng thời gian, Xuất dữ liệu', 'iPhone: Google Maps, Dòng thời gian của bạn, dấu ba chấm, phần cài đặt vị trí và quyền riêng tư, Xuất dữ liệu', 'File được đọc trên máy bạn và không bị giữ lại'],
       alt: 'Một chuyến đi tìm thấy trong file Dòng thời gian: Lisbon, Porto, Madrid, Barcelona rồi về Amsterdam',
     },
@@ -101,7 +101,7 @@ export default {
     },
     also: {
       title: 'Google マップの<wbr>タイムラインからも',
-      text: 'タイムラインは行った場所を覚えていますが、動画にはできません。スマートフォンでファイルを書き出して、ここで開いてください。自宅から60 km 以上離れた旅が一覧になり、1つを選べます。',
+      text: 'タイムラインは行った場所を覚えていますが、動画にはできません。スマートフォンでファイルを書き出して、ここで開いてください。自宅から30 km 以上離れた旅が一覧になり、1つを選べます。',
       ticks: ['Android：設定、位置情報、位置情報サービス、タイムライン、データのエクスポート', 'iPhone：Google マップ、タイムライン、その他メニュー、位置情報とプライバシーの設定、データのエクスポート', 'ファイルは端末の中で読み取り、保存しません'],
       alt: 'タイムラインのファイルから見つかった旅。リスボン、ポルト、マドリード、バルセロナを経てアムステルダムへ戻る',
     },
@@ -139,7 +139,7 @@ export default {
     },
     also: {
       title: '也可以从 Google 地图时间轴<wbr>取出旅程',
-      text: '时间轴记得你去过哪里，却不能做成视频。在手机上导出文件，再在这里打开：应用会列出所有离家超过 60 公里的旅程，任你选择。',
+      text: '时间轴记得你去过哪里，却不能做成视频。在手机上导出文件，再在这里打开：应用会列出所有离家超过 30 公里的旅程，任你选择。',
       ticks: ['Android：设置、位置信息、位置信息服务、时间轴、导出时间轴数据', 'iPhone：Google 地图、你的时间轴、三个点、位置和隐私设置、导出时间轴数据', '文件只在你的设备上读取，不会保留'],
       alt: '在时间轴文件中找到的旅程：里斯本、波尔图、马德里、巴塞罗那，再回到阿姆斯特丹',
     },
